@@ -1,329 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clearloop AI | Marketing software for car washes</title>
-<meta name="description" content="Clearloop answers reviews, writes posts, handles messages and reports results across every car wash location, in your voice.">
-<meta property="og:title" content="Clearloop AI | Marketing software for car washes">
-<meta property="og:description" content="Reviews, posts, messages and reporting for every location, in your voice.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.clearloopai.com/">
-<meta name="theme-color" content="#071422">
-<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Clearloop AI | Car Wash Marketing Platform</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--navy:#030810;--navy2:#071020;--navy3:#0c1a30;--blue:#1a6fc4;--blue2:#0ea5e9;--cyan:#38bdf8;--cyan2:#7dd3fc;--green:#22c55e;--amber:#f59e0b;--purple:#8b5cf6;--pink:#ec4899;--red:#ef4444;--text:#f8fafc;--muted:#cbd5e1;--dim:#94a3b8;--border:rgba(255,255,255,0.1);}
+html{scroll-behavior:smooth;}
+body{background:var(--navy);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(3,8,16,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 5%;height:62px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#1a6fc4,#0ea5e9);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 20px rgba(14,165,233,0.4);}
+.nav-logo-name{font-size:17px;font-weight:900;color:var(--text);}
+.nav-logo-sub{font-size:9px;color:var(--cyan);letter-spacing:0.8px;display:block;margin-top:-2px;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{color:var(--dim);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-ctas{display:flex;gap:8px;align-items:center;}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;text-decoration:none;border:none;font-family:inherit;}
+.btn-primary{background:linear-gradient(135deg,#1a6fc4,#0ea5e9);color:#fff;box-shadow:0 4px 20px rgba(14,165,233,0.3);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(14,165,233,0.45);}
+.btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.2);color:var(--text);}
+.btn-outline:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.35);}
+.btn-lg{padding:14px 32px;font-size:16px;border-radius:12px;}
+.btn-ghost{background:transparent;border:none;color:var(--dim);font-size:14px;cursor:pointer;font-weight:500;font-family:inherit;}
+.btn-ghost:hover{color:var(--text);}
+.hero{padding:140px 5% 100px;text-align:center;position:relative;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;pointer-events:none;}
+.orb1{width:700px;height:700px;top:-250px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(26,111,196,0.22) 0%,transparent 65%);}
+.orb2{width:450px;height:450px;bottom:-120px;left:-120px;background:radial-gradient(circle,rgba(139,92,246,0.12) 0%,transparent 65%);}
+.orb3{width:400px;height:400px;top:80px;right:-100px;background:radial-gradient(circle,rgba(236,72,153,0.1) 0%,transparent 65%);}
+.badge-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);color:var(--cyan2);font-size:12px;font-weight:700;padding:6px 16px;border-radius:20px;margin-bottom:24px;}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+h1{font-size:clamp(38px,6vw,72px);font-weight:900;line-height:1.08;letter-spacing:-2px;margin-bottom:22px;}
+h1 .grad{background:linear-gradient(135deg,#38bdf8,#818cf8,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:clamp(16px,2vw,21px);color:var(--muted);max-width:580px;margin:0 auto 44px;line-height:1.7;}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:64px;}
+.hero-stats{display:flex;gap:48px;justify-content:center;flex-wrap:wrap;}
+.stat-num{font-size:30px;font-weight:900;color:var(--text);}
+.stat-label{font-size:13px;color:var(--dim);font-weight:500;margin-top:2px;}
+.demo-wrap{padding:0 5% 80px;}
+.demo-window{background:rgba(10,18,35,0.95);border:1px solid var(--border);border-radius:18px;overflow:hidden;max-width:880px;margin:0 auto;box-shadow:0 40px 100px rgba(0,0,0,0.6),0 0 0 1px rgba(56,189,248,0.1);}
+.demo-bar{background:rgba(255,255,255,0.04);padding:11px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
+.demo-dot{width:12px;height:12px;border-radius:50%;}
+.demo-url{flex:1;background:rgba(255,255,255,0.06);border-radius:8px;padding:5px 14px;font-size:12px;color:var(--dim);text-align:center;font-family:monospace;}
+.demo-content{padding:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.demo-met{background:rgba(255,255,255,0.05);border-radius:12px;padding:14px 16px;border:1px solid rgba(255,255,255,0.06);}
+.demo-met-l{font-size:10px;color:var(--dim);font-weight:700;margin-bottom:5px;}
+.demo-met-v{font-size:22px;font-weight:900;}
+.demo-met-c{font-size:10px;color:var(--green);margin-top:3px;font-weight:700;}
+.demo-chart{grid-column:span 3;background:rgba(255,255,255,0.04);border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.06);}
+.demo-chart-label{font-size:10px;color:var(--dim);font-weight:700;margin-bottom:12px;}
+.demo-bars{display:flex;align-items:flex-end;gap:8px;height:70px;}
+.demo-bar-col{flex:1;display:flex;flex-direction:column;gap:3px;align-items:center;}
+.demo-bar-fill{width:100%;border-radius:4px 4px 0 0;}
+.demo-bar-day{font-size:8px;color:var(--dim);}
+section{padding:90px 5%;}
+.section-label{font-size:12px;color:var(--cyan);letter-spacing:1.2px;text-transform:uppercase;font-weight:800;margin-bottom:12px;}
+h2{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-1px;line-height:1.12;margin-bottom:18px;}
+.section-sub{font-size:18px;color:var(--muted);max-width:540px;line-height:1.7;margin-bottom:54px;}
+.centered{text-align:center;}
+.centered .section-sub{margin:0 auto 54px;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;}
+.feat-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:18px;padding:26px;transition:all 0.25s;position:relative;overflow:hidden;}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));opacity:0;transition:opacity 0.25s;}
+.feat-card:hover{border-color:rgba(56,189,248,0.3);transform:translateY(-3px);background:rgba(255,255,255,0.05);}
+.feat-card:hover::before{opacity:1;}
+.feat-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;}
+.feat-title{font-size:16px;font-weight:800;margin-bottom:8px;color:var(--text);}
+.feat-desc{font-size:13px;color:var(--dim);line-height:1.7;}
+.feat-api{display:inline-block;margin-top:10px;font-size:10px;font-family:monospace;background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--dim);padding:3px 9px;border-radius:5px;}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+.steps-grid::before{content:'';position:absolute;top:30px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,0.3),transparent);}
+.step{text-align:center;padding:0 16px;}
+.step-num{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#1a6fc4,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin:0 auto 18px;border:3px solid var(--navy);box-shadow:0 0 0 1px rgba(56,189,248,0.3),0 8px 20px rgba(14,165,233,0.2);}
+.step-title{font-size:15px;font-weight:800;margin-bottom:8px;}
+.step-desc{font-size:13px;color:var(--dim);line-height:1.6;}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px;margin:0 auto;}
+.price-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:22px;padding:34px;position:relative;transition:all 0.25s;}
+.price-card:hover{transform:translateY(-4px);}
+.price-card.featured{background:rgba(26,111,196,0.1);border:1.5px solid rgba(56,189,248,0.4);box-shadow:0 0 60px rgba(14,165,233,0.1);}
+.popular-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#1a6fc4,#0ea5e9);color:#fff;font-size:11px;font-weight:800;padding:5px 16px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 14px rgba(14,165,233,0.3);}
+.price-tier{font-size:13px;font-weight:700;color:var(--dim);margin-bottom:8px;letter-spacing:0.5px;}
+.price-amount{font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:4px;}
+.price-period{font-size:14px;color:var(--dim);margin-bottom:14px;}
+.price-tagline{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6;}
+.price-features{list-style:none;margin-bottom:30px;}
+.price-features li{font-size:13px;color:var(--muted);padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;gap:8px;align-items:flex-start;line-height:1.5;}
+.price-features li::before{content:'✓';color:var(--green);font-weight:800;flex-shrink:0;}
+.price-features li.off{color:var(--dim);}
+.price-features li.off::before{content:'–';color:var(--dim);}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;}
+.testimonial{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:18px;padding:26px;transition:border-color 0.2s;}
+.testimonial:hover{border-color:rgba(56,189,248,0.25);}
+.t-stars{color:var(--amber);font-size:16px;margin-bottom:14px;letter-spacing:2px;}
+.t-text{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:18px;font-style:italic;}
+.t-author{display:flex;align-items:center;gap:10px;}
+.t-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#1a6fc4,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;}
+.t-name{font-size:13px;font-weight:700;}
+.t-title{font-size:11px;color:var(--dim);}
+.int-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px;}
+.int-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:10px 18px;font-size:13px;color:var(--muted);font-weight:600;transition:all 0.2s;}
+.int-pill:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.07);}
+.int-dot{width:9px;height:9px;border-radius:50%;}
+.gs-form-wrap{max-width:540px;margin:0 auto;}
+.gs-form{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:20px;padding:36px;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-field{margin-bottom:14px;}
+.form-field label{font-size:12px;color:var(--dim);display:block;margin-bottom:6px;font-weight:700;letter-spacing:0.3px;}
+.form-field input,.form-field select,.form-field textarea{width:100%;font-size:14px;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);color:var(--text);outline:none;font-family:inherit;transition:all 0.2s;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:rgba(56,189,248,0.5);background:rgba(255,255,255,0.08);box-shadow:0 0 0 3px rgba(56,189,248,0.12);}
+.form-field input::placeholder,.form-field textarea::placeholder{color:rgba(255,255,255,0.25);}
+.form-field select option{background:#071020;color:var(--text);}
+.form-success{text-align:center;padding:30px;display:none;}
+.form-success-icon{font-size:48px;margin-bottom:14px;}
+.form-success h3{font-size:22px;font-weight:900;margin-bottom:8px;}
+.form-success p{color:var(--muted);font-size:14px;}
+.cta-section{padding:100px 5%;text-align:center;}
+.cta-box{background:linear-gradient(135deg,rgba(26,111,196,0.14),rgba(56,189,248,0.07));border:1px solid rgba(56,189,248,0.25);border-radius:26px;padding:64px 40px;max-width:740px;margin:0 auto;position:relative;overflow:hidden;}
+.cta-box::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(56,189,248,0.15) 0%,transparent 65%);pointer-events:none;}
+footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.footer-links{display:flex;gap:22px;}
+.footer-links a{font-size:13px;color:var(--dim);text-decoration:none;font-weight:500;}
+.footer-links a:hover{color:var(--muted);}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:999;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px);}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#071020;border:1px solid var(--border);border-radius:22px;padding:36px;width:100%;max-width:520px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.6);}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--dim);font-size:22px;cursor:pointer;}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .steps-grid{grid-template-columns:1fr 1fr;}
+  .steps-grid::before{display:none;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;text-align:center;}
+}
+footer{flex-wrap:wrap;gap:16px;}
+.footer-legal{width:100%;justify-content:flex-start;gap:18px;padding-top:14px;border-top:1px solid var(--border);}
+.footer-legal a{font-size:12px;}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Clearloop AI home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A6FC4"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs><rect x="2" y="2" width="18" height="18" rx="4" fill="url(#lg)"/><path d="M12 12h14a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V20h4a4 4 0 0 0 4-4v-4z" fill="#071422"/></svg>
-      Clearloop
+<nav>
+ <a href="#" class="nav-logo">
+      <div class="nav-logo-icon" style="background:linear-gradient(135deg,#1a6fc4,#0ea5e9);border-radius:9px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(14,165,233,0.4);flex-shrink:0;">
+        <svg width="18" height="18" viewBox="0 0 46 46" fill="none"><rect x="10" y="10" width="36" height="36" rx="5" fill="none" stroke="white" stroke-width="4" opacity="0.3"/><rect x="0" y="0" width="36" height="36" rx="5" fill="white" opacity="0.95"/><polygon points="28,0 36,0 36,8" fill="#1a6fc4" opacity="0.8"/><rect x="10" y="10" width="11" height="11" rx="2" fill="#1a6fc4" opacity="0.8"/></svg>
+      </div>
+      <div>
+        <div class="nav-logo-name">Clearloop</div>
+        <span class="nav-logo-sub">AI MARKETING</span>
+      </div>
     </a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#product">Product</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn btn-ghost" href="https://app.clearloopai.com">Log in</a>
-      <a class="btn btn-primary" href="https://calendly.com/trentonj35/30min">Book a demo</a>
-    </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#integrations">Integrations</a>
+    <a href="#contact">Contact</a>
   </div>
-</header>
-
-<main id="main">
+  <div class="nav-ctas">
+    <a href="https://app.clearloopai.com" class="btn btn-ghost">Log in</a>
+    <a href="#contact" class="btn btn-primary" style="padding:8px 18px;font-size:13px;">Get started →</a>
+  </div>
+</nav>
 
 <section class="hero">
-  <div class="wrap hero-top">
-    <h1 class="display">Express marketing for express washes.</h1>
-    <p class="lede" style="margin:0">Clearloop answers reviews, writes posts, handles messages and reports results for every location, in your voice. You approve it. It goes out.</p>
-    <div>
-      <div class="hero-actions" style="margin-top:0">
-        <a class="btn btn-primary" href="https://calendly.com/trentonj35/30min">Book a 30 minute demo</a>
-        <a class="btn btn-ghost" href="#pricing">See pricing</a>
-      </div>
-      <p class="hero-note">Plans start at $199 a month. Built by a car wash operator.</p>
-    </div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="badge-pill"><span class="badge-dot"></span>Now live: AI-powered car wash marketing</div>
+  <h1>The marketing platform<br><span class="grad">built for car washes.</span></h1>
+  <p class="hero-sub">Publish everywhere, manage reviews, automate responses, and grow your membership, all from one dashboard powered by AI.</p>
+  <div class="hero-ctas">
+    <a href="#contact" class="btn btn-primary btn-lg">Get started →</a>
+    <a href="#" class="btn btn-outline btn-lg" onclick="openDemo();return false;">Book a demo</a>
   </div>
-
-  <div class="tunnel-wrap on-dark" id="how">
-    <div class="wrap">
-      <div class="tunnel-head">
-        <p><strong>Watch a Saturday's worth of marketing go through.</strong> Everything that lands on your desk enters on the left. It comes out answered, posted and logged.</p>
-        <div class="tunnel-controls">
-          <button class="btn btn-primary" id="run">Send the next one through</button>
-          <button class="btn btn-ghost" id="runall">Run them all</button>
-        </div>
-      </div>
-      <div class="tunnel" id="tunnel">
-        <div class="lane lane-in">
-          <div class="lane-label">Waiting on you</div>
-          <div id="queue"></div>
-        </div>
-        <div class="stage" data-stage="0"><div class="arch"></div><div><div class="stage-name">Reads it</div><div class="stage-what">Sorts what it is and how urgent</div></div></div>
-        <div class="stage" data-stage="1"><div class="arch"></div><div><div class="stage-name">Drafts it</div><div class="stage-what">Writes the reply in your voice</div></div></div>
-        <div class="stage" data-stage="2"><div class="arch"></div><div><div class="stage-name">You approve</div><div class="stage-what">One tap, or set it to auto</div></div></div>
-        <div class="stage" data-stage="3"><div class="arch"></div><div><div class="stage-name">Sent</div><div class="stage-what">Posted to the right place</div></div></div>
-        <div class="lane lane-out">
-          <div class="lane-label">Done</div>
-          <div id="done"></div>
-        </div>
-        <div class="conveyor" id="belt" aria-hidden="true"></div>
-        <div class="car" id="car" aria-live="polite">
-          <div class="car-tag" id="car-tag"></div>
-          <div class="car-body" id="car-body"></div>
-          <div class="car-foot" id="car-foot"></div>
-        </div>
-      </div>
-      <p class="tunnel-foot">Example items. Names and replies are made up for this demo.</p>
-    </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">1 dashboard</div><div class="stat-label">Every location, every channel</div></div>
+    <div><div class="stat-num">You approve</div><div class="stat-label">Nothing posts without you</div></div>
+    <div><div class="stat-num">Month to month</div><div class="stat-label">No setup fee, cancel anytime</div></div>
+    <div><div class="stat-num">Starting at $199</div><div class="stat-label">Per month, all-in</div></div>
   </div>
 </section>
 
-<section class="section" id="product">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>One login for the work that piles up.</h2>
-      <p>Click through the parts of Clearloop your team will use every day.</p>
+<div class="demo-wrap">
+  <div class="demo-window">
+    <div class="demo-bar">
+      <div class="demo-dot" style="background:#f87171;"></div>
+      <div class="demo-dot" style="background:#facc15;"></div>
+      <div class="demo-dot" style="background:#4ade80;"></div>
+      <div class="demo-url">app.clearloopai.com/dashboard &nbsp;·&nbsp; sample data</div>
     </div>
-    <div class="product">
-      <div class="tabs" role="tablist" aria-label="Product areas">
-        <button class="tab" role="tab" id="t-reviews" aria-controls="p-reviews" aria-selected="true"><strong>Reviews</strong><span>Every Google and Facebook review gets a reply drafted in your voice. Bad ones get flagged first.</span></button>
-        <button class="tab" role="tab" id="t-posts" aria-controls="p-posts" aria-selected="false" tabindex="-1"><strong>Posts and calendar</strong><span>Write a week of posts for every platform in minutes, then schedule them on one calendar.</span></button>
-        <button class="tab" role="tab" id="t-inbox" aria-controls="p-inbox" aria-selected="false" tabindex="-1"><strong>Inbox</strong><span>Messages and comments from every page, in one list, with replies ready to send.</span></button>
-        <button class="tab" role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" tabindex="-1"><strong>Website chat</strong><span>Answers hours, prices and membership questions on your site, day and night.</span></button>
-        <button class="tab" role="tab" id="t-reports" aria-controls="p-reports" aria-selected="false" tabindex="-1"><strong>Reports</strong><span>See how each location is doing and send owners a branded report.</span></button>
-      </div>
-
-      <div class="screen">
-        <div class="screen-bar"><i></i><i></i><i></i><span class="url">app.clearloopai.com</span></div>
-
-        <div class="panel" role="tabpanel" id="p-reviews" aria-labelledby="t-reviews">
-          <div class="row">
-            <div style="flex:1">
-              <div><span class="who">Dana P.</span> <span class="stars" aria-label="2 out of 5 stars">★★☆☆☆</span> <span class="pill warn">Needs a reply</span></div>
-              <div class="meta">Google, Route 13 location, 2 hours ago</div>
-              <p style="margin:6px 0 0">Membership charged me twice this month and nobody called me back.</p>
-              <div class="draft" id="rv-draft">Dana, that's on us and I'm sorry. I've refunded the duplicate charge and our manager will call you today to confirm. Thanks for your patience.</div>
-              <div class="mini-actions"><button class="go" id="rv-approve">Approve and post</button><button id="rv-redo">Write another</button></div>
-            </div>
-          </div>
-          <div class="row">
-            <div style="flex:1">
-              <div><span class="who">Marcus T.</span> <span class="stars" aria-label="5 out of 5 stars">★★★★★</span> <span class="pill ok">Replied</span></div>
-              <div class="meta">Google, Main St location, yesterday</div>
-              <p style="margin:6px 0 0">Fastest wash in town and the free vacuums actually work.</p>
-            </div>
-          </div>
-          <div class="row">
-            <div style="flex:1">
-              <div><span class="who">Kelly R.</span> <span class="stars" aria-label="4 out of 5 stars">★★★★☆</span> <span class="pill ok">Replied</span></div>
-              <div class="meta">Facebook, Airport Rd location, 2 days ago</div>
-              <p style="margin:6px 0 0">Great wash. Wish the line moved quicker on Sundays.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-posts" aria-labelledby="t-posts" hidden>
-          <div class="meta" style="color:var(--steel);font-size:14px">This week, all locations</div>
-          <div class="week">
-            <div class="day"><b>Mon</b><div class="post">Monday reset. Clean car, fresh week.</div></div>
-            <div class="day"><b>Tue</b></div>
-            <div class="day"><b>Wed</b><div class="post">Members skip the pay line. Ask us how.</div></div>
-            <div class="day"><b>Thu</b><div class="post">Meet Andre, our Route 13 manager.</div></div>
-            <div class="day"><b>Fri</b><div class="post">Pollen alert. Unlimited covers it.</div></div>
-            <div class="day"><b>Sat</b><div class="post">Free tire shine 8 to 10am.</div></div>
-            <div class="day"><b>Sun</b></div>
-          </div>
-          <div class="mini-actions"><button class="go" id="fill-week">Fill the empty days</button></div>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-inbox" aria-labelledby="t-inbox" hidden>
-          <div class="row"><div style="flex:1"><span class="who">Instagram</span> <span class="meta">from @jess.drives</span><p style="margin:4px 0 0">Can I add my husband's truck to my plan?</p><div class="draft">Yes! You can add a second vehicle to any membership at the family rate. Here's the link to add it.</div></div></div>
-          <div class="row"><div style="flex:1"><span class="who">Facebook</span> <span class="meta">comment on Friday's post</span><p style="margin:4px 0 0">Is the Main St wash open during the storm?</p><div class="draft">We close when lightning is within 10 miles to keep the team safe. We'll post here the minute we reopen.</div></div></div>
-          <div class="row"><div style="flex:1"><span class="who">Google</span> <span class="meta">question on your listing</span><p style="margin:4px 0 0">Do you take cash?</p><div class="draft">We take cash at the pay station and all major cards.</div></div></div>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-chat" aria-labelledby="t-chat" hidden>
-          <div class="chat" id="chat">
-            <div class="bubble bot">Hi! I can help with hours, prices and memberships. What do you need?</div>
-          </div>
-          <div class="mini-actions" id="chat-qs">
-            <button data-q="What time do you close?" data-a="We're open 7am to 8pm every day. The last car goes in at 7:55.">What time do you close?</button>
-            <button data-q="How much is unlimited?" data-a="Unlimited plans start at $24.99 a month for one car. You can cancel anytime from your account.">How much is unlimited?</button>
-            <button data-q="Can I cancel my membership?" data-a="Yes. Tap Manage Membership in our app or ask an attendant and we'll cancel it on the spot.">Can I cancel?</button>
-          </div>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p-reports" aria-labelledby="t-reports" hidden>
-          <div class="mini-actions" id="metric">
-            <button class="go" data-m="0" aria-pressed="true">Reviews answered</button>
-            <button data-m="1" aria-pressed="false">Post reach</button>
-            <button data-m="2" aria-pressed="false">Messages</button>
-          </div>
-          <div class="bars" id="bars" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
-          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--steel)"><span>Main St</span><span>Route 13</span><span>Airport Rd</span><span>Hwy 51</span><span>Lake Dr</span><span>Elm St</span></div>
-          <p class="meta" style="color:var(--steel);font-size:13px;margin-top:16px" id="bars-note"></p>
+    <div class="demo-content">
+      <div class="demo-met"><div class="demo-met-l">Total Reach</div><div class="demo-met-v" style="color:#38bdf8;">284K</div><div class="demo-met-c">▲ +12% this week</div></div>
+      <div class="demo-met"><div class="demo-met-l">Review Score</div><div class="demo-met-v" style="color:#f59e0b;">4.6★</div><div class="demo-met-c">▲ +0.2 this month</div></div>
+      <div class="demo-met"><div class="demo-met-l">Engagement Rate</div><div class="demo-met-v" style="color:#ec4899;">4.8%</div><div class="demo-met-c">▲ +0.6%</div></div>
+      <div class="demo-chart">
+        <div class="demo-chart-label">ENGAGEMENT THIS WEEK</div>
+        <div class="demo-bars">
+          <div class="demo-bar-col"><div class="demo-bar-fill" style="height:58%;background:linear-gradient(180deg,#38bdf8,#1a6fc4);border-radius:4px 4px 0 0;"></div><div class="demo-bar-day">M</div></div>
+          <div class="demo-bar-col"><div class="demo-bar-fill" style="height:74%;background:linear-gradient(180deg,#38bdf8,#1a6fc4);border-radius:4px 4px 0 0;"></div><div class="demo-bar-day">T</div></div>
+          <div class="demo-bar-col"><div class="demo-bar-fill" style="height:66%;background:linear-gradient(180deg,#38bdf8,#1a6fc4);border-radius:4px 4px 0 0;"></div><div class="demo-bar-day">W</div></div>
+          <div class="demo-bar-col"><div class="demo-bar-fill" style="height:88%;background:linear-gradient(180deg,#38bdf8,#1a6fc4);border-radius:4px 4px 0 0;"></div><div class="demo-bar-day">T</div></div>
+          <div class="demo-bar-col"><div class="demo-bar-fill" style="height:79%;background:linear-gradient(180deg,#38bdf8,#1a6fc4);border-radius:4px 4px 0 0;"></div><div class="demo-bar-day">F</div></div>
+          <div class="demo-bar-col"><div class="demo-bar-fill" style="height:71%;background:linear-gradient(180deg,#38bdf8,#1a6fc4);border-radius:4px 4px 0 0;"></div><div class="demo-bar-day">S</div></div>
+          <div class="demo-bar-col"><div class="demo-bar-fill" style="height:95%;background:linear-gradient(180deg,#38bdf8,#1a6fc4);border-radius:4px 4px 0 0;"></div><div class="demo-bar-day">S</div></div>
         </div>
       </div>
     </div>
   </div>
+</div>
+
+<div style="padding:32px 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div style="text-align:center;font-size:11px;color:var(--dim);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;">Works alongside the tools you already use</div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+    <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:9px 16px;font-size:13px;color:var(--muted);font-weight:600;"><span style="width:8px;height:8px;border-radius:50%;background:#1877F2;"></span>Facebook</div>
+    <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:9px 16px;font-size:13px;color:var(--muted);font-weight:600;"><span style="width:8px;height:8px;border-radius:50%;background:#E1306C;"></span>Instagram</div>
+    <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:9px 16px;font-size:13px;color:var(--muted);font-weight:600;"><span style="width:8px;height:8px;border-radius:50%;background:#4285F4;"></span>Google Business Profile</div>
+    <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:9px 16px;font-size:13px;color:var(--muted);font-weight:600;"><span style="width:8px;height:8px;border-radius:50%;background:#d97706;"></span>Claude AI</div>
+    <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:10px;padding:9px 16px;font-size:13px;color:var(--muted);font-weight:600;"><span style="width:8px;height:8px;border-radius:50%;background:#635bff;"></span>Stripe</div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="centered">
+    <div class="section-label">Everything you need</div>
+    <h2>One platform.<br>Every marketing channel.</h2>
+    <p class="section-sub">Stop juggling six tools. Clearloop handles social, reviews, AI content, reputation, project management, and member marketing in one dashboard.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(56,189,248,0.12);">📡</div><div class="feat-title">AI Post Creator & Scheduler</div><div class="feat-desc">Generate platform-ready captions for Facebook, Instagram, Google Business, LinkedIn, X, and TikTok in seconds. Upload images, set your tone, and publish or schedule with one click.</div><span class="feat-api">via Direct API</span></div>
+
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(245,158,11,0.12);">★</div><div class="feat-title">Review Manager</div><div class="feat-desc">AI generates personalized responses to every Google and Facebook review. Use pre-built templates, write custom replies, or let Claude handle it. One click to post. Urgent reviews flagged automatically.</div><span class="feat-api">via Google Business + Meta APIs</span></div>
+
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(139,92,246,0.12);">◎</div><div class="feat-title">Brand Reputation Intelligence</div><div class="feat-desc">Reputation scoring across Google and Facebook. Letter-grade cards, sentiment analysis, competitor comparison table, response rate tracking, and AI-generated action items.</div><span class="feat-api">via Google Business + Meta APIs</span></div>
+
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(236,72,153,0.12);">◉</div><div class="feat-title">Unified Social Inbox</div><div class="feat-desc">All DMs and comments across every platform in one inbox. AI drafts replies instantly. Filter by platform or status. Real-time search. Never miss a customer message again.</div><span class="feat-api">via Direct API</span></div>
+
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(34,197,94,0.12);">▤</div><div class="feat-title">Content Calendar</div><div class="feat-desc">Full year calendar view. See every scheduled post at a glance, navigate to any date, and publish directly from the calendar. Click any day to schedule new content in seconds.</div><span class="feat-api">via Direct API</span></div>
+
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(56,189,248,0.12);">⬡</div><div class="feat-title">Website Chatbot</div><div class="feat-desc">Drop one line of code on your website. Claude AI answers FAQs 24/7: hours, pricing, memberships, locations. Fully branded. Live preview and install guides for WordPress, Shopify, Squarespace, and Wix included.</div><span class="feat-api">via Anthropic Claude API</span></div>
+
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(245,158,11,0.12);">◈</div><div class="feat-title">Advanced Analytics</div><div class="feat-desc">Interactive charts with real metric switching: Reach, Engagement, Impressions, Clicks. Location comparison tables, platform breakdown, content type performance, and AI-powered insights from Claude.</div><span class="feat-api">Built-in</span></div>
+
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(99,102,241,0.12);">⊞</div><div class="feat-title">Project Manager</div><div class="feat-desc">Built-in Kanban board with progress tracking, priority color-coding, due dates, and drag-and-drop. Create, assign, and move tasks across columns. No third-party tools needed.</div><span class="feat-api">Built-in</span></div>
+
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(34,197,94,0.12);">⊡</div><div class="feat-title">QR Code Generator</div><div class="feat-desc">Create branded QR codes with your logo and colors. Track scan counts by location, view analytics, manage all codes in one dashboard, and download print-ready files.</div><span class="feat-api">Built-in</span></div>
+
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(139,92,246,0.12);">✧</div><div class="feat-title">AI Marketing Assistant</div><div class="feat-desc">An always-on strategist powered by Claude for grand openings, retention plays, local SEO, community partnerships, Rinsed campaign strategy, and more. Ask anything, get a real answer.</div><span class="feat-api">via Anthropic Claude API</span></div>
+
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(236,72,153,0.12);">◈</div><div class="feat-title">Campaign Manager</div><div class="feat-desc">Build targeted campaigns for membership upgrades, grand openings, or seasonal promos. AI writes the copy. Track reach, clicks, and conversions per campaign.</div><span class="feat-api">Built-in</span></div>
+
+    <div class="feat-card"><div class="feat-icon" style="background:rgba(56,189,248,0.12);">▦</div><div class="feat-title">Customizable Dashboard</div><div class="feat-desc">Pin the metrics that matter to your business. Reach, engagement, review score, response time, posts published. Your dashboard, your way. Click any metric to drill in.</div><span class="feat-api">Built-in</span></div>
+  </div>
 </section>
 
-<section class="section dark on-dark">
-  <div class="wrap split">
-    <div>
-      <h2>Built for 3 locations or 300.</h2>
-      <p style="color:#A9BDD3;font-size:19px;margin-top:16px">Every site gets its own voice, listings and reports. You see them all in one place and spot the one that needs help.</p>
-      <ul class="list-plain">
-        <li><strong>One brand voice, local details</strong><span>Replies mention the right site, manager and hours.</span></li>
-        <li><strong>Roles that match your org</strong><span>Site managers see their wash. You see everything.</span></li>
-        <li><strong>Grand opening ready</strong><span>Spin up a new site's pages, posts and listings in an afternoon.</span></li>
+<section id="how" style="background:rgba(255,255,255,0.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="centered">
+    <div class="section-label">Simple setup</div>
+    <h2>Up and running in an hour.</h2>
+    <p class="section-sub">No developers. No complicated setup. Connect your accounts and go live.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step"><div class="step-num">1</div><div class="step-title">Connect your accounts</div><div class="step-desc">Link Facebook, Instagram, and Google Business in one click. You sign in on each platform directly, so we never see or store those passwords.</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-title">Set your brand voice</div><div class="step-desc">Tell the AI your tone, promos, and locations. It learns your brand and writes like you.</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-title">Generate & publish</div><div class="step-desc">Create a week of content in under 10 minutes. Schedule or post instantly. Respond to reviews in one click.</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-title">Watch results grow</div><div class="step-desc">Track what's working by location. Adjust campaigns in real time. Let the AI handle the heavy lifting.</div></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="centered">
+    <div class="section-label">Simple pricing</div>
+    <h2>Transparent. No hidden fees.</h2>
+    <p class="section-sub">Built for single-location operators and multi-location brands. Cancel anytime.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-tier">STARTER</div>
+      <div class="price-amount">$199</div>
+      <div class="price-period">per month · up to 3 locations</div>
+      <div class="price-tagline">Everything you need to get your digital marketing off the ground.</div>
+      <ul class="price-features">
+        <li>AI post creator &amp; scheduler</li>
+        <li>Google review management</li>
+        <li>Review response templates</li>
+        <li>Unified social inbox</li>
+        <li>Content calendar (full year)</li>
+        <li>Analytics dashboard</li>
+        <li>Website chatbot (1 site)</li>
+        <li>Project manager (Kanban)</li>
+        <li>QR code generator</li>
+        <li>Email support</li>
+        <li class="off">Advanced analytics</li>
+        <li class="off">Brand reputation scoring</li>
+        <li class="off">Multi-location reporting</li>
       </ul>
+      <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Get started</a>
     </div>
-    <table class="loc-table" aria-label="Sample location overview">
-      <thead><tr><th>Location</th><th>Rating</th><th>Unanswered</th><th>Posts this week</th></tr></thead>
-      <tbody>
-        <tr><td><span class="dot"></span>Main St</td><td class="num">4.7</td><td class="num">0</td><td class="num">5</td></tr>
-        <tr><td><span class="dot warn"></span>Route 13</td><td class="num">4.2</td><td class="num">3</td><td class="num">4</td></tr>
-        <tr><td><span class="dot"></span>Airport Rd</td><td class="num">4.8</td><td class="num">0</td><td class="num">5</td></tr>
-        <tr><td><span class="dot"></span>Hwy 51</td><td class="num">4.6</td><td class="num">1</td><td class="num">5</td></tr>
-        <tr><td><span class="dot warn"></span>Lake Dr</td><td class="num">4.4</td><td class="num">2</td><td class="num">3</td></tr>
-      </tbody>
-      <caption style="caption-side:bottom;text-align:left;padding-top:10px;font-size:13px;color:#7E95AF">Sample data</caption>
-    </table>
-  </div>
-</section>
-
-<section class="section" id="pricing">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Simple monthly pricing.</h2>
-      <p>No setup fee. Month to month. We onboard every account with you, so you're live in your first week.</p>
+    <div class="price-card featured">
+      <div class="popular-tag">Most popular</div>
+      <div class="price-tier">PRO</div>
+      <div class="price-amount">$499</div>
+      <div class="price-period">per month · up to 20 locations</div>
+      <div class="price-tagline">The full platform for serious multi-location operators.</div>
+      <ul class="price-features">
+        <li>Everything in Starter</li>
+        <li>Advanced analytics</li>
+        <li>Brand reputation dashboard</li>
+        <li>Multi-location analytics</li>
+        <li>Unlimited campaigns</li>
+        <li>Member upgrade campaigns</li>
+        <li>Contacts, surveys and referrals</li>
+        <li>AI marketing assistant</li>
+        <li>Website chatbot (unlimited)</li>
+        <li>Priority support</li>
+        <li class="off">White-label branding</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;">Start now →</a>
     </div>
-    <div class="plans">
-      <div class="plan">
-        <h3>Starter</h3>
-        <p class="fit">For single sites and small groups, up to 3 locations.</p>
-        <div class="price">$199<small> /month</small></div>
-        <ul>
-          <li>AI posts for Facebook, Instagram and Google</li>
-          <li>Content calendar and scheduling</li>
-          <li>Review replies in your voice</li>
-          <li>Social inbox</li>
-          <li>Website chat for 1 site</li>
-          <li>QR codes and project board</li>
-          <li>Core analytics</li>
-        </ul>
-        <a class="btn btn-ghost" href="https://calendly.com/trentonj35/30min">Book a demo</a>
-      </div>
-      <div class="plan featured">
-        <h3>Pro <span class="plan-tag">Most picked</span></h3>
-        <p class="fit">For growing groups, up to 20 locations.</p>
-        <div class="price">$499<small> /month</small></div>
-        <ul>
-          <li>Everything in Starter</li>
-          <li>Reputation scores by location</li>
-          <li>Listings, local pages and rank tracking</li>
-          <li>Contacts, campaigns and referrals</li>
-          <li>Surveys and NPS</li>
-          <li>AI marketing assistant</li>
-          <li>Advanced analytics</li>
-        </ul>
-        <a class="btn btn-primary" href="https://calendly.com/trentonj35/30min">Book a demo</a>
-      </div>
-      <div class="plan">
-        <h3>Enterprise</h3>
-        <p class="fit">For large operators and agencies, unlimited locations.</p>
-        <div class="price">$999<small> /month</small></div>
-        <ul>
-          <li>Everything in Pro</li>
-          <li>Your logo and colors on the app</li>
-          <li>Branded client reports</li>
-          <li>Manage multiple brands from one login</li>
-          <li>Hands-on onboarding</li>
-        </ul>
-        <a class="btn btn-ghost" href="mailto:hello@clearloopai.com?subject=Clearloop%20Enterprise">Email us</a>
-      </div>
+    <div class="price-card">
+      <div class="price-tier">ENTERPRISE</div>
+      <div class="price-amount">$999</div>
+      <div class="price-period">per month · unlimited locations</div>
+      <div class="price-tagline">Run multiple brands or clients with your own branding.</div>
+      <ul class="price-features">
+        <li>Everything in Pro</li>
+        <li>White-label branding</li>
+        <li>Branded client reports</li>
+        <li>Multi-client admin panel</li>
+        <li>Hands-on onboarding</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Contact us</a>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
-  <div class="wrap founder">
-    <div>
-      <h2>Made by someone who's run the wash.</h2>
-    </div>
-    <div>
-      <blockquote>I started on the lot, ran sites, then led marketing for operators with 150+ locations. Clearloop is the tool I wanted every Monday morning: one place to see what's waiting, and a fast way to clear it.</blockquote>
-      <p class="sig"><strong>Trenton Dierkes</strong>, founder</p>
+<section style="background:rgba(255,255,255,0.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="centered">
+    <div class="section-label">Why Clearloop</div>
+    <h2>Built by a car wash operator.</h2>
+    <p class="section-sub" style="margin-bottom:40px;">Made by someone who has worked the lot, run sites, and led marketing for operators with 150+ locations.</p>
+  </div>
+  <div class="testimonials-grid" style="grid-template-columns:1fr;max-width:760px;margin:0 auto;">
+    <div class="testimonial"><div class="t-text">"Clearloop is the tool I wanted every Monday morning: one place to see every review, message and post waiting on us, and a fast way to clear it in our own voice."</div><div class="t-author"><div class="t-av">TD</div><div><div class="t-name">Trenton Dierkes</div><div class="t-title">Founder, Clearloop AI</div></div></div></div>
+  </div>
+</section>
+
+<section id="integrations">
+  <div class="centered">
+    <div class="section-label">Compatible tools</div>
+    <h2>Built to work with<br>the tools that matter.</h2>
+    <p class="section-sub">Clearloop connects with the platforms your car wash already uses, and more are on the way.</p>
+    <div class="int-pills">
+      <div class="int-pill"><div class="int-dot" style="background:#1877F2;"></div>Facebook</div>
+      <div class="int-pill"><div class="int-dot" style="background:#E1306C;"></div>Instagram</div>
+      <div class="int-pill"><div class="int-dot" style="background:#4285F4;"></div>Google Business Profile (rolling out)</div>
+      <div class="int-pill"><div class="int-dot" style="background:#d97706;"></div>Claude AI</div>
+      <div class="int-pill"><div class="int-dot" style="background:#3ecf8e;"></div>Supabase</div>
+      <div class="int-pill"><div class="int-dot" style="background:#635bff;"></div>Stripe</div>
     </div>
   </div>
 </section>
 
-<section class="section" id="faq" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head"><h2>Questions operators ask.</h2></div>
-    <div class="faq">
-      <details><summary>Does anything post without my approval?</summary><p>No. By default every reply and post waits for you or someone on your team to approve it. You can turn on auto-posting for things like 5-star review replies if you want.</p></details>
-      <details><summary>Which platforms does it connect to?</summary><p>Facebook and Instagram connect today. Google Business Profile is rolling out now. You sign in to each platform directly, so we never see or store those passwords.</p></details>
-      <details><summary>How long does setup take?</summary><p>Most accounts are live within a week. We set up your locations, brand voice and connections with you on a call.</p></details>
-      <details><summary>Can I cancel?</summary><p>Yes. Plans are month to month. Cancel before your next billing date and you won't be charged again.</p></details>
-      <details><summary>Who owns my content and customer data?</summary><p>You do. We use it only to run the service for you. Read the details in our <a href="/privacy">Privacy Policy</a>.</p></details>
-      <details><summary>Is the AI writing checked?</summary><p>AI drafts can be wrong, so review anything that mentions prices, refunds or policies before it goes out. That's why approval is on by default. See our <a href="/ai-disclaimer">AI disclaimer</a>.</p></details>
+<section id="contact" style="background:rgba(255,255,255,0.02);border-top:1px solid var(--border);">
+  <div class="centered" style="margin-bottom:40px;">
+    <div class="section-label">Get started</div>
+    <h2>Ready to grow your car wash?</h2>
+    <p class="section-sub">Tell us about your business and we'll reach out within 1 business day to get you set up.</p>
+  </div>
+  <div class="gs-form-wrap">
+    <div class="gs-form">
+      <div id="form-success" class="form-success">
+        <div class="form-success-icon">🎉</div>
+        <h3>You're on the list!</h3>
+        <p>We'll reach out within 1 business day to get your Clearloop account set up.</p>
+        <div style="margin-top:16px;font-size:13px;color:var(--dim);">Check your email for a confirmation.</div>
+      </div>
+      <form id="inquiry-form" action="https://formspree.io/f/mjgjgane" method="POST" onsubmit="handleSubmit(event)">
+        <div class="form-grid">
+          <div class="form-field"><label>First name *</label><input type="text" name="first_name" placeholder="John" required/></div>
+          <div class="form-field"><label>Last name *</label><input type="text" name="last_name" placeholder="Smith" required/></div>
+        </div>
+        <div class="form-field"><label>Email address *</label><input type="email" name="email" placeholder="you@yourcarwash.com" required/></div>
+        <div class="form-field"><label>Phone number</label><input type="text" name="phone" placeholder="(555) 000-0000"/></div>
+        <div class="form-field"><label>Business name *</label><input type="text" name="business_name" placeholder="e.g. Sunshine Car Wash" required/></div>
+        <div class="form-grid">
+          <div class="form-field"><label>Number of locations *</label>
+            <select name="locations" required>
+              <option value="" disabled selected>Select…</option>
+              <option>1</option><option>2-3</option><option>4-9</option><option>10-20</option><option>20+</option>
+            </select>
+          </div>
+          <div class="form-field"><label>Plan interested in</label>
+            <select name="plan">
+              <option value="" disabled selected>Select…</option>
+              <option>Starter ($199/mo)</option><option>Pro ($499/mo)</option><option>Enterprise ($999/mo)</option><option>Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field"><label>What are your biggest marketing challenges?</label><textarea name="message" rows="3" placeholder="e.g. We struggle to respond to reviews quickly and post consistently on social media…"></textarea></div>
+        <input type="hidden" name="_subject" value="New Clearloop AI Inquiry"/>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;font-size:15px;margin-top:4px;" id="submit-btn">Submit inquiry →</button>
+        <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--dim);">No commitment. By submitting, you agree we can contact you about Clearloop. See our <a href="/privacy" style="color:var(--cyan);">Privacy Policy</a>.</div>
+      </form>
     </div>
   </div>
 </section>
 
-<section class="cta">
-  <div class="wrap">
-    <h2>See your own reviews and posts in Clearloop.</h2>
-    <p>Bring a location. In 30 minutes we'll show you what your week looks like with the busywork cleared.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="https://calendly.com/trentonj35/30min">Book a demo</a>
-      <a class="btn btn-ghost" href="mailto:hello@clearloopai.com">Email hello@clearloopai.com</a>
+<section class="cta-section">
+  <div class="cta-box">
+    <div class="section-label" style="margin-bottom:16px;">Ready to grow?</div>
+    <h2 style="margin-bottom:16px;">The car wash marketing platform<br>your competitors don't have yet.</h2>
+    <p style="color:var(--muted);font-size:17px;margin-bottom:36px;line-height:1.7;">Grow memberships, manage your reputation, and get hours back every week.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="#contact" class="btn btn-primary btn-lg">Get started →</a>
+      <a href="#" class="btn btn-outline btn-lg" onclick="openDemo();return false;">Book a demo</a>
     </div>
   </div>
 </section>
 
-</main>
-
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <a class="brand" href="/">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="18" height="18" rx="4" fill="#1A6FC4"/><path d="M12 12h14a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V20h4a4 4 0 0 0 4-4v-4z" fill="#0EA5E9"/></svg>
-          Clearloop
-        </a>
-        <p style="margin-top:14px;max-width:22em">Marketing software for car wash operators.</p>
-      </div>
-      <div>
-        <h4>Product</h4>
-        <ul><li><a href="/#how">How it works</a></li><li><a href="/#product">Product</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="https://app.clearloopai.com">Log in</a></li></ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul><li><a href="https://calendly.com/trentonj35/30min">Book a demo</a></li><li><a href="mailto:hello@clearloopai.com">Contact</a></li></ul>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <ul><li><a href="/terms">Terms of Service</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/acceptable-use">Acceptable Use</a></li><li><a href="/sms-terms">SMS Terms</a></li><li><a href="/cookies">Cookie Policy</a></li><li><a href="/ai-disclaimer">AI Disclaimer</a></li></ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span id="yr">2026</span> Clearloop AI. All rights reserved.</span>
-      <span>Facebook and Instagram are trademarks of Meta. Google Business Profile is a trademark of Google LLC.</span>
-    </div>
+<footer>
+  <div>
+    <div style="font-size:16px;font-weight:900;margin-bottom:4px;">✦ Clearloop AI</div>
+    <div style="font-size:12px;color:var(--dim);">The car wash marketing platform. © <span class="yr">2026</span> Clearloop AI.</div>
+  </div>
+  <div class="footer-links">
+    <a href="/#features">Features</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="/#contact">Contact</a>
+    <a href="https://app.clearloopai.com">Log in</a>
+  </div>
+  <div class="footer-links footer-legal">
+    <a href="/terms">Terms</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/acceptable-use">Acceptable Use</a>
+    <a href="/sms-terms">SMS Terms</a>
+    <a href="/cookies">Cookies</a>
+    <a href="/ai-disclaimer">AI Disclaimer</a>
   </div>
 </footer>
 
-<script src="/assets/site.js" defer></script>
+<div class="modal-overlay" id="demo-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeDemo()">✕</button>
+    <div style="font-size:22px;font-weight:900;margin-bottom:8px;">Book a Demo</div>
+    <div style="font-size:14px;color:var(--dim);margin-bottom:24px;line-height:1.6;">Pick a time that works for you. We'll walk you through the platform live and answer any questions.</div>
+    <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;margin-bottom:20px;">
+      <div style="font-size:40px;margin-bottom:12px;">📅</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:8px;">Schedule via Calendly</div>
+      <div style="font-size:13px;color:var(--dim);margin-bottom:16px;">30-minute live demo · No commitment required</div>
+      <a href="https://calendly.com/trentonj35/30min" target="_blank" class="btn btn-primary" style="width:100%;justify-content:center;">Open scheduler →</a>
+    </div>
+    <div style="text-align:center;font-size:13px;color:var(--dim);">Or email us at <a href="mailto:hello@clearloopai.com" style="color:var(--cyan);text-decoration:none;">hello@clearloopai.com</a></div>
+  </div>
+</div>
+
+<script>
+async function handleSubmit(e){
+  e.preventDefault();
+  const btn=document.getElementById('submit-btn');
+  btn.textContent='Sending…';btn.disabled=true;
+  const form=document.getElementById('inquiry-form');
+  const data=new FormData(form);
+  try{
+    const r=await fetch('https://formspree.io/f/mjgjgane',{method:'POST',body:data,headers:{Accept:'application/json'}});
+    if(r.ok){
+      form.style.display='none';
+      document.getElementById('form-success').style.display='block';
+    } else {
+      btn.textContent='Something went wrong. Try again.';btn.disabled=false;
+    }
+  } catch{btn.textContent='Something went wrong. Try again.';btn.disabled=false;}
+}
+function openDemo(){document.getElementById('demo-modal').classList.add('open');}
+function closeDemo(){document.getElementById('demo-modal').classList.remove('open');}
+document.getElementById('demo-modal').addEventListener('click',e=>{if(e.target===document.getElementById('demo-modal'))closeDemo();});
+</script>
+<script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
 </html>
