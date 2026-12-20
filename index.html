@@ -103,7 +103,7 @@ h1{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.04;letter-spacin
 .kpi-v{font-size:20px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;}
 .kpi-c{font-size:10px;color:var(--green);font-weight:800;}
 .chart{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;position:relative;}
-.chart-l{font-size:10px;color:var(--dim);font-weight:800;margin-bottom:10px;}
+.chart-l{font-size:12px;color:var(--dim);font-weight:600;margin-bottom:10px;}
 .bars{display:flex;align-items:flex-end;gap:7px;height:150px;}
 .bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end;cursor:pointer;}
 .bfill{width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#38bdf8,#1a6fc4);transition:height .5s cubic-bezier(.2,.8,.2,1),opacity .2s;min-height:3px;}
@@ -483,21 +483,20 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     <div class="orb orb1"></div>
   <div class="badge-pill"><span class="badge-dot"></span>Built by car wash operators</div>
   <h1>The marketing platform<br><span class="grad">built for car washes.</span></h1>
-  <p class="hero-sub">Posts, reviews, messages, local SEO and ad reporting for every location, in one dashboard. AI writes in your voice. You approve before anything goes out.</p>
+  <p class="hero-sub">Posts, reviews, messages, local SEO and ad reporting for every location, in one dashboard, with AI that writes in your brand voice.</p>
   <div class="hero-ctas">
     <a href="#demo" class="btn btn-primary btn-lg">Try the live demo</a>
     <a href="#" class="btn btn-outline btn-lg" onclick="openDemo();return false;">Book a walkthrough</a>
   </div>
   <ul class="hero-trust">
-    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Nothing posts without your approval</li>
-    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>From $99 per site a month</li>
-    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No contract, no setup fee</li>
+    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>From $99 per site per month</li>
+    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No contracts or setup fees</li>
   </ul>
 </section>
 
 <!-- Interactive product demo -->
 <div class="demo-wrap" id="demo">
-  <p class="demo-hint">Interactive preview with sample data. Click around.</p>
+  <p class="demo-hint">Interactive preview using sample data.</p>
   <div class="demo-window reveal">
     <div class="demo-bar">
       <div class="demo-dot" style="background:#f87171;"></div><div class="demo-dot" style="background:#facc15;"></div><div class="demo-dot" style="background:#4ade80;"></div>
@@ -509,12 +508,12 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
         <button class="demo-tab" data-pane="reviews" role="tab" aria-selected="false"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Reviews</button>
         <button class="demo-tab" data-pane="content" role="tab" aria-selected="false"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span>Content</button>
         <button class="demo-tab" data-pane="ads" role="tab" aria-selected="false"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Ads and posts</button>
-        <div class="sample">Sample data for a made-up 3 location wash.</div>
+        <div class="sample">Sample data for a three-location operator.</div>
       </div>
       <div class="demo-main">
         <!-- Home -->
         <div class="dpane on" id="p-home">
-          <div class="dh"><h4>Good morning 👋</h4>
+          <div class="dh"><h4>Good morning</h4>
             <div class="seg" id="range-seg"><button data-r="7" class="on">7 days</button><button data-r="30">30 days</button></div>
           </div>
           <div class="kpis" id="kpis">
@@ -524,7 +523,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
             <button class="kpi" data-m="members"><div class="kpi-l">Member leads</div><div class="kpi-v" style="color:#22c55e" data-v="members"></div><div class="kpi-c" data-c="members"></div></button>
           </div>
           <div class="chart">
-            <div class="chart-l" id="chart-l">REACH PER DAY · tap a card above to switch</div>
+            <div class="chart-l" id="chart-l">Reach per day</div>
             <div class="bars" id="bars"></div>
             <div class="tip" id="tip"></div>
           </div>
@@ -572,15 +571,15 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   <div class="wrap">
     <div class="sec-head">
       <h2>One login for every marketing job.</h2>
-      <p>Six tools' worth of work in one place. Scroll through what's inside.</p>
+      <p>Content, reviews, customers, local SEO and reporting, managed from a single platform.</p>
     </div>
     <div class="tour">
       <div class="tour-steps">
         <article class="tour-step on" data-i="0">
           <div class="tour-k">Content</div>
           <h3>A week of posts in about 10 minutes.</h3>
-          <p>Pick a topic and the AI writes a version for each platform in your voice. You tweak it, send it for approval, and schedule it.</p>
-          <ul class="tour-pts"><li>Separate copy for Facebook, Instagram and Google</li><li>Calendar with drag to reschedule</li><li>Nothing goes live without a yes</li></ul>
+          <p>Pick a topic and the AI writes a version for each platform in your voice. Review it, route it for sign-off, and schedule it.</p>
+          <ul class="tour-pts"><li>Separate copy for Facebook, Instagram and Google</li><li>Calendar with drag to reschedule</li><li>Approval workflow for owners and managers</li></ul>
           <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Content</span></div><div class="mk-body">
 <div class="mk-row"><span class="mk-chip on">Salt season</span><span class="mk-chip">Unlimited promo</span><span class="mk-chip">Holiday hours</span></div>
 <div class="mk-posts">
@@ -610,20 +609,20 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
         <article class="tour-step" data-i="2">
           <div class="tour-k">Customers</div>
           <h3>Every message, one inbox.</h3>
-          <p>Comments, messages and website chat in one place, with contacts and referrals beside them so nobody slips through.</p>
+          <p>Comments, messages and website chat in one place, with contacts and referrals beside them so no customer goes unanswered.</p>
           <ul class="tour-pts"><li>AI drafts replies from facts you set</li><li>Contacts with tags, import and export</li><li>Referral tracking from invite to reward</li></ul>
           <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Customers</span></div><div class="mk-body"><div class="mk-tabs"><span class="on">Inbox</span><span>Contacts</span><span>Referrals</span><span>Website chat</span></div><div class="mk-msg on"><span class="mk-av">J</span><div><b>Jasmine K.</b><p>Do you have a family plan for two cars?</p></div><span class="mk-ch" style="background:#1877F2"></span><small>2m</small></div><div class="mk-msg "><span class="mk-av">W</span><div><b>Website visitor</b><p>What time do you close on Sunday?</p></div><span class="mk-ch" style="background:#22c55e"></span><small>9m</small></div><div class="mk-msg "><span class="mk-av">C</span><div><b>Chris P.</b><p>Can I pause my membership in January?</p></div><span class="mk-ch" style="background:#E1306C"></span><small>1h</small></div><div class="mk-msg "><span class="mk-av">A</span><div><b>Alyssa M.</b><p>Referred by Tom, how do I get my free wash?</p></div><span class="mk-ch" style="background:#1877F2"></span><small>3h</small></div><div class="mk-reply" style="margin-top:12px"><small>AI draft</small>Hi Jasmine! Yes, add a second car for $10 a month on any plan. Want me to send the link?</div></div></div></div>
         </article>
         <article class="tour-step" data-i="3">
           <div class="tour-k">Local SEO</div>
-          <h3>Know where you stand down the street.</h3>
+          <h3>Know exactly where you rank locally.</h3>
           <p>Keep listings right, publish a page for every location, and see exactly how many reviews it takes to pass the leader.</p>
           <ul class="tour-pts"><li>Listings checklist across 7 directories</li><li>AI written location pages</li><li>Rank and competitor tracking</li></ul>
           <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Local SEO</span></div><div class="mk-body"><div class="mk-tabs"><span>Listings</span><span>Pages</span><span>Rankings</span><span class="on">Competitors</span></div><div class="mk-kpis"><div><small>Your rank</small><b>#2</b></div><div><small>Behind the leader</small><b>328 reviews</b></div><div><small>At 5 a week</small><b>16 weeks</b></div></div><div class="mk-comp "><span>Splash Express</span><div><i style="--w:100%"></i></div><b>4.6</b><small>1,140</small></div><div class="mk-comp you"><span>Your wash</span><div><i style="--w:71%"></i></div><b>4.7</b><small>812</small></div><div class="mk-comp "><span>Tidal Wave</span><div><i style="--w:57%"></i></div><b>4.3</b><small>655</small></div><div class="mk-comp "><span>Quick Shine</span><div><i style="--w:18%"></i></div><b>4.1</b><small>204</small></div></div></div></div>
         </article>
         <article class="tour-step" data-i="4">
           <div class="tour-k">Reports</div>
-          <h3>See the actual ad, and what it did.</h3>
+          <h3>See every ad and exactly what it delivered.</h3>
           <p>Ads, boosted posts and organic posts side by side. Open any one for a full breakdown, or group several into a report for the owner.</p>
           <ul class="tour-pts"><li>Spend, results and cost per result</li><li>Placements and audience by ad</li><li>Branded monthly report with a plain-English summary</li></ul>
           <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Reports</span></div><div class="mk-body">
@@ -638,7 +637,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
         </article>
         <article class="tour-step" data-i="5">
           <div class="tour-k">Projects and AI</div>
-          <h3>Run the work, not just the posts.</h3>
+          <h3>Plan and run every campaign.</h3>
           <p>A task board for grand openings and promos, and a marketing assistant one click away on every page.</p>
           <ul class="tour-pts"><li>Board and list views with owners and due dates</li><li>Ask AI for plans, ideas and copy</li><li>Your logo, colors and voice on everything</li></ul>
           <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Projects</span></div><div class="mk-body">
@@ -657,13 +656,13 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 
 <section id="how" class="band">
   <div class="wrap">
-    <div class="sec-head"><h2>Up and running in an hour.</h2><p>No developers and no new hardware. Connect your accounts and go.</p></div>
+    <div class="sec-head"><h2>Up and running in an hour.</h2><p>No developers or new hardware required.</p></div>
     <div class="steps-grid" id="steps">
       
       <div class="step"><div class="step-num">Step 1</div><div class="step-title">Connect your accounts</div><div class="step-desc">Sign in on Facebook and Google directly. We never see or store those passwords.</div></div>
       <div class="step"><div class="step-num">Step 2</div><div class="step-title">Set your brand voice</div><div class="step-desc">Tone, words to avoid, phone and website. The AI follows it everywhere.</div></div>
-      <div class="step"><div class="step-num">Step 3</div><div class="step-title">Create and approve</div><div class="step-desc">Draft a week of posts and clear your reviews in one sitting.</div></div>
-      <div class="step"><div class="step-num">Step 4</div><div class="step-title">Watch the numbers</div><div class="step-desc">Reports by location and by ad, so you know what to do more of.</div></div>
+      <div class="step"><div class="step-num">Step 3</div><div class="step-title">Create and publish</div><div class="step-desc">Draft a week of posts and clear your reviews in one sitting.</div></div>
+      <div class="step"><div class="step-num">Step 4</div><div class="step-title">Measure results</div><div class="step-desc">Reporting by location and by ad shows what's driving growth.</div></div>
     </div>
   </div>
 </section>
@@ -678,7 +677,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     <div class="rng-top"><label for="p-loc">How many locations?</label><output id="po-loc">3</output></div>
     <input type="range" id="p-loc" min="1" max="50" value="3"/>
     <div class="pr-ticks"><span>1</span><span>10</span><span>25</span><span>50+</span></div>
-    <div class="pr-disc" id="p-disc">Volume pricing kicks in at 5 locations</div>
+    <div class="pr-disc" id="p-disc">Volume pricing starts at 5 locations</div>
   </div>
   <div class="pricing-grid">
     <div class="price-card" data-plan="core">
@@ -701,7 +700,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
       <div class="price-tier">Growth</div>
       <div class="price-amount"><span data-per="149">$149</span><small>/site</small></div>
       <div class="price-period"><b data-total="149">$447</b> a month for <span class="n-loc">3</span> <span class="n-word">sites</span></div>
-      <div class="price-tagline">Everything you need to grow memberships and outrank the wash down the street.</div>
+      <div class="price-tagline">Everything needed to grow memberships and win local search.</div>
       <ul class="price-features">
         <li>Everything in Core</li>
         <li>Ads, boosted and organic post reports</li>
@@ -736,21 +735,20 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     <div class="cmp-line"><span>Car wash CRM platforms</span><div class="cmp-bar"><i id="cb-crm" style="background:#334155"></i></div><b id="cv-crm">$2,295+</b></div>
     <p class="fine">Review and messaging platforms commonly list $299 to $599 per location per month, often on annual contracts. Car wash CRMs commonly list $765 to $849 per location per month plus setup. These tools do different jobs, so many operators run more than one.</p>
   </div>
-  <p class="centered" style="color:var(--dim);font-size:14px;margin-top:26px;">Every account is set up personally. No contracts, no setup fee, cancel anytime. Over 25 sites? <a href="#contact" style="color:var(--cyan)">Let's talk</a>.</p>
+  <p class="centered" style="color:var(--dim);font-size:14px;margin-top:26px;">No contracts and no setup fees. Over 25 sites? <a href="#contact" style="color:var(--cyan)">Contact us for enterprise pricing</a>.</p>
 </section>
 
 <section id="faq" class="band">
   <div class="wrap faq-grid">
-  <div class="faq-head"><h2>Questions, answered.</h2><p>Something else on your mind? Email <a href="mailto:trenton@clearloopai.com">trenton@clearloopai.com</a>.</p></div>
+  <div class="faq-head"><h2>Questions, answered.</h2><p>Have another question? Email <a href="mailto:trenton@clearloopai.com">trenton@clearloopai.com</a>.</p></div>
   <div class="faq">
     <details><summary>Who builds Clearloop?</summary><p>People who have worked the lot, run sites and led marketing for car wash groups with more than 150 locations. Every feature started as a problem we had to solve ourselves.</p></details>
-    <details><summary>Does anything post without my approval?</summary><p>No. AI drafts posts and replies, and a person on your team approves them before they go out. You can also send drafts to an owner or manager for sign-off first.</p></details>
     <details><summary>Which platforms does it work with?</summary><p>Facebook, Instagram and Google Business Profile. Our direct connections to Google and Meta are rolling out now. Until yours is connected, you can still write, schedule, plan and track everything inside Clearloop.</p></details>
     <details><summary>How does pricing work?</summary><p>You pay per site, per month. Core is $99, Growth is $149 and Pro is $199 per site. You save 10% at 5 sites, 15% at 10 and 20% at 25. No setup fee and no contract. Cancel anytime.</p></details>
     <details><summary>Can I just sign up online?</summary><p>Not yet, on purpose. Every account is set up with you on a quick call so your brand, locations and voice are right from day one. Request access and we'll reach out within 1 business day.</p></details>
     <details><summary>Do you see my Facebook or Google passwords?</summary><p>Never. You sign in on Facebook and Google directly and grant access there. You can remove that access at any time. See our <a href="/privacy" style="color:var(--cyan)">Privacy Policy</a>.</p></details>
     <details><summary>I run several brands or manage washes for clients. Does that work?</summary><p>Yes. Pro includes white-label branding, a multi-client admin view, and separate logins so each business only sees its own data.</p></details>
-    <details><summary>What does the AI actually do?</summary><p>It drafts posts, review replies, message replies, location pages and report summaries, following the brand voice you set. It doesn't make up prices or hours, and every draft is editable. See our <a href="/ai-disclaimer" style="color:var(--cyan)">AI Disclaimer</a>.</p></details>
+    <details><summary>What does the AI do?</summary><p>It drafts posts, review replies, message replies, location pages and report summaries, following the brand voice you set. It doesn't make up prices or hours, and every draft is editable. See our <a href="/ai-disclaimer" style="color:var(--cyan)">AI Disclaimer</a>.</p></details>
   </div>
   </div>
 </section>
@@ -871,7 +869,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   }
   function drawBars(){
     var d = DATA[metric], arr = range === 7 ? d.d7 : d.d30, max = Math.max.apply(null, arr), box = $('#bars');
-    $('#chart-l').textContent = d.l + ' · tap a card above to switch';
+    $('#chart-l').textContent = d.l.charAt(0) + d.l.slice(1).toLowerCase();
     if (box.children.length !== arr.length){
       box.innerHTML = arr.map(function(_, i){ return '<div class="bcol" data-i="' + i + '"><div class="bfill" style="height:0"></div><div class="bday">' + (range === 7 ? DAYS[i] : (i % 5 === 0 ? (i + 1) : '')) + '</div></div>'; }).join('');
       $$('.bcol', box).forEach(function(c){
@@ -918,7 +916,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     var i = +b.dataset.post, s = $('#rs' + i);
     if (s.classList.contains('p-ok')) return;
     s.className = 'pill p-ok'; s.style.marginLeft = 'auto'; s.textContent = 'Replied (demo)'; b.textContent = 'Posted'; b.disabled = true;
-    left--; $('#rv-count').textContent = left ? left + ' need a reply' : 'All caught up 🎉'; $('#rv-count').className = 'pill ' + (left ? 'p-warn' : 'p-ok');
+    left--; $('#rv-count').textContent = left ? left + ' need a reply' : 'All caught up'; $('#rv-count').className = 'pill ' + (left ? 'p-warn' : 'p-ok');
   }); });
 
   /* ───── Demo: content ───── */
@@ -993,7 +991,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     function per(base){ return Math.round(base * (1 - d)); }
     $$('[data-per]').forEach(function(e){ e.textContent = '$' + per(+e.dataset.per); });
     $$('[data-total]').forEach(function(e){ e.textContent = money(per(+e.dataset.total) * n); });
-    $('#p-disc').textContent = d ? Math.round(d * 100) + '% volume discount applied for ' + n + ' sites' : 'Volume pricing kicks in at 5 locations';
+    $('#p-disc').textContent = d ? Math.round(d * 100) + '% volume discount applied for ' + n + ' sites' : 'Volume pricing starts at 5 locations';
     var us = per(149) * n, rev = 299 * n, crm = 765 * n, max = crm;
     $('#cv-us').textContent = money(us); $('#cv-rev').textContent = money(rev) + '+'; $('#cv-crm').textContent = money(crm) + '+';
     $('#cb-us').style.width = (us / max * 100) + '%'; $('#cb-rev').style.width = (rev / max * 100) + '%'; $('#cb-crm').style.width = '100%';
