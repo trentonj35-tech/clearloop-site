@@ -632,7 +632,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   <div class="faq">
     <details><summary>Does anything post without my approval?</summary><p>No. AI drafts posts and replies, and a person on your team approves them before they go out. You can also send drafts to an owner or manager for sign-off first.</p></details>
     <details><summary>Which platforms does it work with?</summary><p>Facebook, Instagram and Google Business Profile. Our direct connections to Google and Meta are rolling out now. Until yours is connected, you can still write, schedule, plan and track everything inside Clearloop.</p></details>
-    <details><summary>How does pricing work?</summary><p>You pay per site, per month. Core is $99, Growth is $149 and Pro is $199 per site, with 10% off at 5 sites, 15% off at 10 and 20% off at 25. No setup fee and no contract. Cancel anytime.</p></details>
+    <details><summary>How does pricing work?</summary><p>You pay per site, per month. Core is $99, Growth is $149 and Pro is $199 per site. You save 10% at 5 sites, 15% at 10 and 20% at 25. No setup fee and no contract. Cancel anytime.</p></details>
     <details><summary>Can I just sign up online?</summary><p>Not yet, on purpose. Every account is set up with you on a quick call so your brand, locations and voice are right from day one. Request access and we'll reach out within 1 business day.</p></details>
     <details><summary>Do you see my Facebook or Google passwords?</summary><p>Never. You sign in on Facebook and Google directly and grant access there. You can remove that access at any time. See our <a href="/privacy" style="color:var(--cyan)">Privacy Policy</a>.</p></details>
     <details><summary>I run several brands or manage washes for clients. Does that work?</summary><p>Yes. Pro includes white-label branding, a multi-client admin view, and separate logins so each business only sees its own data.</p></details>
@@ -877,10 +877,11 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     $('#po-loc').textContent = n + (n === 50 ? '+' : '');
     $$('.n-loc').forEach(function(e){ e.textContent = n + (n === 50 ? '+' : ''); });
     $$('.n-word').forEach(function(e){ e.textContent = word; });
-    $$('[data-per]').forEach(function(e){ var per = +e.dataset.per * (1 - d); e.textContent = '$' + (Math.round(per * 100) / 100).toString().replace(/\.(\d)$/, '.$10'); });
-    $$('[data-total]').forEach(function(e){ e.textContent = money(+e.dataset.total * (1 - d) * n); });
+    function per(base){ return Math.round(base * (1 - d)); }
+    $$('[data-per]').forEach(function(e){ e.textContent = '$' + per(+e.dataset.per); });
+    $$('[data-total]').forEach(function(e){ e.textContent = money(per(+e.dataset.total) * n); });
     $('#p-disc').textContent = d ? Math.round(d * 100) + '% volume discount applied for ' + n + ' sites' : 'Volume pricing kicks in at 5 locations';
-    var us = 149 * (1 - d) * n, rev = 299 * n, crm = 765 * n, max = crm;
+    var us = per(149) * n, rev = 299 * n, crm = 765 * n, max = crm;
     $('#cv-us').textContent = money(us); $('#cv-rev').textContent = money(rev) + '+'; $('#cv-crm').textContent = money(crm) + '+';
     $('#cb-us').style.width = (us / max * 100) + '%'; $('#cb-rev').style.width = (rev / max * 100) + '%'; $('#cb-crm').style.width = '100%';
   }
