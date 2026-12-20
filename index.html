@@ -10,11 +10,13 @@
 <meta property="og:url" content="https://www.clearloopai.com"/>
 <meta name="theme-color" content="#030810"/>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-:root{--navy:#030810;--navy2:#071020;--navy3:#0c1a30;--blue:#1a6fc4;--blue2:#0ea5e9;--cyan:#38bdf8;--cyan2:#7dd3fc;--green:#22c55e;--amber:#f59e0b;--purple:#8b5cf6;--pink:#ec4899;--red:#ef4444;--text:#f8fafc;--muted:#cbd5e1;--dim:#94a3b8;--border:rgba(255,255,255,0.1);}
+:root{--navy:#030810;--navy2:#071020;--navy3:#0c1a30;--blue:#1a6fc4;--blue2:#0ea5e9;--cyan:#38bdf8;--cyan2:#7dd3fc;--green:#22c55e;--amber:#f59e0b;--purple:#8b5cf6;--pink:#ec4899;--red:#ef4444;--text:#f8fafc;--muted:#c3cede;--dim:#8b9ab0;--border:rgba(255,255,255,0.1);}
 html{scroll-behavior:smooth;scroll-padding-top:70px;}
-body{background:var(--navy);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;overflow-x:hidden;}
+body{background:var(--navy);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;font-feature-settings:'cv11','ss01';overflow-x:hidden;}
 a{color:inherit;}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px;}
 button{font-family:inherit;}
@@ -24,7 +26,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(3,8,16,0.82)
 nav.scrolled{border-bottom-color:var(--border);background:rgba(3,8,16,0.92);}
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
 .nav-logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#1a6fc4,#0ea5e9);border-radius:9px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(14,165,233,0.4);flex-shrink:0;}
-.nav-logo-name{font-size:17px;font-weight:900;}
+.nav-logo-name{font-size:17px;font-weight:800;}
 .nav-logo-sub{font-size:9px;color:var(--cyan);letter-spacing:0.8px;display:block;margin-top:-2px;}
 .nav-links{display:flex;align-items:center;gap:6px;}
 .nav-links a{color:var(--dim);text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border-radius:8px;transition:color .2s,background .2s;}
@@ -38,11 +40,11 @@ nav.scrolled{border-bottom-color:var(--border);background:rgba(3,8,16,0.92);}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 20px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;border:none;font-family:inherit;color:inherit;}
-.btn-primary{background:linear-gradient(135deg,#1a6fc4,#0ea5e9);color:#fff;box-shadow:0 4px 20px rgba(14,165,233,0.3);}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(14,165,233,0.45);}
+.btn-primary{background:#0e8fe0;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);}
+.btn-primary:hover{background:#1a9bec;}
 .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.2);color:var(--text);}
 .btn-outline:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.35);}
-.btn-lg{padding:14px 30px;font-size:16px;border-radius:12px;}
+.btn-lg{padding:14px 26px;font-size:16px;border-radius:11px;}
 .btn-sm{padding:7px 14px;font-size:12px;border-radius:8px;}
 .btn-ghost{background:transparent;border:none;color:var(--dim);font-size:14px;cursor:pointer;font-weight:600;}
 .btn-ghost:hover{color:var(--text);}
@@ -55,17 +57,17 @@ nav.scrolled{border-bottom-color:var(--border);background:rgba(3,8,16,0.92);}
 .orb3{width:400px;height:400px;top:80px;right:-100px;background:radial-gradient(circle,rgba(236,72,153,0.1) 0%,transparent 65%);}
 .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);pointer-events:none;}
 .badge-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);color:var(--cyan2);font-size:12px;font-weight:700;padding:6px 16px;border-radius:20px;margin-bottom:24px;position:relative;}
-.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--green);}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
-h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;line-height:1.05;letter-spacing:-2.5px;margin-bottom:22px;position:relative;}
+h1{font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1.04;letter-spacing:-0.045em;margin-bottom:22px;position:relative;}
 .grad{background:linear-gradient(120deg,#7dd3fc,#38bdf8 45%,#0ea5e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.hero-sub{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:600px;margin:0 auto 36px;line-height:1.7;position:relative;}
+.hero-sub{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:600px;margin:0 auto 36px;line-height:1.7;position:relative;}
 .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:30px;position:relative;}
 .hero-trust{list-style:none;display:flex;gap:26px;justify-content:center;flex-wrap:wrap;position:relative;font-size:14px;color:var(--muted);font-weight:600;}
 .hero-trust li{display:flex;align-items:center;gap:7px;}
 .hero-trust svg{color:var(--green);}
 .hero-stats{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;position:relative;}
-.stat-num{font-size:26px;font-weight:900;}
+.stat-num{font-size:26px;font-weight:800;}
 .stat-label{font-size:13px;color:var(--dim);font-weight:500;margin-top:2px;}
 
 /* Interactive demo */
@@ -89,7 +91,7 @@ h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;line-height:1.05;letter-spac
 .dpane.on{display:block;}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .dh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
-.dh h4{font-size:17px;font-weight:900;}
+.dh h4{font-size:17px;font-weight:800;}
 .seg{display:inline-flex;border:1px solid var(--border);border-radius:9px;padding:2px;}
 .seg button{background:none;border:none;color:var(--dim);font-size:11px;font-weight:800;padding:5px 10px;border-radius:7px;cursor:pointer;}
 .seg button.on{background:rgba(56,189,248,0.15);color:var(--text);}
@@ -97,8 +99,8 @@ h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;line-height:1.05;letter-spac
 .kpi{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:11px 13px;cursor:pointer;transition:border-color .2s,background .2s;text-align:left;color:inherit;}
 .kpi:hover{border-color:rgba(56,189,248,0.3);}
 .kpi.on{border-color:rgba(56,189,248,0.55);background:rgba(56,189,248,0.08);}
-.kpi-l{font-size:10px;color:var(--dim);font-weight:800;}
-.kpi-v{font-size:20px;font-weight:900;margin-top:2px;font-variant-numeric:tabular-nums;}
+.kpi-l{font-size:11.5px;color:var(--dim);font-weight:800;}
+.kpi-v{font-size:20px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;}
 .kpi-c{font-size:10px;color:var(--green);font-weight:800;}
 .chart{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;position:relative;}
 .chart-l{font-size:10px;color:var(--dim);font-weight:800;margin-bottom:10px;}
@@ -136,7 +138,7 @@ h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;line-height:1.05;letter-spac
 .ad{border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s;background:#fff;color:#050505;position:relative;}
 .ad:hover{transform:translateY(-2px);}
 .ad.sel{outline:2px solid var(--cyan);outline-offset:2px;}
-.ad-img{height:92px;display:flex;flex-direction:column;justify-content:center;padding:10px 12px;color:#fff;font-weight:900;font-size:17px;line-height:1.05;}
+.ad-img{height:92px;display:flex;flex-direction:column;justify-content:center;padding:10px 12px;color:#fff;font-weight:800;font-size:17px;line-height:1.05;}
 .ad-img small{font-size:10px;font-weight:700;opacity:.9;margin-top:4px;}
 .ad-meta{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:7px 4px;font-size:10px;color:#65676b;}
 .ad-meta b{display:block;color:#050505;font-size:13px;}
@@ -150,7 +152,7 @@ h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;line-height:1.05;letter-spac
 /* Sections */
 section{padding:96px 5%;}
 .section-label{font-size:12px;color:var(--cyan);letter-spacing:1.2px;text-transform:uppercase;font-weight:800;margin-bottom:12px;}
-h2{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-1px;line-height:1.12;margin-bottom:18px;}
+h2{font-size:clamp(30px,3.8vw,46px);font-weight:800;letter-spacing:-0.035em;line-height:1.1;margin-bottom:18px;}
 .section-sub{font-size:18px;color:var(--muted);max-width:560px;line-height:1.65;margin-bottom:44px;}
 .centered{text-align:center;}
 .centered .section-sub{margin:0 auto 44px;}
@@ -172,7 +174,7 @@ h2{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-1px;line-heigh
 .fx-panel{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:20px;padding:28px;min-height:420px;}
 .fx-pane{display:none;animation:fade .35s ease;}
 .fx-pane.on{display:block;}
-.fx-pane h3{font-size:24px;font-weight:900;margin-bottom:8px;}
+.fx-pane h3{font-size:24px;font-weight:800;margin-bottom:8px;}
 .fx-pane > p{color:var(--muted);font-size:15px;margin-bottom:20px;max-width:560px;}
 .fx-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
 .fx-card{background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:16px;}
@@ -181,19 +183,126 @@ h2{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-1px;line-heigh
 .status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;margin-top:16px;color:var(--dim);}
 .status i{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block;}
 
+
+/* Feature tour */
+.sec-head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:56px;}
+.sec-head h2{margin:0;}
+.sec-head p{font-size:19px;color:var(--muted);line-height:1.6;max-width:460px;}
+.tour{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:64px;position:relative;}
+.tour-step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .4s;}
+.tour-step.on{opacity:1;}
+.tour-step:first-child{min-height:56vh;justify-content:flex-start;padding-top:40px;}
+.tour-step:last-child{min-height:60vh;}
+.tour-k{font-size:14px;font-weight:700;color:var(--cyan);margin-bottom:10px;}
+.tour-step h3{font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-0.03em;line-height:1.15;margin-bottom:14px;}
+.tour-step > p{font-size:18px;color:var(--muted);line-height:1.65;margin-bottom:20px;max-width:460px;}
+.tour-pts{list-style:none;display:grid;gap:10px;}
+.tour-pts li{display:flex;gap:10px;font-size:16px;color:var(--text);}
+.tour-pts li::before{content:'';width:18px;height:18px;flex-shrink:0;margin-top:3px;border-radius:50%;background:rgba(34,197,94,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322c55e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;}
+.tour-step .tour-mock{display:none;}
+.tour-stage{position:sticky;top:120px;height:520px;align-self:start;}
+.tour-stage .tour-mock{position:absolute;top:0;left:0;right:0;display:block;opacity:0;transform:translateY(18px) scale(.985);transition:opacity .45s ease,transform .45s ease;pointer-events:none;}
+.tour-stage .tour-mock.on{opacity:1;transform:none;pointer-events:auto;}
+.tour-dots{position:absolute;bottom:0;left:0;right:0;display:flex;gap:8px;justify-content:center;}
+.tour-dots button{width:8px;height:8px;border-radius:8px;border:none;background:rgba(255,255,255,.2);cursor:pointer;transition:width .3s,background .3s;padding:0;}
+.tour-dots button.on{width:26px;background:var(--cyan);}
+.mk{background:#0a1222;border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.5);}
+.mk-bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);}
+.mk-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.15);}
+.mk-bar span{margin-left:10px;font-size:13px;font-weight:700;color:var(--dim);}
+.mk-body{padding:18px;flex:1;overflow:hidden;font-size:13px;}
+.mk-row,.mk-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.mk-chip{padding:6px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.1);color:var(--dim);font-weight:700;font-size:12px;}
+.mk-chip.on{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.5);color:var(--text);}
+.mk-tabs{border-bottom:1px solid rgba(255,255,255,.07);gap:18px;}
+.mk-tabs span{padding-bottom:9px;font-weight:700;color:var(--dim);font-size:12.5px;}
+.mk-tabs span.on{color:var(--text);box-shadow:inset 0 -2px 0 var(--cyan);}
+.mk-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.mk-post{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px;}
+.mk-post b{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:8px;}
+.mk-post b i{width:8px;height:8px;border-radius:50%;}
+.mk-post p{color:var(--muted);line-height:1.55;font-size:12.5px;min-height:96px;}
+.mk-post small{color:var(--dim);font-size:11px;}
+.mk-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;}
+.mk-btn{background:#0ea5e9;color:#fff;font-weight:700;font-size:12px;padding:8px 14px;border-radius:9px;}
+.mk-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.mk-pill.amber{background:rgba(245,158,11,.15);color:#fcd34d;}.mk-pill.red{background:rgba(239,68,68,.15);color:#fca5a5;}.mk-pill.green{background:rgba(34,197,94,.15);color:#86efac;}.mk-pill.blue{background:rgba(56,189,248,.15);color:#7dd3fc;}
+.mk-split{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start;}
+.mk-review{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px;margin-bottom:10px;background:rgba(255,255,255,.03);}
+.mk-review.dim{opacity:.6;}
+.mk-rt{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.mk-stars{color:#f59e0b;letter-spacing:1px;}.mk-stars em{font-style:normal;color:rgba(255,255,255,.18);}
+.mk-review p,.mk-msg p{color:var(--muted);line-height:1.5;}
+.mk-reply{margin-top:10px;border-left:2px solid var(--cyan);background:rgba(56,189,248,.07);padding:9px 11px;border-radius:0 9px 9px 0;line-height:1.5;color:var(--text);}
+.mk-reply small{display:block;color:var(--cyan2);font-weight:700;font-size:11px;margin-bottom:3px;}
+.mk-rating{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px;background:rgba(255,255,255,.03);}
+.mk-big{font-size:36px;font-weight:800;letter-spacing:-1px;line-height:1;}
+.mk-rating > small{color:var(--dim);display:block;margin-bottom:10px;}
+.mk-hb{display:grid;grid-template-columns:12px 1fr;gap:8px;align-items:center;margin:6px 0;color:var(--dim);font-size:11px;}
+.mk-hb i,.mk-comp div i{display:block;height:7px;border-radius:7px;background:linear-gradient(90deg,#f59e0b,#fbbf24);width:0;transition:width .8s cubic-bezier(.2,.8,.2,1) .15s;}
+.tour-mock.on .mk-hb i,.tour-mock.on .mk-comp div i{width:var(--w);}
+.mk-msg{display:grid;grid-template-columns:32px 1fr 8px 30px;gap:10px;align-items:center;padding:10px;border-radius:10px;}
+.mk-msg.on{background:rgba(56,189,248,.09);}
+.mk-msg b{font-size:13px;}
+.mk-msg p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;}
+.mk-msg small{color:var(--dim);text-align:right;}
+.mk-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#1a6fc4,#38bdf8);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;}
+.mk-av.sm{width:28px;height:28px;font-size:12px;}
+.mk-ch{width:8px;height:8px;border-radius:50%;}
+.mk-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.mk-kpis.two{grid-template-columns:1fr 1fr;}
+.mk-kpis div{border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:10px 12px;background:rgba(255,255,255,.03);}
+.mk-kpis small{display:block;color:var(--dim);font-size:11px;font-weight:600;}
+.mk-kpis b{font-size:19px;font-weight:800;letter-spacing:-.5px;}
+.mk-comp{display:grid;grid-template-columns:110px 1fr 34px 44px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);color:var(--muted);}
+.mk-comp div{height:7px;background:rgba(255,255,255,.06);border-radius:7px;}
+.mk-comp div i{background:#475569;}
+.mk-comp.you span,.mk-comp.you b{color:var(--text);font-weight:700;}
+.mk-comp.you div i{background:linear-gradient(90deg,#1a6fc4,#38bdf8);}
+.mk-comp small{color:var(--dim);text-align:right;}
+.mk-ad{background:#fff;color:#050505;border-radius:12px;overflow:hidden;}
+.mk-ad-top{display:flex;gap:8px;align-items:center;padding:10px;}
+.mk-ad-top b{font-size:12.5px;display:block;}.mk-ad-top small{color:#65676b;font-size:11px;}
+.mk-ad p{padding:0 10px 10px;font-size:12.5px;line-height:1.45;}
+.mk-ad-img{height:150px;background:linear-gradient(135deg,#0369a1,#38bdf8);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:16px;}
+.mk-ad-img b{font-size:28px;font-weight:800;letter-spacing:-.5px;}
+.mk-spark{width:100%;height:90px;display:block;}
+.mk-note{color:var(--dim);font-size:11px;}
+.mk-board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
+.mk-board h5{font-size:11px;color:var(--dim);font-weight:700;margin-bottom:8px;}
+.mk-card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;margin-bottom:8px;font-weight:600;display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+.mk-ai{border:1px solid rgba(56,189,248,.25);background:rgba(56,189,248,.05);border-radius:12px;padding:12px;}
+.mk-ai small{color:var(--cyan2);font-weight:700;font-size:11px;}
+.mk-ai p{color:var(--muted);line-height:1.5;margin-top:6px;}
+.mk-ai p.q{color:var(--text);font-weight:700;}
+@media(max-width:960px){
+  .sec-head{grid-template-columns:1fr;gap:12px;margin-bottom:36px;}
+  .tour{grid-template-columns:minmax(0,1fr);gap:0;}
+  .tour-steps,.tour-step,.tour-mock,.mk,.mk-body{min-width:0;}
+  .mk-msg p{white-space:normal;}
+  .mk-kpis{grid-template-columns:1fr 1fr;}
+  .tour-stage{display:none;}
+  .tour-step,.tour-step:first-child,.tour-step:last-child{min-height:0;opacity:1;padding:0 0 64px;}
+  .tour-step .tour-mock{display:block;margin-top:24px;height:auto;}
+  .tour-step .mk{height:auto;}
+  .tour-step .tour-mock .mk-hb i,.tour-step .tour-mock .mk-comp div i{width:var(--w);}
+  .mk-posts{grid-template-columns:1fr;}.mk-post p{min-height:0;}
+  .mk-split{grid-template-columns:1fr;}
+  .mk-comp{grid-template-columns:90px 1fr 30px 40px;}
+}
+
 /* Steps */
-.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative;}
 .steps-line{position:absolute;top:30px;left:12.5%;right:12.5%;height:2px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;}
 .steps-line i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width 1.6s cubic-bezier(.2,.8,.2,1);}
 .steps-grid.in .steps-line i{width:100%;}
-.step{text-align:center;padding:0 16px;position:relative;}
-.step-num{width:60px;height:60px;border-radius:50%;background:var(--navy3);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;margin:0 auto 18px;border:3px solid var(--navy);box-shadow:0 0 0 1px rgba(56,189,248,0.3);transition:background .4s;}
-.steps-grid.in .step-num{background:linear-gradient(135deg,#1a6fc4,#0ea5e9);box-shadow:0 0 0 1px rgba(56,189,248,0.3),0 8px 20px rgba(14,165,233,0.25);}
-.steps-grid.in .step:nth-child(3) .step-num{transition-delay:.4s}
-.steps-grid.in .step:nth-child(4) .step-num{transition-delay:.8s}
-.steps-grid.in .step:nth-child(5) .step-num{transition-delay:1.2s}
-.step-title{font-size:15px;font-weight:800;margin-bottom:8px;}
-.step-desc{font-size:13px;color:var(--dim);line-height:1.6;}
+.step{text-align:left;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);position:relative;}
+.step::before{content:'';position:absolute;top:-1px;left:0;height:2px;width:0;background:var(--cyan);transition:width .8s ease;}
+.steps-grid.in .step::before{width:100%;}
+.steps-grid.in .step:nth-child(2)::before{transition-delay:.25s}.steps-grid.in .step:nth-child(3)::before{transition-delay:.5s}.steps-grid.in .step:nth-child(4)::before{transition-delay:.75s}
+.step-num{font-size:14px;font-weight:700;color:var(--cyan);margin-bottom:12px;}
+.step-title{font-size:19px;font-weight:700;letter-spacing:-0.01em;margin-bottom:8px;}
+.step-desc{font-size:15.5px;color:var(--muted);line-height:1.6;}
 
 /* Calculator */
 .calc{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;max-width:1000px;margin:0 auto;}
@@ -202,12 +311,12 @@ h2{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-1px;line-heigh
 .rng{margin-bottom:22px;}
 .rng-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
 .rng-top label{font-size:14px;font-weight:700;color:var(--muted);}
-.rng-top output{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;}
+.rng-top output{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;}
 input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--blue2) var(--p,50%),rgba(255,255,255,0.1) var(--p,50%));outline:none;}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(14,165,233,0.35);cursor:pointer;}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(14,165,233,0.35);cursor:pointer;}
 .rng small{font-size:12px;color:var(--dim);}
-.big{font-size:56px;font-weight:900;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums;}
+.big{font-size:56px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums;}
 .out-l{font-size:13px;color:var(--dim);font-weight:700;margin-bottom:6px;}
 .out-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07);font-size:14px;color:var(--muted);}
 .out-row b{color:var(--text);font-variant-numeric:tabular-nums;}
@@ -239,23 +348,28 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-ra
 .price-card.fit .fit-tag{display:block;}
 .popular-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#1a6fc4,#0ea5e9);color:#fff;font-size:11px;font-weight:800;padding:5px 16px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 14px rgba(14,165,233,0.3);}
 .price-tier{font-size:18px;font-weight:800;color:var(--text);margin-bottom:14px;}
-.price-amount{font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:4px;}
+.price-amount{font-size:50px;font-weight:800;letter-spacing:-0.04em;line-height:1;margin-bottom:4px;}
 .price-period{font-size:14px;color:var(--dim);margin-bottom:14px;}
-.price-tagline{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.6;}
+.price-tagline{font-size:15px;color:var(--muted);margin-bottom:22px;line-height:1.6;}
 .price-features{list-style:none;margin-bottom:28px;flex:1;}
-.price-features li{font-size:13px;color:var(--muted);padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;gap:8px;align-items:flex-start;line-height:1.5;}
+.price-features li{font-size:14.5px;color:var(--muted);padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;gap:8px;align-items:flex-start;line-height:1.5;}
 .price-features li::before{content:'✓';color:var(--green);font-weight:800;flex-shrink:0;}
 .price-features li.off{color:var(--dim);}
 .price-features li.off::before{content:'–';color:var(--dim);}
 
 /* FAQ */
-.faq{max-width:780px;margin:0 auto;}
+.faq-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:64px;align-items:start;}
+.faq-head{position:sticky;top:110px;}
+.faq-head p{color:var(--muted);font-size:17px;margin-top:6px;}
+.faq-head a{color:var(--cyan2);}
+.faq{max-width:780px;}
+@media(max-width:960px){.faq-grid{grid-template-columns:minmax(0,1fr);gap:24px;}.faq-head{position:static;}}
 .faq details{border-bottom:1px solid var(--border);}
-.faq summary{list-style:none;cursor:pointer;padding:20px 4px;font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+.faq summary{list-style:none;cursor:pointer;padding:20px 4px;font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:16px;}
 .faq summary::-webkit-details-marker{display:none;}
 .faq summary::after{content:'+';font-size:24px;color:var(--cyan);font-weight:400;transition:transform .2s;}
 .faq details[open] summary::after{transform:rotate(45deg);}
-.faq details p{padding:0 4px 20px;color:var(--muted);font-size:15px;line-height:1.75;}
+.faq details p{padding:0 4px 22px;color:var(--muted);font-size:16px;line-height:1.7;max-width:620px;}
 
 /* Integrations */
 .works-with{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;padding:26px 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:14px;color:var(--dim);}
@@ -279,7 +393,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-ra
 .form-field select:invalid{color:rgba(255,255,255,0.4);}
 .form-field select option{background:#071020;color:var(--text);}
 .form-success{text-align:center;padding:30px;display:none;}
-.form-success h3{font-size:22px;font-weight:900;margin:12px 0 8px;}
+.form-success h3{font-size:22px;font-weight:800;margin:12px 0 8px;}
 .form-success p{color:var(--muted);font-size:14px;}
 .ok-ic{width:56px;height:56px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;background:rgba(34,197,94,0.15);color:var(--green);}
 
@@ -323,9 +437,8 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   .posts,.ads{grid-template-columns:1fr;}
   .ads .ad:nth-child(n+3){display:none;}
   .fx-grid{grid-template-columns:1fr;}
-  .steps-grid{grid-template-columns:1fr 1fr;row-gap:28px;}
+  .steps-grid{grid-template-columns:1fr 1fr;row-gap:32px;}
   .steps-line{display:none;}
-  .steps-grid .step-num{background:linear-gradient(135deg,#1a6fc4,#0ea5e9);}
   .pricing-grid{grid-template-columns:1fr;}
   .form-grid{grid-template-columns:1fr;}
   footer{flex-direction:column;text-align:center;}
@@ -367,8 +480,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 </div>
 
 <section class="hero">
-  <div class="grid-bg"></div>
-  <div class="orb orb1"></div>
+    <div class="orb orb1"></div>
   <div class="badge-pill"><span class="badge-dot"></span>Built by car wash operators</div>
   <h1>The marketing platform<br><span class="grad">built for car washes.</span></h1>
   <p class="hero-sub">Posts, reviews, messages, local SEO and ad reporting for every location, in one dashboard. AI writes in your voice. You approve before anything goes out.</p>
@@ -455,82 +567,103 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   <b><i style="background:#4285F4"></i>Google Business Profile</b>
 </div>
 
-<!-- Feature explorer -->
-<section id="features">
+<!-- Feature tour -->
+<section id="features" class="tour-sec">
   <div class="wrap">
-    <div class="centered">
-      <h2>One login.<br>Every marketing job.</h2>
-      <p class="section-sub">Stop juggling six tools. Pick an area to see what's inside.</p>
+    <div class="sec-head">
+      <h2>One login for every marketing job.</h2>
+      <p>Six tools' worth of work in one place. Scroll through what's inside.</p>
     </div>
-    <div class="fx reveal">
-      <div class="fx-list" role="tablist" aria-label="Feature areas">
-        <button class="fx-item on" data-fx="content" role="tab" aria-selected="true"><div class="fx-t"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span>Content</div><div class="fx-d">Write, schedule and approve posts.</div></button>
-        <button class="fx-item" data-fx="reviews" role="tab" aria-selected="false"><div class="fx-t"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Reviews</div><div class="fx-d">Answer every review in your voice.</div></button>
-        <button class="fx-item" data-fx="customers" role="tab" aria-selected="false"><div class="fx-t"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.5 3.5 5.2"/></svg></span>Customers</div><div class="fx-d">Inbox, contacts, referrals and website chat.</div></button>
-        <button class="fx-item" data-fx="seo" role="tab" aria-selected="false"><div class="fx-t"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Local SEO</div><div class="fx-d">Listings, location pages, rankings and QR codes.</div></button>
-        <button class="fx-item" data-fx="reports" role="tab" aria-selected="false"><div class="fx-t"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reports</div><div class="fx-d">Ads, boosted and organic posts, side by side.</div></button>
-        <button class="fx-item" data-fx="projects" role="tab" aria-selected="false"><div class="fx-t"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Projects and AI</div><div class="fx-d">A task board and an assistant on every page.</div></button>
+    <div class="tour">
+      <div class="tour-steps">
+        <article class="tour-step on" data-i="0">
+          <div class="tour-k">Content</div>
+          <h3>A week of posts in about 10 minutes.</h3>
+          <p>Pick a topic and the AI writes a version for each platform in your voice. You tweak it, send it for approval, and schedule it.</p>
+          <ul class="tour-pts"><li>Separate copy for Facebook, Instagram and Google</li><li>Calendar with drag to reschedule</li><li>Nothing goes live without a yes</li></ul>
+          <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Content</span></div><div class="mk-body">
+<div class="mk-row"><span class="mk-chip on">Salt season</span><span class="mk-chip">Unlimited promo</span><span class="mk-chip">Holiday hours</span></div>
+<div class="mk-posts">
+ <div class="mk-post"><b><i style="background:#1877F2"></i>Facebook</b><p>Salt season is here. Our underbody flush keeps road salt off your frame all winter. Unlimited members wash as often as they like.</p><small>182 / 500</small></div>
+ <div class="mk-post"><b><i style="background:#E1306C"></i>Instagram</b><p>Salt doesn't stand a chance. Underbody flush on every wash this week.</p><small>#carwash #winter</small></div>
+ <div class="mk-post"><b><i style="background:#4285F4"></i>Google</b><p>Winter tip: wash every 10 days to stop salt damage. Open daily 8 to 7.</p><small>Call now</small></div>
+</div>
+<div class="mk-foot"><span class="mk-pill amber">Waiting on approval</span><span class="mk-btn">Send for approval</span></div></div></div></div>
+        </article>
+        <article class="tour-step" data-i="1">
+          <div class="tour-k">Reviews</div>
+          <h3>Answer every review the same day.</h3>
+          <p>Google and Facebook reviews land in one list with the urgent ones on top. Reply with a draft that already sounds like your team.</p>
+          <ul class="tour-pts"><li>One and two star reviews flagged first</li><li>Replies that use the customer's name</li><li>QR counter cards and texts to get more reviews</li></ul>
+          <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Reviews</span></div><div class="mk-body">
+<div class="mk-split">
+ <div>
+  <div class="mk-review"><div class="mk-rt"><b>Dana R.</b><span class="mk-stars">★★<em>★★★</em></span><span class="mk-pill red">Urgent</span></div><p>Waited 20 minutes and the dryer missed the back half of my truck.</p>
+   <div class="mk-reply"><small>AI draft in your voice</small>Dana, sorry about that. That's not the wash we want you driving away with. Stop back this week and your next one is on us. Ask for the manager on duty.</div></div>
+  <div class="mk-review dim"><div class="mk-rt"><b>Marcus T.</b><span class="mk-stars">★★★★★</span><span class="mk-pill green">Replied</span></div><p>Best unlimited plan in town. In and out in 4 minutes.</p></div>
+ </div>
+ <div class="mk-rating"><div class="mk-big">4.7</div><small>312 reviews</small>
+  <div class="mk-hb"><span>5</span><i style="--w:78%"></i></div><div class="mk-hb"><span>4</span><i style="--w:12%"></i></div><div class="mk-hb"><span>3</span><i style="--w:4%"></i></div><div class="mk-hb"><span>2</span><i style="--w:3%"></i></div><div class="mk-hb"><span>1</span><i style="--w:3%"></i></div>
+ </div>
+</div></div></div></div>
+        </article>
+        <article class="tour-step" data-i="2">
+          <div class="tour-k">Customers</div>
+          <h3>Every message, one inbox.</h3>
+          <p>Comments, messages and website chat in one place, with contacts and referrals beside them so nobody slips through.</p>
+          <ul class="tour-pts"><li>AI drafts replies from facts you set</li><li>Contacts with tags, import and export</li><li>Referral tracking from invite to reward</li></ul>
+          <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Customers</span></div><div class="mk-body"><div class="mk-tabs"><span class="on">Inbox</span><span>Contacts</span><span>Referrals</span><span>Website chat</span></div><div class="mk-msg on"><span class="mk-av">J</span><div><b>Jasmine K.</b><p>Do you have a family plan for two cars?</p></div><span class="mk-ch" style="background:#1877F2"></span><small>2m</small></div><div class="mk-msg "><span class="mk-av">W</span><div><b>Website visitor</b><p>What time do you close on Sunday?</p></div><span class="mk-ch" style="background:#22c55e"></span><small>9m</small></div><div class="mk-msg "><span class="mk-av">C</span><div><b>Chris P.</b><p>Can I pause my membership in January?</p></div><span class="mk-ch" style="background:#E1306C"></span><small>1h</small></div><div class="mk-msg "><span class="mk-av">A</span><div><b>Alyssa M.</b><p>Referred by Tom, how do I get my free wash?</p></div><span class="mk-ch" style="background:#1877F2"></span><small>3h</small></div><div class="mk-reply" style="margin-top:12px"><small>AI draft</small>Hi Jasmine! Yes, add a second car for $10 a month on any plan. Want me to send the link?</div></div></div></div>
+        </article>
+        <article class="tour-step" data-i="3">
+          <div class="tour-k">Local SEO</div>
+          <h3>Know where you stand down the street.</h3>
+          <p>Keep listings right, publish a page for every location, and see exactly how many reviews it takes to pass the leader.</p>
+          <ul class="tour-pts"><li>Listings checklist across 7 directories</li><li>AI written location pages</li><li>Rank and competitor tracking</li></ul>
+          <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Local SEO</span></div><div class="mk-body"><div class="mk-tabs"><span>Listings</span><span>Pages</span><span>Rankings</span><span class="on">Competitors</span></div><div class="mk-kpis"><div><small>Your rank</small><b>#2</b></div><div><small>Behind the leader</small><b>328 reviews</b></div><div><small>At 5 a week</small><b>16 weeks</b></div></div><div class="mk-comp "><span>Splash Express</span><div><i style="--w:100%"></i></div><b>4.6</b><small>1,140</small></div><div class="mk-comp you"><span>Your wash</span><div><i style="--w:71%"></i></div><b>4.7</b><small>812</small></div><div class="mk-comp "><span>Tidal Wave</span><div><i style="--w:57%"></i></div><b>4.3</b><small>655</small></div><div class="mk-comp "><span>Quick Shine</span><div><i style="--w:18%"></i></div><b>4.1</b><small>204</small></div></div></div></div>
+        </article>
+        <article class="tour-step" data-i="4">
+          <div class="tour-k">Reports</div>
+          <h3>See the actual ad, and what it did.</h3>
+          <p>Ads, boosted posts and organic posts side by side. Open any one for a full breakdown, or group several into a report for the owner.</p>
+          <ul class="tour-pts"><li>Spend, results and cost per result</li><li>Placements and audience by ad</li><li>Branded monthly report with a plain-English summary</li></ul>
+          <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Reports</span></div><div class="mk-body">
+<div class="mk-split">
+ <div class="mk-ad"><div class="mk-ad-top"><span class="mk-av sm">S</span><div><b>Sunshine Car Wash</b><small>Sponsored</small></div></div><p>Wash all winter for $19.99 a month. Cancel anytime.</p><div class="mk-ad-img"><b>UNLIMITED</b><small>$19.99 a month</small></div></div>
+ <div>
+  <div class="mk-kpis two"><div><small>Spend</small><b>$959</b></div><div><small>Sign-ups</small><b>151</b></div><div><small>Per sign-up</small><b>$6.35</b></div><div><small>CTR</small><b>1.9%</b></div></div>
+  <svg class="mk-spark" viewBox="0 0 300 80" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient></defs><path d="M0,62 L25,58 50,60 75,48 100,50 125,40 150,42 175,30 200,34 225,22 250,24 275,14 300,10 L300,80 L0,80Z" fill="url(#sg)"/><path d="M0,62 L25,58 50,60 75,48 100,50 125,40 150,42 175,30 200,34 225,22 250,24 275,14 300,10" fill="none" stroke="#38bdf8" stroke-width="2.5"/></svg>
+  <small class="mk-note">Sign-ups per day, last 30 days</small>
+ </div>
+</div></div></div></div>
+        </article>
+        <article class="tour-step" data-i="5">
+          <div class="tour-k">Projects and AI</div>
+          <h3>Run the work, not just the posts.</h3>
+          <p>A task board for grand openings and promos, and a marketing assistant one click away on every page.</p>
+          <ul class="tour-pts"><li>Board and list views with owners and due dates</li><li>Ask AI for plans, ideas and copy</li><li>Your logo, colors and voice on everything</li></ul>
+          <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Projects</span></div><div class="mk-body">
+<div class="mk-board">
+ <div><h5>To do</h5><div class="mk-card">Spring menu signs<span class="mk-pill amber">Mar 1</span></div><div class="mk-card">Grand opening flyer</div></div>
+ <div><h5>Doing</h5><div class="mk-card">January member push<span class="mk-pill blue">3 of 5</span></div><div class="mk-card">Update Google hours</div></div>
+ <div><h5>Done</h5><div class="mk-card">Holiday posts<span class="mk-pill green">Done</span></div></div>
+</div>
+<div class="mk-ai"><small>Ask AI</small><p class="q">Plan a membership push for January</p><p>Week 1: tease the $19.99 price on Facebook and Instagram. Week 2: counter cards and texts to recent visitors. Week 3: a boosted post with a 7 day deadline...</p></div></div></div></div>
+        </article>
       </div>
-      <div class="fx-panel">
-        <div class="fx-pane on" id="fx-content"><h3>Content</h3><p>A week of posts in about 10 minutes. AI writes a version for each platform, you tweak and approve.</p>
-          <div class="fx-grid">
-            <div class="fx-card"><b>AI post writer</b><span>Pick a topic and tone. Get separate versions for Facebook, Instagram and Google, with character counts.</span></div>
-            <div class="fx-card"><b>Calendar</b><span>Month view of everything scheduled. Click any day to add a post, click a post to move it.</span></div>
-            <div class="fx-card"><b>Approvals</b><span>Send drafts for sign-off. Approve or send back with a note. Nothing goes live on its own.</span></div>
-            <div class="fx-card"><b>Campaigns</b><span>Track a membership push or grand opening against a goal, with progress you can see at a glance.</span></div>
-          </div></div>
-        <div class="fx-pane" id="fx-reviews"><h3>Reviews</h3><p>Every Google and Facebook review in one list, with the urgent ones on top.</p>
-          <div class="fx-grid">
-            <div class="fx-card"><b>Write with AI</b><span>Replies that use the customer's name and sound like your team. Edit before you post.</span></div>
-            <div class="fx-card"><b>Urgent flags</b><span>One and two star reviews jump to the top so nothing sits for days.</span></div>
-            <div class="fx-card"><b>Clickable charts</b><span>Reviews per week and your rating mix. Click a bar or a star to filter the list.</span></div>
-            <div class="fx-card"><b>Get more reviews</b><span>Your review link, a printable QR counter card, and ready-to-send texts and emails that ask happy customers for a review.</span></div>
-          </div><div class="status"><i></i>Google connection rolling out</div></div>
-        <div class="fx-pane" id="fx-customers"><h3>Customers</h3><p>The people side of marketing, in the same place as your posts and reviews.</p>
-          <div class="fx-grid">
-            <div class="fx-card"><b>Inbox</b><span>Messages and comments in one list, with AI drafted replies.</span></div>
-            <div class="fx-card"><b>Contacts</b><span>Tags, sources, CSV import and export, and a growth chart by month.</span></div>
-            <div class="fx-card"><b>Referrals</b><span>Track who brought a friend, from invited to joined to rewarded, with a top referrer board.</span></div>
-            <div class="fx-card"><b>Website chat</b><span>One line of code. Answers hours, prices and membership questions from facts you set, never made up.</span></div>
-          </div></div>
-        <div class="fx-pane" id="fx-seo"><h3>Local SEO</h3><p>Show up when people search for a wash near them, and know where you stand against the wash down the street. QR codes for signs and receipts are included.</p>
-          <div class="fx-grid">
-            <div class="fx-card"><b>Listings checklist</b><span>Google, Apple Maps, Bing, Facebook, Yelp, Waze and Nextdoor, with an accuracy score per location.</span></div>
-            <div class="fx-card"><b>Location pages</b><span>AI writes an SEO page for each location, with a preview of how it shows in Google.</span></div>
-            <div class="fx-card"><b>Rank tracker</b><span>Log where you show up for the searches that matter and watch the trend.</span></div>
-            <div class="fx-card"><b>Competitor tracker</b><span>See where you rank against nearby washes on rating and review count, and how many reviews it takes to pass the leader.</span></div>
-          </div></div>
-        <div class="fx-pane" id="fx-reports"><h3>Reports</h3><p>See exactly what your Facebook and Instagram ads, boosted posts and organic posts did.</p>
-          <div class="fx-grid">
-            <div class="fx-card"><b>See the actual ad</b><span>Every ad and post shown the way it looked in the feed, with its numbers underneath.</span></div>
-            <div class="fx-card"><b>Deep dive on one</b><span>Spend, results, cost per result, CTR, reach, placements and audience, compared to your average.</span></div>
-            <div class="fx-card"><b>Group reports</b><span>Pick several, compare side by side, get an AI summary, and save a PDF for the owner.</span></div>
-            <div class="fx-card"><b>Monthly client report</b><span>Branded, printable, with a plain-English summary of what happened.</span></div>
-          </div><div class="status"><i></i>Meta ad data connection rolling out</div></div>
-        <div class="fx-pane" id="fx-projects"><h3>Projects and AI</h3><p>Run the work, not just the posts.</p>
-          <div class="fx-grid">
-            <div class="fx-card"><b>Project board</b><span>Board and list views, drag and drop, owners, due dates, priorities and checklists.</span></div>
-            <div class="fx-card"><b>Ask AI, anywhere</b><span>A marketing assistant one click away on every page, for ideas, plans and copy.</span></div>
-            <div class="fx-card"><b>Your home, your way</b><span>Show, hide and reorder what's on your home screen. Logins for each team, and they only see their own data.</span></div>
-            <div class="fx-card"><b>Your brand, everywhere</b><span>Each business gets its own logo, colors and AI voice. Pro can white-label the whole app.</span></div>
-          </div></div>
-      </div>
+      <div class="tour-stage" aria-hidden="true"><div class="tour-dots"><button data-i="0" class="on" aria-label="Content"></button><button data-i="1" class="" aria-label="Reviews"></button><button data-i="2" class="" aria-label="Customers"></button><button data-i="3" class="" aria-label="Local SEO"></button><button data-i="4" class="" aria-label="Reports"></button><button data-i="5" class="" aria-label="Projects and AI"></button></div></div>
     </div>
   </div>
 </section>
 
 <section id="how" class="band">
   <div class="wrap">
-    <div class="centered">
-      <h2>Up and running in an hour.</h2>
-      <p class="section-sub">No developers. Connect your accounts and go.</p>
-    </div>
+    <div class="sec-head"><h2>Up and running in an hour.</h2><p>No developers and no new hardware. Connect your accounts and go.</p></div>
     <div class="steps-grid" id="steps">
-      <div class="steps-line"><i></i></div>
-      <div class="step"><div class="step-num">1</div><div class="step-title">Connect your accounts</div><div class="step-desc">Sign in on Facebook and Google directly. We never see or store those passwords.</div></div>
-      <div class="step"><div class="step-num">2</div><div class="step-title">Set your brand voice</div><div class="step-desc">Tone, words to avoid, phone and website. The AI follows it everywhere.</div></div>
-      <div class="step"><div class="step-num">3</div><div class="step-title">Create and approve</div><div class="step-desc">Draft a week of posts and clear your reviews in one sitting.</div></div>
-      <div class="step"><div class="step-num">4</div><div class="step-title">Watch the numbers</div><div class="step-desc">Reports by location and by ad, so you know what to do more of.</div></div>
+      
+      <div class="step"><div class="step-num">Step 1</div><div class="step-title">Connect your accounts</div><div class="step-desc">Sign in on Facebook and Google directly. We never see or store those passwords.</div></div>
+      <div class="step"><div class="step-num">Step 2</div><div class="step-title">Set your brand voice</div><div class="step-desc">Tone, words to avoid, phone and website. The AI follows it everywhere.</div></div>
+      <div class="step"><div class="step-num">Step 3</div><div class="step-title">Create and approve</div><div class="step-desc">Draft a week of posts and clear your reviews in one sitting.</div></div>
+      <div class="step"><div class="step-num">Step 4</div><div class="step-title">Watch the numbers</div><div class="step-desc">Reports by location and by ad, so you know what to do more of.</div></div>
     </div>
   </div>
 </section>
@@ -607,10 +740,8 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 </section>
 
 <section id="faq" class="band">
-  <div class="centered">
-    <h2>Good questions, straight answers.</h2>
-    
-  </div>
+  <div class="wrap faq-grid">
+  <div class="faq-head"><h2>Questions, answered.</h2><p>Something else on your mind? Email <a href="mailto:trenton@clearloopai.com">trenton@clearloopai.com</a>.</p></div>
   <div class="faq">
     <details><summary>Who builds Clearloop?</summary><p>People who have worked the lot, run sites and led marketing for car wash groups with more than 150 locations. Every feature started as a problem we had to solve ourselves.</p></details>
     <details><summary>Does anything post without my approval?</summary><p>No. AI drafts posts and replies, and a person on your team approves them before they go out. You can also send drafts to an owner or manager for sign-off first.</p></details>
@@ -620,6 +751,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     <details><summary>Do you see my Facebook or Google passwords?</summary><p>Never. You sign in on Facebook and Google directly and grant access there. You can remove that access at any time. See our <a href="/privacy" style="color:var(--cyan)">Privacy Policy</a>.</p></details>
     <details><summary>I run several brands or manage washes for clients. Does that work?</summary><p>Yes. Pro includes white-label branding, a multi-client admin view, and separate logins so each business only sees its own data.</p></details>
     <details><summary>What does the AI actually do?</summary><p>It drafts posts, review replies, message replies, location pages and report summaries, following the brand voice you set. It doesn't make up prices or hours, and every draft is editable. See our <a href="/ai-disclaimer" style="color:var(--cyan)">AI Disclaimer</a>.</p></details>
+  </div>
   </div>
 </section>
 
@@ -676,7 +808,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 <div class="modal-overlay" id="demo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-box">
     <button class="modal-close" onclick="closeDemo()" aria-label="Close">✕</button>
-    <div id="modal-title" style="font-size:22px;font-weight:900;margin-bottom:8px;">Book a walkthrough</div>
+    <div id="modal-title" style="font-size:22px;font-weight:800;margin-bottom:8px;">Book a walkthrough</div>
     <div style="font-size:14px;color:var(--dim);margin-bottom:22px;line-height:1.6;">Pick a time and we'll walk you through the platform live and answer your questions.</div>
     <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;margin-bottom:18px;">
       <div class="ok-ic" style="background:rgba(56,189,248,0.12);color:var(--cyan2);margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
@@ -831,11 +963,22 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   });
   drawCompare();
 
-  /* ───── Feature explorer ───── */
-  $$('.fx-item').forEach(function(b){ b.addEventListener('click', function(){
-    $$('.fx-item').forEach(function(x){ x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
-    $$('.fx-pane').forEach(function(p){ p.classList.toggle('on', p.id === 'fx-' + b.dataset.fx); });
-  }); });
+  /* ───── Feature tour ───── */
+  (function(){
+    var steps = $$('.tour-step'), stage = $('.tour-stage'), dots = $$('.tour-dots button');
+    if (!steps.length) return;
+    var mocks = steps.map(function(st, i){ var m = st.querySelector('.tour-mock').cloneNode(true); if (i === 0) m.classList.add('on'); stage.insertBefore(m, stage.firstChild); return m; });
+    function set(i){
+      steps.forEach(function(s, j){ s.classList.toggle('on', j === i); });
+      mocks.forEach(function(m, j){ m.classList.toggle('on', j === i); });
+      dots.forEach(function(d, j){ d.classList.toggle('on', j === i); });
+    }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) set(+e.target.dataset.i); }); }, {rootMargin:'-45% 0px -45% 0px'});
+    function fit(){ var h = 0; mocks.forEach(function(m){ h = Math.max(h, m.offsetHeight); }); stage.style.height = (h + 40) + 'px'; }
+    fit(); window.addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+    steps.forEach(function(s){ io.observe(s); });
+    dots.forEach(function(d){ d.addEventListener('click', function(){ steps[+d.dataset.i].scrollIntoView({behavior:'smooth', block:'center'}); }); });
+  })();
 
   /* ───── Pricing ───── */
   var pl = $('#p-loc');
