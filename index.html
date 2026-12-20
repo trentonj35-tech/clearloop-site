@@ -58,9 +58,12 @@ nav.scrolled{border-bottom-color:var(--border);background:rgba(3,8,16,0.92);}
 .badge-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
 h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;line-height:1.05;letter-spacing:-2.5px;margin-bottom:22px;position:relative;}
-.grad{background:linear-gradient(135deg,#38bdf8,#818cf8,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.grad{background:linear-gradient(120deg,#7dd3fc,#38bdf8 45%,#0ea5e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .hero-sub{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:600px;margin:0 auto 36px;line-height:1.7;position:relative;}
-.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:56px;position:relative;}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:30px;position:relative;}
+.hero-trust{list-style:none;display:flex;gap:26px;justify-content:center;flex-wrap:wrap;position:relative;font-size:14px;color:var(--muted);font-weight:600;}
+.hero-trust li{display:flex;align-items:center;gap:7px;}
+.hero-trust svg{color:var(--green);}
 .hero-stats{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;position:relative;}
 .stat-num{font-size:26px;font-weight:900;}
 .stat-label{font-size:13px;color:var(--dim);font-weight:500;margin-top:2px;}
@@ -68,12 +71,12 @@ h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;line-height:1.05;letter-spac
 /* Interactive demo */
 .demo-wrap{padding:10px 5% 90px;position:relative;}
 .demo-hint{text-align:center;font-size:13px;color:var(--dim);margin-bottom:14px;}
-.demo-hint b{color:var(--cyan2);}
+
 .demo-window{background:rgba(8,15,30,0.96);border:1px solid var(--border);border-radius:18px;overflow:hidden;max-width:1040px;margin:0 auto;box-shadow:0 40px 120px rgba(0,0,0,0.65),0 0 0 1px rgba(56,189,248,0.12),0 0 80px rgba(14,165,233,0.08);}
 .demo-bar{background:rgba(255,255,255,0.04);padding:11px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);}
 .demo-dot{width:12px;height:12px;border-radius:50%;}
 .demo-url{flex:1;background:rgba(255,255,255,0.06);border-radius:8px;padding:5px 14px;font-size:12px;color:var(--dim);text-align:center;font-family:ui-monospace,monospace;}
-.demo-body{display:grid;grid-template-columns:190px 1fr;min-height:430px;}
+.demo-body{display:grid;grid-template-columns:180px 1fr;min-height:400px;}
 .demo-side{border-right:1px solid var(--border);padding:14px 10px;display:flex;flex-direction:column;gap:3px;background:rgba(255,255,255,0.015);}
 .demo-tab{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:700;color:var(--dim);background:none;border:none;cursor:pointer;text-align:left;transition:all .15s;}
 .demo-tab:hover{color:var(--text);background:rgba(255,255,255,0.04);}
@@ -145,12 +148,12 @@ h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;line-height:1.05;letter-spac
 .cmp-fill{height:100%;border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1);}
 
 /* Sections */
-section{padding:100px 5%;}
+section{padding:96px 5%;}
 .section-label{font-size:12px;color:var(--cyan);letter-spacing:1.2px;text-transform:uppercase;font-weight:800;margin-bottom:12px;}
 h2{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-1px;line-height:1.12;margin-bottom:18px;}
-.section-sub{font-size:18px;color:var(--muted);max-width:560px;line-height:1.7;margin-bottom:50px;}
+.section-sub{font-size:18px;color:var(--muted);max-width:560px;line-height:1.65;margin-bottom:44px;}
 .centered{text-align:center;}
-.centered .section-sub{margin:0 auto 50px;}
+.centered .section-sub{margin:0 auto 44px;}
 .band{background:rgba(255,255,255,0.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
 .wrap{max-width:1120px;margin:0 auto;}
 
@@ -162,7 +165,8 @@ h2{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-1px;line-heigh
 .fx-item.on{background:rgba(26,111,196,0.12);border-color:rgba(56,189,248,0.5);}
 .fx-item.on::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--cyan),var(--blue));}
 .fx-t{font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px;}
-.fx-t span{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.fx-t span{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(56,189,248,0.1);color:var(--cyan2);}
+.fx-item.on .fx-t span{background:linear-gradient(135deg,#1a6fc4,#0ea5e9);color:#fff;}
 .fx-d{font-size:12.5px;color:var(--dim);margin-top:4px;display:none;}
 .fx-item.on .fx-d{display:block;}
 .fx-panel{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:20px;padding:28px;min-height:420px;}
@@ -220,20 +224,21 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-ra
 .cmp-wrap{max-width:820px;margin:40px auto 0;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:18px;padding:24px 26px;}
 .cmp-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
 .cmp-head span{font-size:12px;color:var(--dim);}
-.cmp-line{display:grid;grid-template-columns:200px 1fr 90px;gap:12px;align-items:center;margin:10px 0;font-size:14px;color:var(--muted);}
+.cmp-head b .n-loc,.cmp-head b .n-word{font-size:inherit;color:inherit;}
+.cmp-line{display:grid;grid-template-columns:240px 1fr 90px;gap:12px;align-items:center;margin:10px 0;font-size:14px;color:var(--muted);}
 .cmp-line b{text-align:right;color:var(--text);font-variant-numeric:tabular-nums;}
 .cmp-bar{height:12px;border-radius:12px;background:rgba(255,255,255,0.05);overflow:hidden;}
 .cmp-bar i{display:block;height:100%;border-radius:12px;width:0;transition:width .6s cubic-bezier(.2,.8,.2,1);}
 @media(max-width:640px){.cmp-line{grid-template-columns:1fr 70px;}.cmp-line .cmp-bar{grid-column:1/-1;grid-row:2;}}
 .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1040px;margin:0 auto;}
 .price-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:22px;padding:32px;position:relative;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column;}
-.price-card:hover{transform:translateY(-4px);}
+
 .price-card.featured{background:rgba(26,111,196,0.1);border:1.5px solid rgba(56,189,248,0.4);box-shadow:0 0 60px rgba(14,165,233,0.1);}
 .price-card.fit{border-color:var(--green);box-shadow:0 0 0 1px var(--green),0 0 50px rgba(34,197,94,0.15);}
 .fit-tag{display:none;position:absolute;top:16px;right:16px;font-size:11px;font-weight:800;color:#86efac;background:rgba(34,197,94,0.15);padding:3px 10px;border-radius:20px;}
 .price-card.fit .fit-tag{display:block;}
 .popular-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#1a6fc4,#0ea5e9);color:#fff;font-size:11px;font-weight:800;padding:5px 16px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 14px rgba(14,165,233,0.3);}
-.price-tier{font-size:13px;font-weight:800;color:var(--dim);margin-bottom:8px;letter-spacing:0.5px;}
+.price-tier{font-size:18px;font-weight:800;color:var(--text);margin-bottom:14px;}
 .price-amount{font-size:52px;font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:4px;}
 .price-period{font-size:14px;color:var(--dim);margin-bottom:14px;}
 .price-tagline{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.6;}
@@ -243,12 +248,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-ra
 .price-features li.off{color:var(--dim);}
 .price-features li.off::before{content:'–';color:var(--dim);}
 
-/* Founder + FAQ */
-.founder{max-width:820px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:22px;padding:30px;}
-.founder-av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#1a6fc4,#0ea5e9);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;}
-.founder q{display:block;font-size:17px;color:var(--muted);line-height:1.7;quotes:none;}
-.founder-n{margin-top:12px;font-size:14px;font-weight:800;}
-.founder-n span{color:var(--dim);font-weight:500;}
+/* FAQ */
 .faq{max-width:780px;margin:0 auto;}
 .faq details{border-bottom:1px solid var(--border);}
 .faq summary{list-style:none;cursor:pointer;padding:20px 4px;font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:16px;}
@@ -258,6 +258,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-ra
 .faq details p{padding:0 4px 20px;color:var(--muted);font-size:15px;line-height:1.75;}
 
 /* Integrations */
+.works-with{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;padding:26px 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:14px;color:var(--dim);}
+.works-with b{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:700;}
+.works-with i{width:8px;height:8px;border-radius:50%;}
 .int-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
 .int-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:10px 18px;font-size:13px;color:var(--muted);font-weight:600;}
 .int-pill em{font-style:normal;font-size:11px;color:var(--amber);font-weight:700;}
@@ -272,10 +275,13 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-ra
 .form-field input,.form-field select,.form-field textarea{width:100%;font-size:14px;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);color:var(--text);outline:none;font-family:inherit;transition:all .2s;}
 .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:rgba(56,189,248,0.5);background:rgba(255,255,255,0.08);box-shadow:0 0 0 3px rgba(56,189,248,0.12);}
 .form-field input::placeholder,.form-field textarea::placeholder{color:rgba(255,255,255,0.28);}
+.form-field select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+.form-field select:invalid{color:rgba(255,255,255,0.4);}
 .form-field select option{background:#071020;color:var(--text);}
 .form-success{text-align:center;padding:30px;display:none;}
 .form-success h3{font-size:22px;font-weight:900;margin:12px 0 8px;}
 .form-success p{color:var(--muted);font-size:14px;}
+.ok-ic{width:56px;height:56px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;background:rgba(34,197,94,0.15);color:var(--green);}
 
 /* CTA + footer */
 .cta-section{padding:90px 5% 110px;text-align:center;}
@@ -307,6 +313,10 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   .calc{grid-template-columns:1fr;}
 }
 @media(max-width:768px){
+  h1{letter-spacing:-1.2px;}
+  h2{letter-spacing:-0.5px;}
+  .works-with{gap:10px 20px;}
+  .works-with span{width:100%;text-align:center;}
   .nav-links,.nav-ctas .btn-ghost{display:none;}
   .menu-btn{display:inline-flex;}
   .kpis{grid-template-columns:repeat(2,1fr);}
@@ -318,8 +328,6 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   .steps-grid .step-num{background:linear-gradient(135deg,#1a6fc4,#0ea5e9);}
   .pricing-grid{grid-template-columns:1fr;}
   .form-grid{grid-template-columns:1fr;}
-  .founder{grid-template-columns:1fr;text-align:center;}
-  .founder-av{margin:0 auto;}
   footer{flex-direction:column;text-align:center;}
   .footer-links{justify-content:center;}
   .hero-stats{gap:26px;}
@@ -350,7 +358,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   </div>
   <div class="nav-ctas">
     <a href="https://app.clearloopai.com" class="btn btn-ghost">Log in</a>
-    <a href="#contact" class="btn btn-primary" style="padding:8px 18px;font-size:13px;">Request access →</a>
+    <a href="#contact" class="btn btn-primary" style="padding:8px 18px;font-size:13px;">Request access</a>
     <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
 </nav>
@@ -360,25 +368,24 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 
 <section class="hero">
   <div class="grid-bg"></div>
-  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
-  <div class="badge-pill"><span class="badge-dot"></span>Built for car wash operators</div>
+  <div class="orb orb1"></div>
+  <div class="badge-pill"><span class="badge-dot"></span>Built by car wash operators</div>
   <h1>The marketing platform<br><span class="grad">built for car washes.</span></h1>
   <p class="hero-sub">Posts, reviews, messages, local SEO and ad reporting for every location, in one dashboard. AI writes in your voice. You approve before anything goes out.</p>
   <div class="hero-ctas">
-    <a href="#demo" class="btn btn-primary btn-lg">Try the live demo ↓</a>
+    <a href="#demo" class="btn btn-primary btn-lg">Try the live demo</a>
     <a href="#" class="btn btn-outline btn-lg" onclick="openDemo();return false;">Book a walkthrough</a>
   </div>
-  <div class="hero-stats">
-    <div><div class="stat-num">1 dashboard</div><div class="stat-label">Every location, every channel</div></div>
-    <div><div class="stat-num">You approve</div><div class="stat-label">Nothing posts without you</div></div>
-    <div><div class="stat-num">Month to month</div><div class="stat-label">No setup fee, cancel anytime</div></div>
-    <div><div class="stat-num">From $99</div><div class="stat-label">Per site, per month</div></div>
-  </div>
+  <ul class="hero-trust">
+    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Nothing posts without your approval</li>
+    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>From $99 per site a month</li>
+    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>No contract, no setup fee</li>
+  </ul>
 </section>
 
 <!-- Interactive product demo -->
 <div class="demo-wrap" id="demo">
-  <p class="demo-hint"><b>Go ahead, click around.</b> This is a working preview with sample data.</p>
+  <p class="demo-hint">Interactive preview with sample data. Click around.</p>
   <div class="demo-window reveal">
     <div class="demo-bar">
       <div class="demo-dot" style="background:#f87171;"></div><div class="demo-dot" style="background:#facc15;"></div><div class="demo-dot" style="background:#4ade80;"></div>
@@ -386,10 +393,10 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     </div>
     <div class="demo-body">
       <div class="demo-side" role="tablist" aria-label="Demo screens">
-        <button class="demo-tab on" data-pane="home" role="tab" aria-selected="true"><span class="ic">⌂</span>Home</button>
-        <button class="demo-tab" data-pane="reviews" role="tab" aria-selected="false"><span class="ic">★</span>Reviews</button>
-        <button class="demo-tab" data-pane="content" role="tab" aria-selected="false"><span class="ic">✎</span>Content</button>
-        <button class="demo-tab" data-pane="ads" role="tab" aria-selected="false"><span class="ic">▤</span>Ads and posts</button>
+        <button class="demo-tab on" data-pane="home" role="tab" aria-selected="true"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></span>Home</button>
+        <button class="demo-tab" data-pane="reviews" role="tab" aria-selected="false"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Reviews</button>
+        <button class="demo-tab" data-pane="content" role="tab" aria-selected="false"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span>Content</button>
+        <button class="demo-tab" data-pane="ads" role="tab" aria-selected="false"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Ads and posts</button>
         <div class="sample">Sample data for a made-up 3 location wash.</div>
       </div>
       <div class="demo-main">
@@ -401,7 +408,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
           <div class="kpis" id="kpis">
             <button class="kpi on" data-m="reach"><div class="kpi-l">Reach</div><div class="kpi-v" style="color:#38bdf8" data-v="reach"></div><div class="kpi-c" data-c="reach"></div></button>
             <button class="kpi" data-m="reviews"><div class="kpi-l">New reviews</div><div class="kpi-v" style="color:#f59e0b" data-v="reviews"></div><div class="kpi-c" data-c="reviews"></div></button>
-            <button class="kpi" data-m="eng"><div class="kpi-l">Engagements</div><div class="kpi-v" style="color:#ec4899" data-v="eng"></div><div class="kpi-c" data-c="eng"></div></button>
+            <button class="kpi" data-m="eng"><div class="kpi-l">Engagements</div><div class="kpi-v" style="color:#a5b4fc" data-v="eng"></div><div class="kpi-c" data-c="eng"></div></button>
             <button class="kpi" data-m="members"><div class="kpi-l">Member leads</div><div class="kpi-v" style="color:#22c55e" data-v="members"></div><div class="kpi-c" data-c="members"></div></button>
           </div>
           <div class="chart">
@@ -441,33 +448,28 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   </div>
 </div>
 
-<div style="padding:30px 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div style="text-align:center;font-size:11px;color:var(--dim);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;">Works alongside the tools you already use</div>
-  <div class="int-pills">
-    <div class="int-pill"><span class="int-dot" style="background:#1877F2;"></span>Facebook</div>
-    <div class="int-pill"><span class="int-dot" style="background:#E1306C;"></span>Instagram</div>
-    <div class="int-pill"><span class="int-dot" style="background:#4285F4;"></span>Google Business Profile</div>
-    <div class="int-pill"><span class="int-dot" style="background:#d97706;"></span>Claude AI</div>
-    <div class="int-pill"><span class="int-dot" style="background:#635bff;"></span>Stripe</div>
-  </div>
+<div class="works-with">
+  <span>Works with</span>
+  <b><i style="background:#1877F2"></i>Facebook</b>
+  <b><i style="background:#E1306C"></i>Instagram</b>
+  <b><i style="background:#4285F4"></i>Google Business Profile</b>
 </div>
 
 <!-- Feature explorer -->
 <section id="features">
   <div class="wrap">
     <div class="centered">
-      <div class="section-label">Everything in one place</div>
       <h2>One login.<br>Every marketing job.</h2>
       <p class="section-sub">Stop juggling six tools. Pick an area to see what's inside.</p>
     </div>
     <div class="fx reveal">
       <div class="fx-list" role="tablist" aria-label="Feature areas">
-        <button class="fx-item on" data-fx="content" role="tab" aria-selected="true"><div class="fx-t"><span style="background:rgba(56,189,248,0.14)">✎</span>Content</div><div class="fx-d">Write, schedule and approve posts.</div></button>
-        <button class="fx-item" data-fx="reviews" role="tab" aria-selected="false"><div class="fx-t"><span style="background:rgba(245,158,11,0.14)">★</span>Reviews</div><div class="fx-d">Answer every review in your voice.</div></button>
-        <button class="fx-item" data-fx="customers" role="tab" aria-selected="false"><div class="fx-t"><span style="background:rgba(236,72,153,0.14)">◉</span>Customers</div><div class="fx-d">Inbox, contacts, referrals and website chat.</div></button>
-        <button class="fx-item" data-fx="seo" role="tab" aria-selected="false"><div class="fx-t"><span style="background:rgba(34,197,94,0.14)">⌖</span>Local SEO</div><div class="fx-d">Listings, location pages, rankings and QR codes.</div></button>
-        <button class="fx-item" data-fx="reports" role="tab" aria-selected="false"><div class="fx-t"><span style="background:rgba(139,92,246,0.14)">▤</span>Reports</div><div class="fx-d">Ads, boosted and organic posts, side by side.</div></button>
-        <button class="fx-item" data-fx="projects" role="tab" aria-selected="false"><div class="fx-t"><span style="background:rgba(99,102,241,0.14)">⊞</span>Projects and AI</div><div class="fx-d">A task board and an assistant on every page.</div></button>
+        <button class="fx-item on" data-fx="content" role="tab" aria-selected="true"><div class="fx-t"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span>Content</div><div class="fx-d">Write, schedule and approve posts.</div></button>
+        <button class="fx-item" data-fx="reviews" role="tab" aria-selected="false"><div class="fx-t"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Reviews</div><div class="fx-d">Answer every review in your voice.</div></button>
+        <button class="fx-item" data-fx="customers" role="tab" aria-selected="false"><div class="fx-t"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.7 3.1 2.5 3.5 5.2"/></svg></span>Customers</div><div class="fx-d">Inbox, contacts, referrals and website chat.</div></button>
+        <button class="fx-item" data-fx="seo" role="tab" aria-selected="false"><div class="fx-t"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Local SEO</div><div class="fx-d">Listings, location pages, rankings and QR codes.</div></button>
+        <button class="fx-item" data-fx="reports" role="tab" aria-selected="false"><div class="fx-t"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Reports</div><div class="fx-d">Ads, boosted and organic posts, side by side.</div></button>
+        <button class="fx-item" data-fx="projects" role="tab" aria-selected="false"><div class="fx-t"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Projects and AI</div><div class="fx-d">A task board and an assistant on every page.</div></button>
       </div>
       <div class="fx-panel">
         <div class="fx-pane on" id="fx-content"><h3>Content</h3><p>A week of posts in about 10 minutes. AI writes a version for each platform, you tweak and approve.</p>
@@ -520,7 +522,6 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 <section id="how" class="band">
   <div class="wrap">
     <div class="centered">
-      <div class="section-label">Simple setup</div>
       <h2>Up and running in an hour.</h2>
       <p class="section-sub">No developers. Connect your accounts and go.</p>
     </div>
@@ -537,9 +538,8 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 <!-- Pricing -->
 <section id="pricing" class="band">
   <div class="centered">
-    <div class="section-label">Simple pricing</div>
-    <h2>Priced per site. No surprises.</h2>
-    <p class="section-sub">Pick a plan, slide to your number of locations, and see your exact monthly price. Month to month, no setup fee.</p>
+    <h2>Simple per-site pricing.</h2>
+    <p class="section-sub">Slide to your number of locations to see your monthly price. Month to month, no setup fee.</p>
   </div>
   <div class="pr-ctl reveal">
     <div class="rng-top"><label for="p-loc">How many locations?</label><output id="po-loc">3</output></div>
@@ -549,7 +549,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   </div>
   <div class="pricing-grid">
     <div class="price-card" data-plan="core">
-      <div class="price-tier">CORE</div>
+      <div class="price-tier">Core</div>
       <div class="price-amount"><span data-per="99">$99</span><small>/site</small></div>
       <div class="price-period"><b data-total="99">$297</b> a month for <span class="n-loc">3</span> <span class="n-word">sites</span></div>
       <div class="price-tagline">Stay on top of reviews, posts and messages at every location.</div>
@@ -560,14 +560,12 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
         <li>Inbox and contacts</li>
         <li>Website chat</li>
         <li>Project board</li>
-        <li class="off">Ads and posts reporting</li>
-        <li class="off">Local SEO and competitor tracker</li>
       </ul>
       <a href="#contact" class="btn btn-outline" style="width:100%;" onclick="pickPlan('Core')">Request access</a>
     </div>
     <div class="price-card featured" data-plan="growth">
       <div class="popular-tag">Most popular</div>
-      <div class="price-tier">GROWTH</div>
+      <div class="price-tier">Growth</div>
       <div class="price-amount"><span data-per="149">$149</span><small>/site</small></div>
       <div class="price-period"><b data-total="149">$447</b> a month for <span class="n-loc">3</span> <span class="n-word">sites</span></div>
       <div class="price-tagline">Everything you need to grow memberships and outrank the wash down the street.</div>
@@ -580,10 +578,10 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
         <li>Campaigns and referrals</li>
         <li>AI assistant on every page</li>
       </ul>
-      <a href="#contact" class="btn btn-primary" style="width:100%;" onclick="pickPlan('Growth')">Request access →</a>
+      <a href="#contact" class="btn btn-primary" style="width:100%;" onclick="pickPlan('Growth')">Request access</a>
     </div>
     <div class="price-card" data-plan="pro">
-      <div class="price-tier">PRO</div>
+      <div class="price-tier">Pro</div>
       <div class="price-amount"><span data-per="199">$199</span><small>/site</small></div>
       <div class="price-period"><b data-total="199">$597</b> a month for <span class="n-loc">3</span> <span class="n-word">sites</span></div>
       <div class="price-tagline">For groups running several brands, or agencies managing washes for clients.</div>
@@ -608,28 +606,13 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   <p class="centered" style="color:var(--dim);font-size:14px;margin-top:26px;">Every account is set up personally. No contracts, no setup fee, cancel anytime. Over 25 sites? <a href="#contact" style="color:var(--cyan)">Let's talk</a>.</p>
 </section>
 
-<section>
-  <div class="centered">
-    <div class="section-label">Why Clearloop</div>
-    <h2>Built by a car wash operator.</h2>
-    <p class="section-sub" style="margin-bottom:40px;">Made by someone who has worked the lot, run sites, and led marketing for operators with 150+ locations.</p>
-  </div>
-  <div class="founder reveal">
-    <div class="founder-av">TD</div>
-    <div>
-      <q>Clearloop is the tool I wanted every Monday morning: one place to see every review, message and post waiting on us, and a fast way to clear it in our own voice.</q>
-      <div class="founder-n">Trenton Dierkes <span>· Founder, Clearloop AI</span></div>
-    </div>
-  </div>
-</section>
-
 <section id="faq" class="band">
   <div class="centered">
-    <div class="section-label">Questions</div>
     <h2>Good questions, straight answers.</h2>
-    <p class="section-sub" style="margin-bottom:30px;"></p>
+    
   </div>
   <div class="faq">
+    <details><summary>Who builds Clearloop?</summary><p>People who have worked the lot, run sites and led marketing for car wash groups with more than 150 locations. Every feature started as a problem we had to solve ourselves.</p></details>
     <details><summary>Does anything post without my approval?</summary><p>No. AI drafts posts and replies, and a person on your team approves them before they go out. You can also send drafts to an owner or manager for sign-off first.</p></details>
     <details><summary>Which platforms does it work with?</summary><p>Facebook, Instagram and Google Business Profile. Our direct connections to Google and Meta are rolling out now. Until yours is connected, you can still write, schedule, plan and track everything inside Clearloop.</p></details>
     <details><summary>How does pricing work?</summary><p>You pay per site, per month. Core is $99, Growth is $149 and Pro is $199 per site. You save 10% at 5 sites, 15% at 10 and 20% at 25. No setup fee and no contract. Cancel anytime.</p></details>
@@ -642,15 +625,14 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 
 <section id="contact">
   <div class="centered" style="margin-bottom:40px;">
-    <div class="section-label">Request access</div>
-    <h2>Ready to grow your car wash?</h2>
-    <p class="section-sub" style="margin-bottom:0;">Clearloop is set up personally for every operator. Tell us about your washes and we'll reach out within 1 business day.</p>
+    <h2>Request access</h2>
+    <p class="section-sub" style="margin-bottom:0;">Every account is set up personally. Tell us about your washes and we'll reach out within 1 business day.</p>
   </div>
   <div class="gs-form-wrap">
     <div class="gs-form">
       <div id="form-success" class="form-success">
-        <div style="font-size:48px;">🎉</div>
-        <h3>You're on the list!</h3>
+        <div class="ok-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h3>Thanks, we got it.</h3>
         <p>We'll reach out within 1 business day to get your Clearloop account set up.</p>
       </div>
       <form id="inquiry-form" action="https://formspree.io/f/mjgjgane" method="POST" onsubmit="handleSubmit(event)">
@@ -671,28 +653,16 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
         </div>
         <div class="form-field"><label for="f-msg">What are your biggest marketing challenges?</label><textarea id="f-msg" name="message" rows="3" placeholder="e.g. We struggle to respond to reviews quickly and post consistently…"></textarea></div>
         <input type="hidden" name="_subject" value="New Clearloop AI Inquiry"/>
-        <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:15px;margin-top:4px;" id="submit-btn">Request access →</button>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:15px;margin-top:4px;" id="submit-btn">Request access</button>
         <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--dim);">No commitment. By submitting, you agree we can contact you about Clearloop. See our <a href="/privacy" style="color:var(--cyan);">Privacy Policy</a>.</div>
       </form>
     </div>
   </div>
 </section>
 
-<section class="cta-section">
-  <div class="cta-box reveal">
-    <div class="section-label" style="margin-bottom:16px;">Ready to grow?</div>
-    <h2 style="margin-bottom:16px;">The car wash marketing platform<br>your competitors don't have yet.</h2>
-    <p style="color:var(--muted);font-size:17px;margin-bottom:34px;line-height:1.7;">Grow memberships, protect your reputation, and get hours back every week.</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <a href="#contact" class="btn btn-primary btn-lg">Request access →</a>
-      <a href="#" class="btn btn-outline btn-lg" onclick="openDemo();return false;">Book a walkthrough</a>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div>
-    <div style="font-size:16px;font-weight:900;margin-bottom:4px;">✦ Clearloop AI</div>
+    <a href="#" class="nav-logo" style="margin-bottom:8px;"><div class="nav-logo-icon" style="width:26px;height:26px;border-radius:7px;"><svg width="14" height="14" viewBox="0 0 46 46" fill="none" aria-hidden="true"><rect x="10" y="10" width="36" height="36" rx="5" fill="none" stroke="white" stroke-width="4" opacity="0.3"/><rect x="0" y="0" width="36" height="36" rx="5" fill="white" opacity="0.95"/><rect x="10" y="10" width="11" height="11" rx="2" fill="#1a6fc4" opacity="0.8"/></svg></div><span class="nav-logo-name" style="font-size:15px;">Clearloop</span></a>
     <div style="font-size:12px;color:var(--dim);">The car wash marketing platform. © <span class="yr">2026</span> Clearloop AI.</div>
   </div>
   <div class="footer-links">
@@ -709,10 +679,10 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     <div id="modal-title" style="font-size:22px;font-weight:900;margin-bottom:8px;">Book a walkthrough</div>
     <div style="font-size:14px;color:var(--dim);margin-bottom:22px;line-height:1.6;">Pick a time and we'll walk you through the platform live and answer your questions.</div>
     <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;margin-bottom:18px;">
-      <div style="font-size:38px;margin-bottom:10px;">📅</div>
+      <div class="ok-ic" style="background:rgba(56,189,248,0.12);color:var(--cyan2);margin-bottom:12px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
       <div style="font-size:15px;font-weight:700;margin-bottom:6px;">30 minute live walkthrough</div>
       <div style="font-size:13px;color:var(--dim);margin-bottom:16px;">No commitment</div>
-      <a href="https://calendly.com/trentonj35/30min" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Open scheduler →</a>
+      <a href="https://calendly.com/trentonj35/30min" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Pick a time</a>
     </div>
     <div style="text-align:center;font-size:13px;color:var(--dim);">Or email <a href="mailto:trenton@clearloopai.com" style="color:var(--cyan);text-decoration:none;">trenton@clearloopai.com</a></div>
   </div>
@@ -753,7 +723,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   var DATA = {
     reach:{l:'REACH PER DAY', c:'#38bdf8', g:'linear-gradient(180deg,#38bdf8,#1a6fc4)', d7:series(3,7,5200,.7), d30:series(5,30,4800,.8), fmt:function(v){ return v >= 1000 ? (v/1000).toFixed(1) + 'K' : v; }},
     reviews:{l:'NEW REVIEWS PER DAY', c:'#f59e0b', g:'linear-gradient(180deg,#fbbf24,#d97706)', d7:series(7,7,6,.9), d30:series(9,30,5,1), fmt:function(v){ return v; }},
-    eng:{l:'ENGAGEMENTS PER DAY', c:'#ec4899', g:'linear-gradient(180deg,#f472b6,#be185d)', d7:series(11,7,240,.8), d30:series(13,30,220,.9), fmt:function(v){ return v; }},
+    eng:{l:'ENGAGEMENTS PER DAY', c:'#a5b4fc', g:'linear-gradient(180deg,#a5b4fc,#6366f1)', d7:series(11,7,240,.8), d30:series(13,30,220,.9), fmt:function(v){ return v; }},
     members:{l:'MEMBER LEADS PER DAY', c:'#22c55e', g:'linear-gradient(180deg,#4ade80,#15803d)', d7:series(17,7,9,.9), d30:series(19,30,8,1), fmt:function(v){ return v; }}
   };
   var CH = {reach:'+12%', reviews:'+4', eng:'+8%', members:'+6'};
@@ -835,7 +805,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   /* ───── Demo: ads ───── */
   var ADS = [
     {id:'a', name:'Unlimited $19.99', kind:'Ad', k:'p-blue', bg:'linear-gradient(135deg,#0369a1,#38bdf8)', big:'UNLIMITED', sm:'Wash all winter for $19.99/mo', spend:959, res:151, rn:'members', ctr:1.9},
-    {id:'b', name:'Ceramic video', kind:'Ad', k:'p-blue', bg:'linear-gradient(135deg,#7c3aed,#ec4899)', big:'CERAMIC', sm:'Shine that lasts', spend:531, res:38, rn:'members', ctr:1.2},
+    {id:'b', name:'Ceramic video', kind:'Ad', k:'p-blue', bg:'linear-gradient(135deg,#0f172a,#334155)', big:'CERAMIC', sm:'Shine that lasts', spend:531, res:38, rn:'members', ctr:1.2},
     {id:'c', name:'Holiday hours', kind:'Boosted', k:'p-warn', bg:'linear-gradient(135deg,#be123c,#fb7185)', big:'HOLIDAY HOURS', sm:'Open 8 to 4 Christmas Eve', spend:46, res:612, rn:'engagements', ctr:0.9},
     {id:'d', name:'Before and after', kind:'Organic', k:'p-ok', bg:'linear-gradient(135deg,#1e3a8a,#60a5fa)', big:'BEFORE / AFTER', sm:'Salt doesn\'t stand a chance', spend:0, res:388, rn:'engagements', ctr:1.0}
   ];
