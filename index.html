@@ -557,6 +557,13 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   .reveal{opacity:1;transform:none;}
   html{scroll-behavior:auto;}
 }
+.mk-ring{--p:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(#22c55e calc(var(--p)*1%),rgba(255,255,255,.07) 0);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;margin-right:18px}
+.mk-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#0a1424}
+.mk-ring b,.mk-ring small{position:relative}.mk-ring b{font-size:26px;line-height:1}.mk-ring small{font-size:10px;color:var(--dim)}
+.mk-parts div{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;font-size:11px;color:var(--muted);margin:7px 0}
+.mk-parts i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--w),rgba(255,255,255,.07) var(--w))}
+.mk-moves{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}.mk-moves small{font-size:10px;color:var(--dim);font-weight:700}
+.mk-moves p{display:flex;gap:9px;align-items:center;font-size:12px;margin:7px 0}.mk-moves b{width:19px;height:19px;border-radius:50%;background:rgba(56,189,248,.15);color:var(--cyan2);font-size:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -814,10 +821,21 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
         </article>
         <article class="tour-step" data-i="3">
           <div class="tour-k">Local SEO</div>
-          <h3>Know exactly where you rank locally.</h3>
-          <p>Keep listings right, publish a page for every location, and see exactly how many reviews it takes to pass the leader.</p>
-          <ul class="tour-pts"><li>Listings checklist across 7 directories</li><li>AI written location pages</li><li>Rank and competitor tracking</li></ul>
-          <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Local SEO</span></div><div class="mk-body"><div class="mk-tabs"><span>Listings</span><span>Pages</span><span>Rankings</span><span class="on">Competitors</span></div><div class="mk-kpis"><div><small>Your rank</small><b>#2</b></div><div><small>Behind the leader</small><b>328 reviews</b></div><div><small>At 5 a week</small><b>16 weeks</b></div></div><div class="mk-comp "><span>Splash Express</span><div><i style="--w:100%"></i></div><b>4.6</b><small>1,140</small></div><div class="mk-comp you"><span>Your wash</span><div><i style="--w:71%"></i></div><b>4.7</b><small>812</small></div><div class="mk-comp "><span>Tidal Wave</span><div><i style="--w:57%"></i></div><b>4.3</b><small>655</small></div><div class="mk-comp "><span>Quick Shine</span><div><i style="--w:18%"></i></div><b>4.1</b><small>204</small></div></div></div></div>
+          <h3>Win "car wash near me."</h3>
+          <p>Every location gets a local search score, a ranked list of what to fix first, and a clear read on how many reviews it takes to pass the wash ahead of you.</p>
+          <ul class="tour-pts"><li>Local search score for every site</li><li>Google profile checklist built for car washes</li><li>Listings kept consistent across 7 directories</li><li>Rank and competitor tracking with a plan to lead</li></ul>
+          <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Local search</span></div><div class="mk-body"><div class="mk-tabs"><span class="on">Overview</span><span>Google profile</span><span>Listings</span><span>Rankings</span></div>
+<div class="mk-split" style="grid-template-columns:auto 1fr;align-items:center">
+ <div class="mk-ring" style="--p:78"><b>78</b><small>score</small></div>
+ <div class="mk-parts">
+  <div><span>Google profile</span><i style="--w:86%;--c:#22c55e"></i></div>
+  <div><span>Reviews vs. leader</span><i style="--w:71%;--c:#f5b942"></i></div>
+  <div><span>Search rankings</span><i style="--w:80%;--c:#22c55e"></i></div>
+  <div><span>Listings</span><i style="--w:72%;--c:#f5b942"></i></div>
+ </div>
+</div>
+<div class="mk-moves"><small>Next best moves</small><p><b>1</b>Add holiday hours on 2 locations</p><p><b>2</b>Close the 328 review gap to Splash Express</p><p><b>3</b>Push "car wash Marion" into the top 3</p></div>
+</div></div></div>
         </article>
         <article class="tour-step" data-i="4">
           <div class="tour-k">Reports</div>
@@ -903,7 +921,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
         <li>Everything in Core</li>
         <li>Ads, boosted and organic post reports</li>
         <li>Group reports with AI summaries</li>
-        <li>Local SEO: listings, pages, rank tracker</li>
+        <li>Local SEO: score, Google profile checklist, listings, rankings</li>
         <li>Competitor tracker</li>
         <li>Campaigns and referrals</li>
         <li>AI assistant on every page</li>
