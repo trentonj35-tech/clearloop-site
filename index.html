@@ -371,6 +371,86 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-ra
 .faq details[open] summary::after{transform:rotate(45deg);}
 .faq details p{padding:0 4px 22px;color:var(--muted);font-size:16px;line-height:1.7;max-width:620px;}
 
+
+/* ───── Post-to-results animation ───── */
+.flow-sec{padding-bottom:40px;}
+.flow-wrap{position:relative;width:100%;aspect-ratio:1000/560;}
+.flow-canvas{position:absolute;top:0;left:0;width:1000px;height:560px;transform-origin:top left;}
+.lap{position:absolute;left:30px;top:24px;width:650px;}
+.lap-screen{height:404px;border:11px solid #1b2537;border-bottom-width:14px;border-radius:20px 20px 6px 6px;background:#071020;overflow:hidden;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.04);}
+.lap-cam{position:absolute;top:-8px;left:50%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:#33415a;}
+.lap-base{height:16px;margin:0 -46px;background:linear-gradient(180deg,#2a3448,#141b28);border-radius:3px 3px 14px 14px;position:relative;}
+.lap-base:after{content:"";position:absolute;left:50%;top:0;width:110px;margin-left:-55px;height:6px;border-radius:0 0 8px 8px;background:#0d131f;}
+.app{position:absolute;inset:0;display:grid;grid-template-columns:44px 1fr;font-size:13px;color:var(--text);}
+.app-rail{background:linear-gradient(180deg,#0c2142,#071422);display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:12px;border-right:1px solid rgba(56,189,248,.1);}
+.app-rail i{width:20px;height:20px;border-radius:7px;background:rgba(255,255,255,.08);}
+.app-rail i.on{background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 0 12px rgba(14,165,233,.5);}
+.app-main{position:relative;}
+.view{position:absolute;inset:0;padding:16px 18px;transition:opacity .5s,transform .5s;}
+.view.off{opacity:0;transform:translateY(10px);pointer-events:none;}
+.v-title{font-size:19px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;}
+.v-title em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--cyan);}
+.chips{display:flex;gap:6px;margin-bottom:12px;}
+.chip2{font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.1);color:var(--dim);transition:all .3s;}
+.chip2.on{background:rgba(56,189,248,.15);border-color:rgba(56,189,248,.5);color:var(--text);}
+.compose{display:grid;grid-template-columns:1fr 150px;gap:12px;}
+.editor{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px;min-height:205px;}
+.editor small{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--cyan2);margin-bottom:8px;}
+.editor p{font-size:14.5px;line-height:1.6;color:var(--text);min-height:80px;}
+.caret:after{content:"";display:inline-block;width:2px;height:14px;background:var(--cyan);margin-left:1px;vertical-align:-2px;animation:blink 1s steps(1) infinite;}
+@keyframes blink{50%{opacity:0}}
+.pimg{border-radius:12px;height:205px;background:linear-gradient(135deg,#0369a1,#38bdf8);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff;opacity:0;transform:scale(.94);transition:all .5s;}
+.pimg.on{opacity:1;transform:none;}
+.pimg b{font-size:20px;font-weight:900;line-height:1;letter-spacing:-.5px;}.pimg small{font-size:11px;opacity:.9;margin-top:4px;}
+.pub-row{display:flex;align-items:center;justify-content:space-between;margin-top:18px;}
+.plats{display:flex;gap:6px;}
+.plat{font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.05);color:var(--dim);display:flex;align-items:center;gap:6px;}
+.plat i{width:7px;height:7px;border-radius:50%;}
+.plat.on{background:rgba(24,119,242,.18);color:#dbe7ff;}
+.pub-btn{font-size:12.5px;font-weight:800;padding:9px 16px;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;transition:transform .15s,background .3s;}
+.pub-btn.press{transform:scale(.93);}
+.pub-btn.done{background:#16a34a;}
+.cursor{position:absolute;width:18px;height:18px;left:300px;top:330px;z-index:5;transition:left .9s cubic-bezier(.5,0,.2,1),top .9s cubic-bezier(.5,0,.2,1),opacity .3s;opacity:0;}
+.kpis2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.kpi2{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 10px;}
+.kpi2 small{display:block;font-size:10px;color:var(--dim);font-weight:600;}
+.kpi2 b{font-size:19px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:#86efac;background:rgba(34,197,94,.12);padding:4px 9px;border-radius:20px;margin-left:8px;vertical-align:4px;}
+.sync i{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;}
+.chart2{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;height:236px;display:flex;flex-direction:column;}
+.chart2 small{font-size:10.5px;color:var(--dim);font-weight:600;}
+.bars2{flex:1;display:flex;align-items:flex-end;gap:7px;padding-top:8px;}
+.bars2 span{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--cyan),var(--blue));height:4%;transition:height .9s cubic-bezier(.2,.8,.2,1);}
+.bars2 span.old{background:rgba(255,255,255,.12);}
+.phone{position:absolute;left:728px;top:62px;width:232px;height:470px;border:9px solid #1b2537;border-radius:40px;background:#f0f2f5;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);}
+.notch{position:absolute;top:0;left:50%;width:84px;height:20px;margin-left:-42px;background:#1b2537;border-radius:0 0 14px 14px;z-index:3;}
+.fb-bar{height:52px;background:#fff;display:flex;align-items:flex-end;padding:0 12px 8px;font-weight:900;font-size:17px;color:#1877F2;border-bottom:1px solid #e4e6eb;letter-spacing:-.3px;}
+.feed{padding:8px;display:flex;flex-direction:column;gap:8px;}
+.fpost{background:#fff;border-radius:10px;padding:9px;color:#050505;font-size:10.5px;}
+.fpost.new{opacity:0;transform:translateY(-14px);max-height:0;padding:0 9px;overflow:hidden;transition:all .6s cubic-bezier(.2,.8,.2,1);}
+.fpost.new.on{opacity:1;transform:none;max-height:300px;padding:9px;}
+.fhead{display:flex;align-items:center;gap:7px;margin-bottom:6px;}
+.fav{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:11px;}
+.fhead b{display:block;font-size:10.5px;}.fhead small{color:#65676b;font-size:9px;}
+.fimg{height:96px;border-radius:6px;margin-top:6px;background:linear-gradient(135deg,#0369a1,#38bdf8);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;}
+.fimg b{font-size:14px;font-weight:900;line-height:1;}.fimg small{font-size:8.5px;opacity:.9;}
+.freact{display:flex;justify-content:space-between;color:#65676b;font-size:9.5px;margin-top:6px;padding-top:5px;border-top:1px solid #eef0f3;}
+.freact b{color:#050505;font-variant-numeric:tabular-nums;}
+.fcom{margin-top:6px;background:#f0f2f5;border-radius:10px;padding:5px 8px;font-size:9.5px;opacity:0;transform:translateY(6px);transition:all .4s;}
+.fcom.on{opacity:1;transform:none;}
+.skel{height:8px;border-radius:4px;background:#e4e6eb;margin:5px 0;}
+.flow-svg{position:absolute;inset:0;pointer-events:none;overflow:visible;}
+.flow-svg path{fill:none;stroke:rgba(56,189,248,.25);stroke-width:2;stroke-dasharray:4 6;opacity:0;transition:opacity .3s;}
+.flow-svg path.on{opacity:1;}
+.flow-svg circle{fill:#38bdf8;filter:drop-shadow(0 0 6px #38bdf8);opacity:0;}
+.flow-steps{display:flex;justify-content:center;gap:10px;margin-top:28px;flex-wrap:wrap;}
+.fstep{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1px solid var(--border);color:var(--dim);font-weight:700;font-size:14px;transition:all .3s;}
+.fstep b{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:rgba(255,255,255,.08);}
+.fstep.on{color:var(--text);border-color:rgba(56,189,248,.5);background:rgba(56,189,248,.1);}
+.fstep.on b{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;}
+.flow-replay{display:block;margin:16px auto 0;background:none;border:none;color:var(--dim);font-size:13px;font-weight:600;cursor:pointer;}
+.flow-replay:hover{color:var(--text);}
+
 /* Integrations */
 .works-with{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;padding:26px 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:14px;color:var(--dim);}
 .works-with b{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:700;}
@@ -565,6 +645,75 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   <b><i style="background:#E1306C"></i>Instagram</b>
   <b><i style="background:#4285F4"></i>Google Business Profile</b>
 </div>
+
+<!-- Post to results animation -->
+<section id="flow" class="flow-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>From post to results in one place.</h2>
+      <p>Write it in Clearloop, publish it to Facebook, and the results come back on their own.</p>
+    </div>
+    <div class="flow-wrap" id="flow-wrap" role="img" aria-label="Animation: a post is written in Clearloop on a laptop, published to Facebook on a phone, and its reach and sign-ups flow back into Clearloop's reports.">
+      <div class="flow-canvas" id="flow-canvas" aria-hidden="true">
+        <div class="lap">
+          <div class="lap-screen"><span class="lap-cam"></span>
+            <div class="app">
+              <div class="app-rail"><i class="on" id="r-content"></i><i></i><i></i><i id="r-reports"></i><i></i></div>
+              <div class="app-main">
+                <div class="view" id="v-compose">
+                  <div class="v-title">Content <em>studio</em></div>
+                  <div class="chips"><span class="chip2" id="f-chip">Salt season</span><span class="chip2">Unlimited promo</span><span class="chip2">Holiday hours</span></div>
+                  <div class="compose">
+                    <div class="editor"><small>✦ AI draft in your brand voice</small><p id="f-text"></p></div>
+                    <div class="pimg" id="f-img"><b>WINTER<br>UNLIMITED</b><small>$19.99 a month</small></div>
+                  </div>
+                  <div class="pub-row">
+                    <div class="plats"><span class="plat on"><i style="background:#1877F2"></i>Facebook</span><span class="plat"><i style="background:#E1306C"></i>Instagram</span><span class="plat"><i style="background:#4285F4"></i>Google</span></div>
+                    <span class="pub-btn" id="f-pub">Publish to Facebook</span>
+                  </div>
+                </div>
+                <div class="view off" id="v-results">
+                  <div class="v-title">Post <em>results</em><span class="sync"><i></i>Synced from Facebook</span></div>
+                  <div class="kpis2">
+                    <div class="kpi2"><small>Reach</small><b data-to="4812">0</b></div>
+                    <div class="kpi2"><small>Engagements</small><b data-to="386">0</b></div>
+                    <div class="kpi2"><small>Link clicks</small><b data-to="129">0</b></div>
+                    <div class="kpi2"><small>Member sign-ups</small><b data-to="23">0</b></div>
+                  </div>
+                  <div class="chart2"><small>Reach by day, this post vs. your average</small>
+                    <div class="bars2" id="f-bars"><span class="old" data-h="34"></span><span data-h="58"></span><span class="old" data-h="30"></span><span data-h="86"></span><span class="old" data-h="36"></span><span data-h="100"></span><span class="old" data-h="32"></span><span data-h="74"></span></div>
+                  </div>
+                </div>
+                <svg class="cursor" id="f-cursor" viewBox="0 0 24 24"><path d="M4 2l16 11-7 1.5L9.5 22z" fill="#fff" stroke="#030810" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="lap-base"></div>
+        </div>
+        <div class="phone"><span class="notch"></span>
+          <div class="fb-bar">facebook</div>
+          <div class="feed">
+            <div class="fpost new" id="f-post">
+              <div class="fhead"><span class="fav">S</span><div><b>Sunshine Car Wash</b><small>Just now · 🌎</small></div></div>
+              <div id="f-ptext">Salt season is here. ❄️ Our underbody flush keeps road salt off your frame all winter. Wash unlimited for $19.99 a month.</div>
+              <div class="fimg"><b>WINTER<br>UNLIMITED</b><small>$19.99 a month</small></div>
+              <div class="freact"><span>👍❤️ <b id="f-likes">0</b></span><span><b id="f-coms">0</b> comments</span></div>
+              <div class="fcom" id="f-com"><b>Jess M.</b> Signing up today! 🙌</div>
+            </div>
+            <div class="fpost"><div class="fhead"><span class="fav" style="background:#cbd2dc"></span><div><div class="skel" style="width:90px"></div><div class="skel" style="width:50px"></div></div></div><div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel" style="height:60px"></div></div>
+          </div>
+        </div>
+        <svg class="flow-svg" viewBox="0 0 1000 560">
+          <path id="f-path1" d="M572 377 Q 680 60 830 150"/>
+          <path id="f-path2" d="M820 400 Q 700 560 470 300"/>
+          <circle id="f-dot" r="6" cx="572" cy="377"/>
+        </svg>
+      </div>
+    </div>
+    <div class="flow-steps" aria-hidden="true"><span class="fstep" data-s="1"><b>1</b>Write it</span><span class="fstep" data-s="2"><b>2</b>Publish it</span><span class="fstep" data-s="3"><b>3</b>See the results</span></div>
+    <button class="flow-replay" id="f-replay" type="button">↻ Replay</button>
+  </div>
+</section>
 
 <!-- Feature tour -->
 <section id="features" class="tour-sec">
@@ -960,6 +1109,68 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     el.addEventListener('click', t); el.addEventListener('keydown', function(e){ if (e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); t(); } });
   });
   drawCompare();
+
+
+  /* ───── Post to results animation ───── */
+  (function(){
+    var wrap = $('#flow-wrap'), canvas = $('#flow-canvas'); if (!wrap) return;
+    function fit(){ canvas.style.transform = 'scale(' + (wrap.clientWidth / 1000) + ')'; }
+    fit(); window.addEventListener('resize', fit);
+    var TEXT = 'Salt season is here. ❄️ Our underbody flush keeps road salt off your frame all winter. Wash unlimited for $19.99 a month.';
+    var timers = [], raf = 0, running = false;
+    var el = { chip:$('#f-chip'), text:$('#f-text'), img:$('#f-img'), pub:$('#f-pub'), cur:$('#f-cursor'), post:$('#f-post'), likes:$('#f-likes'), coms:$('#f-coms'), com:$('#f-com'),
+      vc:$('#v-compose'), vr:$('#v-results'), rc:$('#r-content'), rr:$('#r-reports'), dot:$('#f-dot'), p1:$('#f-path1'), p2:$('#f-path2') };
+    function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
+    function step(n){ $$('.fstep').forEach(function(s){ s.classList.toggle('on', +s.dataset.s === n); }); }
+    function count(node, to, dur){ var t0 = performance.now(); (function f(t){ var k = Math.min(1, (t - t0) / dur); node.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(f); })(t0); }
+    function travel(path, dur){ var L = path.getTotalLength(), t0 = performance.now(); path.classList.add('on'); el.dot.style.opacity = 1;
+      cancelAnimationFrame(raf);
+      (function f(t){ var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2, pt = path.getPointAtLength(L * e);
+        el.dot.setAttribute('cx', pt.x); el.dot.setAttribute('cy', pt.y);
+        if (k < 1) raf = requestAnimationFrame(f); else { el.dot.style.opacity = 0; path.classList.remove('on'); } })(t0); }
+    function reset(){
+      timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+      el.chip.classList.remove('on'); el.text.textContent = ''; el.text.classList.remove('caret'); el.img.classList.remove('on');
+      el.pub.className = 'pub-btn'; el.pub.textContent = 'Publish to Facebook';
+      el.cur.style.transition = 'none'; el.cur.style.left = '300px'; el.cur.style.top = '330px'; el.cur.style.opacity = 0; void el.cur.offsetWidth; el.cur.style.transition = '';
+      el.post.classList.remove('on'); el.likes.textContent = '0'; el.coms.textContent = '0'; el.com.classList.remove('on');
+      el.vc.classList.remove('off'); el.vr.classList.add('off'); el.rc.classList.add('on'); el.rr.classList.remove('on');
+      $$('#v-results .kpi2 b').forEach(function(b){ b.textContent = '0'; }); $$('#f-bars span').forEach(function(b){ b.style.height = '4%'; });
+      el.dot.style.opacity = 0; el.p1.classList.remove('on'); el.p2.classList.remove('on'); step(1);
+    }
+    function finalState(){
+      reset(); el.chip.classList.add('on'); el.text.textContent = TEXT; el.img.classList.add('on');
+      el.post.classList.add('on'); el.likes.textContent = '128'; el.coms.textContent = '14'; el.com.classList.add('on');
+      el.vc.classList.add('off'); el.vr.classList.remove('off'); el.rc.classList.remove('on'); el.rr.classList.add('on');
+      $$('#v-results .kpi2 b').forEach(function(b){ b.textContent = (+b.dataset.to).toLocaleString(); }); $$('#f-bars span').forEach(function(b){ b.style.height = b.dataset.h + '%'; });
+      $$('.fstep').forEach(function(s){ s.classList.add('on'); });
+    }
+    function play(){
+      reset(); running = true;
+      at(400, function(){ el.chip.classList.add('on'); });
+      at(900, function(){ var i = 0, chars = Array.from(TEXT); el.text.classList.add('caret');
+        (function type(){ i += 2; el.text.textContent = chars.slice(0, i).join(''); if (i < chars.length) timers.push(setTimeout(type, 38)); else el.text.classList.remove('caret'); })(); });
+      at(3700, function(){ el.img.classList.add('on'); });
+      at(4300, function(){ el.cur.style.opacity = 1; });
+      at(4400, function(){ el.cur.style.left = '492px'; el.cur.style.top = '338px'; });
+      at(5400, function(){ el.pub.classList.add('press'); });
+      at(5550, function(){ el.pub.classList.remove('press'); el.pub.textContent = 'Publishing…'; });
+      at(6100, function(){ el.pub.classList.add('done'); el.pub.textContent = 'Published ✓'; el.cur.style.opacity = 0; step(2); travel(el.p1, 1000); });
+      at(7100, function(){ el.post.classList.add('on'); });
+      at(7700, function(){ count(el.likes, 128, 2600); count(el.coms, 14, 2600); });
+      at(8900, function(){ el.com.classList.add('on'); });
+      at(10500, function(){ step(3); travel(el.p2, 1100); });
+      at(11600, function(){ el.vc.classList.add('off'); el.vr.classList.remove('off'); el.rc.classList.remove('on'); el.rr.classList.add('on');
+        $$('#v-results .kpi2 b').forEach(function(b){ count(b, +b.dataset.to, 1600); });
+        $$('#f-bars span').forEach(function(b, i){ setTimeout(function(){ b.style.height = b.dataset.h + '%'; }, i * 90); }); });
+      at(17500, play);
+    }
+    function stop(){ running = false; timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); }
+    $('#f-replay').addEventListener('click', function(){ if (RM) { finalState(); return; } play(); });
+    if (RM) { finalState(); return; }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { if (!running) play(); } else if (running) { stop(); } }); }, {threshold:.35});
+    io.observe(wrap);
+  })();
 
   /* ───── Feature tour ───── */
   (function(){
