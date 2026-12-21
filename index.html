@@ -373,7 +373,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-ra
 
 
 /* ───── Post-to-results animation ───── */
-.flow-sec{padding-bottom:40px;}
 .flow-wrap{position:relative;width:100%;aspect-ratio:1000/560;}
 .flow-canvas{position:absolute;top:0;left:0;width:1000px;height:560px;transform-origin:top left;}
 .lap{position:absolute;left:30px;top:24px;width:650px;}
@@ -450,6 +449,34 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-ra
 .fstep.on b{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;}
 .flow-replay{display:block;margin:16px auto 0;background:none;border:none;color:var(--dim);font-size:13px;font-weight:600;cursor:pointer;}
 .flow-replay:hover{color:var(--text);}
+
+
+.flow-sec{padding:10px 5% 70px;}
+.pscreen{position:absolute;inset:0;transition:opacity .5s,transform .5s;}
+.pscreen.off{opacity:0;transform:translateX(16px);pointer-events:none;}
+.g-bar{height:52px;background:#fff;display:flex;align-items:flex-end;padding:0 12px 8px;font-weight:700;font-size:18px;border-bottom:1px solid #e4e6eb;}
+.g-biz{background:#fff;padding:10px 12px;color:#202124;}
+.g-biz b{display:block;font-size:13px;}.g-biz small{display:block;font-size:9.5px;color:#5f6368;margin-top:2px;}
+.g-tabs{display:flex;gap:14px;background:#fff;padding:0 12px;font-size:10px;font-weight:700;color:#5f6368;border-bottom:1px solid #e4e6eb;}
+.g-tabs span{padding:7px 0;}.g-tabs span.on{color:#1a73e8;box-shadow:inset 0 -2px 0 #1a73e8;}
+.g-rev{background:#fff;margin:8px;border-radius:10px;padding:9px;color:#202124;font-size:10.5px;line-height:1.45;}
+.g-owner{margin-top:8px;background:#f1f3f4;border-radius:8px;padding:7px 8px;font-size:9.5px;color:#5f6368;opacity:0;transform:translateY(6px);transition:all .5s;}
+.g-owner.on{opacity:1;transform:none;}
+.g-owner b{color:#202124;}.g-owner div{color:#202124;margin-top:3px;font-size:10px;}
+.notif{position:absolute;left:8px;right:8px;top:26px;z-index:4;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.96);border-radius:14px;padding:8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.25);color:#111;transform:translateY(-120%);opacity:0;transition:all .5s cubic-bezier(.2,.8,.2,1);}
+.notif.on{transform:none;opacity:1;}
+.notif b{display:block;font-size:10.5px;}.notif small{font-size:9.5px;color:#5f6368;}
+.n-ic{width:26px;height:26px;border-radius:8px;background:#fff;border:1px solid #e4e6eb;color:#4285F4;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px;}
+.rv-grid{display:grid;grid-template-columns:1fr 150px;gap:12px;}
+.rv-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px;min-height:255px;}
+.rv-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.rv-head b{display:block;font-size:13px;}.rv-head small{font-size:10.5px;color:var(--dim);}
+.rv-stars{margin-left:auto;color:#f59e0b;letter-spacing:1px;}
+.rv-text{font-size:13.5px;line-height:1.55;color:var(--muted);}
+.rv-reply{margin-top:12px;border-left:2px solid var(--cyan);background:rgba(56,189,248,.07);padding:9px 11px;border-radius:0 10px 10px 0;}
+.rv-reply small{display:block;font-size:10.5px;font-weight:700;color:var(--cyan2);margin-bottom:4px;}
+.rv-reply p{font-size:13.5px;line-height:1.55;min-height:62px;}
+.rv-side{display:flex;flex-direction:column;gap:10px;}
 
 /* Integrations */
 .works-with{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;padding:26px 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border);font-size:14px;color:var(--dim);}
@@ -574,6 +601,96 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   </ul>
 </section>
 
+<!-- Post to results animation -->
+<section id="flow" class="flow-sec">
+  <div class="wrap">
+    <div class="flow-wrap" id="flow-wrap" role="img" aria-label="Animation: a post is written in Clearloop on a laptop and published to Facebook on a phone. Its results flow back into Clearloop's reports. Then a new Google review arrives, Clearloop drafts a reply, and the reply appears on Google.">
+      <div class="flow-canvas" id="flow-canvas" aria-hidden="true">
+        <div class="lap">
+          <div class="lap-screen"><span class="lap-cam"></span>
+            <div class="app">
+              <div class="app-rail"><i class="on" id="r-content"></i><i id="r-reviews"></i><i></i><i id="r-reports"></i><i></i></div>
+              <div class="app-main">
+                <div class="view" id="v-compose">
+                  <div class="v-title">Content <em>studio</em></div>
+                  <div class="chips"><span class="chip2" id="f-chip">Salt season</span><span class="chip2">Unlimited promo</span><span class="chip2">Holiday hours</span></div>
+                  <div class="compose">
+                    <div class="editor"><small>✦ AI draft in your brand voice</small><p id="f-text"></p></div>
+                    <div class="pimg" id="f-img"><b>WINTER<br>UNLIMITED</b><small>$19.99 a month</small></div>
+                  </div>
+                  <div class="pub-row">
+                    <div class="plats"><span class="plat on"><i style="background:#1877F2"></i>Facebook</span><span class="plat"><i style="background:#E1306C"></i>Instagram</span><span class="plat"><i style="background:#4285F4"></i>Google</span></div>
+                    <span class="pub-btn" id="f-pub">Publish to Facebook</span>
+                  </div>
+                </div>
+                <div class="view off" id="v-results">
+                  <div class="v-title">Post <em>results</em><span class="sync"><i></i>Synced from Facebook</span></div>
+                  <div class="kpis2">
+                    <div class="kpi2"><small>Reach</small><b data-to="4812">0</b></div>
+                    <div class="kpi2"><small>Engagements</small><b data-to="386">0</b></div>
+                    <div class="kpi2"><small>Link clicks</small><b data-to="129">0</b></div>
+                    <div class="kpi2"><small>Member sign-ups</small><b data-to="23">0</b></div>
+                  </div>
+                  <div class="chart2"><small>Reach by day, this post vs. your average</small>
+                    <div class="bars2" id="f-bars"><span class="old" data-h="34"></span><span data-h="58"></span><span class="old" data-h="30"></span><span data-h="86"></span><span class="old" data-h="36"></span><span data-h="100"></span><span class="old" data-h="32"></span><span data-h="74"></span></div>
+                  </div>
+                </div>
+                <div class="view off" id="v-reviews">
+                  <div class="v-title">Reviews at a <em>glance</em><span class="sync"><i></i>New on Google</span></div>
+                  <div class="rv-grid">
+                    <div class="rv-card">
+                      <div class="rv-head"><span class="fav">M</span><div><b>Marcus T.</b><small>Google · just now</small></div><span class="rv-stars">★★★★★</span></div>
+                      <p class="rv-text">Best unlimited plan in town. In and out in 4 minutes, and the tire shine is perfect every time.</p>
+                      <div class="rv-reply"><small>✦ AI reply in your brand voice</small><p id="f-reply"></p></div>
+                    </div>
+                    <div class="rv-side"><div class="kpi2"><small>Average rating</small><b>4.8 <span style="color:#f59e0b">★</span></b></div><div class="kpi2"><small>Replied this week</small><b id="f-replied">11 of 12</b></div></div>
+                  </div>
+                  <div class="pub-row"><div class="plats"><span class="plat on"><i style="background:#22c55e"></i>Friendly tone</span></div><span class="pub-btn" id="f-rbtn">Post reply</span></div>
+                </div>
+                <svg class="cursor" id="f-cursor" viewBox="0 0 24 24"><path d="M4 2l16 11-7 1.5L9.5 22z" fill="#fff" stroke="#030810" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="lap-base"></div>
+        </div>
+        <div class="phone"><span class="notch"></span>
+          <div class="pscreen" id="ps-fb">
+            <div class="fb-bar">facebook</div>
+            <div class="feed">
+              <div class="fpost new" id="f-post">
+                <div class="fhead"><span class="fav">C</span><div><b>Clearloop Car Wash</b><small>Just now · 🌎</small></div></div>
+                <div>Salt season is here. ❄️ Our underbody flush keeps road salt off your frame all winter. Wash unlimited for $19.99 a month.</div>
+                <div class="fimg"><b>WINTER<br>UNLIMITED</b><small>$19.99 a month</small></div>
+                <div class="freact"><span>👍❤️ <b id="f-likes">0</b></span><span><b id="f-coms">0</b> comments</span></div>
+                <div class="fcom" id="f-com"><b>Jess M.</b> Signing up today! 🙌</div>
+              </div>
+              <div class="fpost"><div class="fhead"><span class="fav" style="background:#cbd2dc"></span><div><div class="skel" style="width:90px"></div><div class="skel" style="width:50px"></div></div></div><div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel" style="height:60px"></div></div>
+            </div>
+          </div>
+          <div class="pscreen off" id="ps-g">
+            <div class="g-bar"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></div>
+            <div class="g-biz"><b>Clearloop Car Wash</b><small>4.8 <span style="color:#f59e0b">★★★★★</span> (312)</small><small>Car wash · Open until 8 PM</small></div>
+            <div class="g-tabs"><span>Overview</span><span class="on">Reviews</span><span>Photos</span></div>
+            <div class="g-rev">
+              <div class="fhead"><span class="fav" style="background:#64748b">M</span><div><b>Marcus T.</b><small><span style="color:#f59e0b">★★★★★</span> · a minute ago</small></div></div>
+              <div>Best unlimited plan in town. In and out in 4 minutes, and the tire shine is perfect every time.</div>
+              <div class="g-owner" id="f-owner"><b>Response from the owner</b> · just now<div id="f-owner-text"></div></div>
+            </div>
+          </div>
+          <div class="notif" id="f-notif"><span class="n-ic">G</span><div><b>New 5-star review</b><small>Marcus T. on Google</small></div></div>
+        </div>
+        <svg class="flow-svg" viewBox="0 0 1000 560">
+          <path id="f-path1" d="M572 377 Q 680 60 830 150"/>
+          <path id="f-path2" d="M820 400 Q 700 560 470 300"/>
+          <circle id="f-dot" r="6" cx="572" cy="377"/>
+        </svg>
+      </div>
+    </div>
+    <div class="flow-steps" aria-hidden="true"><span class="fstep" data-s="1"><b>1</b>Write it</span><span class="fstep" data-s="2"><b>2</b>Publish it</span><span class="fstep" data-s="3"><b>3</b>See the results</span><span class="fstep" data-s="4"><b>4</b>Answer reviews</span></div>
+    <button class="flow-replay" id="f-replay" type="button">↻ Replay</button>
+  </div>
+</section>
+
 <!-- Interactive product demo -->
 <div class="demo-wrap" id="demo">
   <p class="demo-hint">Interactive preview using sample data.</p>
@@ -646,75 +763,6 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   <b><i style="background:#4285F4"></i>Google Business Profile</b>
 </div>
 
-<!-- Post to results animation -->
-<section id="flow" class="flow-sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>From post to results in one place.</h2>
-      <p>Write it in Clearloop, publish it to Facebook, and the results come back on their own.</p>
-    </div>
-    <div class="flow-wrap" id="flow-wrap" role="img" aria-label="Animation: a post is written in Clearloop on a laptop, published to Facebook on a phone, and its reach and sign-ups flow back into Clearloop's reports.">
-      <div class="flow-canvas" id="flow-canvas" aria-hidden="true">
-        <div class="lap">
-          <div class="lap-screen"><span class="lap-cam"></span>
-            <div class="app">
-              <div class="app-rail"><i class="on" id="r-content"></i><i></i><i></i><i id="r-reports"></i><i></i></div>
-              <div class="app-main">
-                <div class="view" id="v-compose">
-                  <div class="v-title">Content <em>studio</em></div>
-                  <div class="chips"><span class="chip2" id="f-chip">Salt season</span><span class="chip2">Unlimited promo</span><span class="chip2">Holiday hours</span></div>
-                  <div class="compose">
-                    <div class="editor"><small>✦ AI draft in your brand voice</small><p id="f-text"></p></div>
-                    <div class="pimg" id="f-img"><b>WINTER<br>UNLIMITED</b><small>$19.99 a month</small></div>
-                  </div>
-                  <div class="pub-row">
-                    <div class="plats"><span class="plat on"><i style="background:#1877F2"></i>Facebook</span><span class="plat"><i style="background:#E1306C"></i>Instagram</span><span class="plat"><i style="background:#4285F4"></i>Google</span></div>
-                    <span class="pub-btn" id="f-pub">Publish to Facebook</span>
-                  </div>
-                </div>
-                <div class="view off" id="v-results">
-                  <div class="v-title">Post <em>results</em><span class="sync"><i></i>Synced from Facebook</span></div>
-                  <div class="kpis2">
-                    <div class="kpi2"><small>Reach</small><b data-to="4812">0</b></div>
-                    <div class="kpi2"><small>Engagements</small><b data-to="386">0</b></div>
-                    <div class="kpi2"><small>Link clicks</small><b data-to="129">0</b></div>
-                    <div class="kpi2"><small>Member sign-ups</small><b data-to="23">0</b></div>
-                  </div>
-                  <div class="chart2"><small>Reach by day, this post vs. your average</small>
-                    <div class="bars2" id="f-bars"><span class="old" data-h="34"></span><span data-h="58"></span><span class="old" data-h="30"></span><span data-h="86"></span><span class="old" data-h="36"></span><span data-h="100"></span><span class="old" data-h="32"></span><span data-h="74"></span></div>
-                  </div>
-                </div>
-                <svg class="cursor" id="f-cursor" viewBox="0 0 24 24"><path d="M4 2l16 11-7 1.5L9.5 22z" fill="#fff" stroke="#030810" stroke-width="1.5" stroke-linejoin="round"/></svg>
-              </div>
-            </div>
-          </div>
-          <div class="lap-base"></div>
-        </div>
-        <div class="phone"><span class="notch"></span>
-          <div class="fb-bar">facebook</div>
-          <div class="feed">
-            <div class="fpost new" id="f-post">
-              <div class="fhead"><span class="fav">S</span><div><b>Sunshine Car Wash</b><small>Just now · 🌎</small></div></div>
-              <div id="f-ptext">Salt season is here. ❄️ Our underbody flush keeps road salt off your frame all winter. Wash unlimited for $19.99 a month.</div>
-              <div class="fimg"><b>WINTER<br>UNLIMITED</b><small>$19.99 a month</small></div>
-              <div class="freact"><span>👍❤️ <b id="f-likes">0</b></span><span><b id="f-coms">0</b> comments</span></div>
-              <div class="fcom" id="f-com"><b>Jess M.</b> Signing up today! 🙌</div>
-            </div>
-            <div class="fpost"><div class="fhead"><span class="fav" style="background:#cbd2dc"></span><div><div class="skel" style="width:90px"></div><div class="skel" style="width:50px"></div></div></div><div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel" style="height:60px"></div></div>
-          </div>
-        </div>
-        <svg class="flow-svg" viewBox="0 0 1000 560">
-          <path id="f-path1" d="M572 377 Q 680 60 830 150"/>
-          <path id="f-path2" d="M820 400 Q 700 560 470 300"/>
-          <circle id="f-dot" r="6" cx="572" cy="377"/>
-        </svg>
-      </div>
-    </div>
-    <div class="flow-steps" aria-hidden="true"><span class="fstep" data-s="1"><b>1</b>Write it</span><span class="fstep" data-s="2"><b>2</b>Publish it</span><span class="fstep" data-s="3"><b>3</b>See the results</span></div>
-    <button class="flow-replay" id="f-replay" type="button">↻ Replay</button>
-  </div>
-</section>
-
 <!-- Feature tour -->
 <section id="features" class="tour-sec">
   <div class="wrap">
@@ -776,7 +824,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
           <ul class="tour-pts"><li>Spend, results and cost per result</li><li>Placements and audience by ad</li><li>Branded monthly report with a plain-English summary</li></ul>
           <div class="tour-mock"><div class="mk"><div class="mk-bar"><i></i><i></i><i></i><span>Reports</span></div><div class="mk-body">
 <div class="mk-split">
- <div class="mk-ad"><div class="mk-ad-top"><span class="mk-av sm">S</span><div><b>Sunshine Car Wash</b><small>Sponsored</small></div></div><p>Wash all winter for $19.99 a month. Cancel anytime.</p><div class="mk-ad-img"><b>UNLIMITED</b><small>$19.99 a month</small></div></div>
+ <div class="mk-ad"><div class="mk-ad-top"><span class="mk-av sm">C</span><div><b>Clearloop Car Wash</b><small>Sponsored</small></div></div><p>Wash all winter for $19.99 a month. Cancel anytime.</p><div class="mk-ad-img"><b>UNLIMITED</b><small>$19.99 a month</small></div></div>
  <div>
   <div class="mk-kpis two"><div><small>Spend</small><b>$959</b></div><div><small>Sign-ups</small><b>151</b></div><div><small>Per sign-up</small><b>$6.35</b></div><div><small>CTR</small><b>1.9%</b></div></div>
   <svg class="mk-spark" viewBox="0 0 300 80" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient></defs><path d="M0,62 L25,58 50,60 75,48 100,50 125,40 150,42 175,30 200,34 225,22 250,24 275,14 300,10 L300,80 L0,80Z" fill="url(#sg)"/><path d="M0,62 L25,58 50,60 75,48 100,50 125,40 150,42 175,30 200,34 225,22 250,24 275,14 300,10" fill="none" stroke="#38bdf8" stroke-width="2.5"/></svg>
@@ -922,7 +970,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
         </div>
         <div class="form-field"><label for="f-email">Email address *</label><input id="f-email" type="email" name="email" placeholder="you@yourcarwash.com" required autocomplete="email"/></div>
         <div class="form-field"><label for="f-phone">Phone number</label><input id="f-phone" type="tel" name="phone" placeholder="(555) 000-0000" autocomplete="tel"/></div>
-        <div class="form-field"><label for="f-biz">Business name *</label><input id="f-biz" type="text" name="business_name" placeholder="e.g. Sunshine Car Wash" required autocomplete="organization"/></div>
+        <div class="form-field"><label for="f-biz">Business name *</label><input id="f-biz" type="text" name="business_name" placeholder="e.g. Main Street Car Wash" required autocomplete="organization"/></div>
         <div class="form-grid">
           <div class="form-field"><label for="f-locs">Number of locations *</label>
             <select id="f-locs" name="locations" required><option value="" disabled selected>Select…</option><option>1</option><option>2-3</option><option>4-9</option><option>10-20</option><option>20+</option></select>
@@ -1118,53 +1166,77 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     function fit(){ canvas.style.transform = 'scale(' + (wrap.clientWidth / 1000) + ')'; }
     fit(); window.addEventListener('resize', fit);
     var TEXT = 'Salt season is here. ❄️ Our underbody flush keeps road salt off your frame all winter. Wash unlimited for $19.99 a month.';
+    var REPLY = 'Thanks, Marcus! Four minutes and a perfect shine is exactly the goal. See you next week. 🚗✨';
     var timers = [], raf = 0, running = false;
-    var el = { chip:$('#f-chip'), text:$('#f-text'), img:$('#f-img'), pub:$('#f-pub'), cur:$('#f-cursor'), post:$('#f-post'), likes:$('#f-likes'), coms:$('#f-coms'), com:$('#f-com'),
-      vc:$('#v-compose'), vr:$('#v-results'), rc:$('#r-content'), rr:$('#r-reports'), dot:$('#f-dot'), p1:$('#f-path1'), p2:$('#f-path2') };
+    var el = { chip:$('#f-chip'), text:$('#f-text'), img:$('#f-img'), pub:$('#f-pub'), rbtn:$('#f-rbtn'), reply:$('#f-reply'), cur:$('#f-cursor'), post:$('#f-post'), likes:$('#f-likes'), coms:$('#f-coms'), com:$('#f-com'),
+      vc:$('#v-compose'), vr:$('#v-results'), vv:$('#v-reviews'), rc:$('#r-content'), rr:$('#r-reports'), rv:$('#r-reviews'),
+      fb:$('#ps-fb'), g:$('#ps-g'), notif:$('#f-notif'), owner:$('#f-owner'), ownerText:$('#f-owner-text'), replied:$('#f-replied'),
+      dot:$('#f-dot'), p1:$('#f-path1'), p2:$('#f-path2') };
     function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
     function step(n){ $$('.fstep').forEach(function(s){ s.classList.toggle('on', +s.dataset.s === n); }); }
+    function view(v){ [el.vc, el.vr, el.vv].forEach(function(x){ x.classList.toggle('off', x !== v); });
+      el.rc.classList.toggle('on', v === el.vc); el.rr.classList.toggle('on', v === el.vr); el.rv.classList.toggle('on', v === el.vv); }
+    function screen(sc){ el.fb.classList.toggle('off', sc !== el.fb); el.g.classList.toggle('off', sc !== el.g); }
     function count(node, to, dur){ var t0 = performance.now(); (function f(t){ var k = Math.min(1, (t - t0) / dur); node.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(f); })(t0); }
-    function travel(path, dur){ var L = path.getTotalLength(), t0 = performance.now(); path.classList.add('on'); el.dot.style.opacity = 1;
+    function type(node, str, done){ var i = 0, chars = Array.from(str); node.classList.add('caret');
+      (function t(){ i += 2; node.textContent = chars.slice(0, i).join(''); if (i < chars.length) timers.push(setTimeout(t, 38)); else { node.classList.remove('caret'); done && done(); } })(); }
+    function travel(path, dur, reverse){ var L = path.getTotalLength(), t0 = performance.now(); path.classList.add('on'); el.dot.style.opacity = 1;
       cancelAnimationFrame(raf);
-      (function f(t){ var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2, pt = path.getPointAtLength(L * e);
+      (function f(t){ var k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2, pt = path.getPointAtLength(L * (reverse ? 1 - e : e));
         el.dot.setAttribute('cx', pt.x); el.dot.setAttribute('cy', pt.y);
         if (k < 1) raf = requestAnimationFrame(f); else { el.dot.style.opacity = 0; path.classList.remove('on'); } })(t0); }
+    function click(btn, busy, done, cb){
+      el.cur.style.opacity = 1; el.cur.style.left = '492px'; el.cur.style.top = '338px';
+      at(900, function(){ btn.classList.add('press'); });
+      at(1050, function(){ btn.classList.remove('press'); btn.textContent = busy; });
+      at(1600, function(){ btn.classList.add('done'); btn.textContent = done; el.cur.style.opacity = 0; cb(); });
+    }
+    function cursorHome(){ el.cur.style.transition = 'none'; el.cur.style.left = '300px'; el.cur.style.top = '330px'; el.cur.style.opacity = 0; void el.cur.offsetWidth; el.cur.style.transition = ''; }
     function reset(){
       timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
-      el.chip.classList.remove('on'); el.text.textContent = ''; el.text.classList.remove('caret'); el.img.classList.remove('on');
+      el.chip.classList.remove('on'); el.text.textContent = ''; el.img.classList.remove('on');
       el.pub.className = 'pub-btn'; el.pub.textContent = 'Publish to Facebook';
-      el.cur.style.transition = 'none'; el.cur.style.left = '300px'; el.cur.style.top = '330px'; el.cur.style.opacity = 0; void el.cur.offsetWidth; el.cur.style.transition = '';
+      el.rbtn.className = 'pub-btn'; el.rbtn.textContent = 'Post reply'; el.reply.textContent = ''; el.replied.textContent = '11 of 12';
+      cursorHome();
       el.post.classList.remove('on'); el.likes.textContent = '0'; el.coms.textContent = '0'; el.com.classList.remove('on');
-      el.vc.classList.remove('off'); el.vr.classList.add('off'); el.rc.classList.add('on'); el.rr.classList.remove('on');
+      el.notif.classList.remove('on'); el.owner.classList.remove('on'); el.ownerText.textContent = ''; screen(el.fb); view(el.vc);
       $$('#v-results .kpi2 b').forEach(function(b){ b.textContent = '0'; }); $$('#f-bars span').forEach(function(b){ b.style.height = '4%'; });
       el.dot.style.opacity = 0; el.p1.classList.remove('on'); el.p2.classList.remove('on'); step(1);
     }
     function finalState(){
       reset(); el.chip.classList.add('on'); el.text.textContent = TEXT; el.img.classList.add('on');
       el.post.classList.add('on'); el.likes.textContent = '128'; el.coms.textContent = '14'; el.com.classList.add('on');
-      el.vc.classList.add('off'); el.vr.classList.remove('off'); el.rc.classList.remove('on'); el.rr.classList.add('on');
+      view(el.vr);
       $$('#v-results .kpi2 b').forEach(function(b){ b.textContent = (+b.dataset.to).toLocaleString(); }); $$('#f-bars span').forEach(function(b){ b.style.height = b.dataset.h + '%'; });
       $$('.fstep').forEach(function(s){ s.classList.add('on'); });
     }
     function play(){
       reset(); running = true;
+      /* 1. Write the post */
       at(400, function(){ el.chip.classList.add('on'); });
-      at(900, function(){ var i = 0, chars = Array.from(TEXT); el.text.classList.add('caret');
-        (function type(){ i += 2; el.text.textContent = chars.slice(0, i).join(''); if (i < chars.length) timers.push(setTimeout(type, 38)); else el.text.classList.remove('caret'); })(); });
+      at(900, function(){ type(el.text, TEXT); });
       at(3700, function(){ el.img.classList.add('on'); });
       at(4300, function(){ el.cur.style.opacity = 1; });
-      at(4400, function(){ el.cur.style.left = '492px'; el.cur.style.top = '338px'; });
-      at(5400, function(){ el.pub.classList.add('press'); });
-      at(5550, function(){ el.pub.classList.remove('press'); el.pub.textContent = 'Publishing…'; });
-      at(6100, function(){ el.pub.classList.add('done'); el.pub.textContent = 'Published ✓'; el.cur.style.opacity = 0; step(2); travel(el.p1, 1000); });
+      /* 2. Publish it */
+      at(4400, function(){ click(el.pub, 'Publishing…', 'Published ✓', function(){ step(2); travel(el.p1, 1000); }); });
       at(7100, function(){ el.post.classList.add('on'); });
       at(7700, function(){ count(el.likes, 128, 2600); count(el.coms, 14, 2600); });
       at(8900, function(){ el.com.classList.add('on'); });
+      /* 3. Results come back */
       at(10500, function(){ step(3); travel(el.p2, 1100); });
-      at(11600, function(){ el.vc.classList.add('off'); el.vr.classList.remove('off'); el.rc.classList.remove('on'); el.rr.classList.add('on');
+      at(11600, function(){ view(el.vr);
         $$('#v-results .kpi2 b').forEach(function(b){ count(b, +b.dataset.to, 1600); });
         $$('#f-bars span').forEach(function(b, i){ setTimeout(function(){ b.style.height = b.dataset.h + '%'; }, i * 90); }); });
-      at(17500, play);
+      /* 4. A review comes in and gets answered */
+      at(15000, function(){ el.notif.classList.add('on'); });
+      at(16200, function(){ step(4); travel(el.p2, 1100); });
+      at(16600, function(){ el.notif.classList.remove('on'); });
+      at(17300, function(){ cursorHome(); view(el.vv); });
+      at(17800, function(){ type(el.reply, REPLY); });
+      at(20000, function(){ click(el.rbtn, 'Posting…', 'Replied ✓', function(){ el.replied.textContent = '12 of 12'; travel(el.p1, 1000); }); });
+      at(22300, function(){ screen(el.g); });
+      at(22900, function(){ el.ownerText.textContent = REPLY; el.owner.classList.add('on'); });
+      at(27500, play);
     }
     function stop(){ running = false; timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); }
     $('#f-replay').addEventListener('click', function(){ if (RM) { finalState(); return; } play(); });
