@@ -587,6 +587,23 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 .try-card p.ph{color:var(--dim);}
 .try-card.busy p{opacity:.45;}
 .try-err{color:#fca5a5;font-size:13px;margin-top:8px;min-height:1em;}
+.chk-out{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:18px;padding:22px;min-height:260px;}
+.chk-empty{color:var(--dim);font-size:14px;line-height:1.6;}
+.chk-top{display:flex;gap:18px;align-items:center;margin-bottom:18px;}
+.chk-score{flex:none;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff;background:conic-gradient(var(--cyan) calc(var(--p)*1%),rgba(255,255,255,.08) 0);position:relative;}
+.chk-score::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--navy2);}
+.chk-score span{position:relative;}
+.chk-top h3{margin:0 0 4px;font-size:17px;}
+.chk-top p{margin:0;font-size:13px;color:var(--muted);}
+.chk-table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:18px;}
+.chk-table th{text-align:left;font-size:12px;color:var(--dim);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--border);}
+.chk-table td{padding:8px;border-bottom:1px solid rgba(255,255,255,.05);}
+.chk-table td:not(:first-child),.chk-table th:not(:first-child){text-align:right;white-space:nowrap;}
+.chk-table tr.me td{color:#fff;font-weight:700;background:rgba(14,165,233,.1);}
+.chk-fixes{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px;}
+.chk-fixes li{border-left:3px solid var(--cyan);padding:2px 0 2px 12px;}
+.chk-fixes b{display:block;font-size:14px;margin-bottom:2px;}
+.chk-fixes span{font-size:13px;color:var(--muted);line-height:1.5;}
 @media (max-width:820px){.try-wrap{grid-template-columns:1fr;}}
 /* Savings calculator */
 .sav-wrap{max-width:820px;margin:22px auto 0;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:18px;padding:24px 26px;}
@@ -845,6 +862,26 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
         <div class="try-card"><h4><i style="background:#1877f2">f</i>Facebook</h4><p class="ph" id="try-fb">Your Facebook post shows up here.</p></div>
         <div class="try-card"><h4><i style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)">IG</i>Instagram</h4><p class="ph" id="try-ig">Your Instagram caption shows up here.</p></div>
         <div class="try-card"><h4><i style="background:#34a853">G</i>Google Business Profile</h4><p class="ph" id="try-gg">Your Google post shows up here.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="check" class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>How does your wash stack up on Google?</h2><p>Free check. See your rating against the 3 nearest washes, where you show up in a car wash search, and 3 fixes to make first.</p></div>
+    <div class="try-wrap reveal">
+      <form class="try-form" id="chk-form" autocomplete="off">
+        <label for="chk-name">Your wash name</label>
+        <input type="text" id="chk-name" maxlength="80" placeholder="Sparkle Express Wash" required/>
+        <label for="chk-where">City or ZIP</label>
+        <input type="text" id="chk-where" maxlength="80" placeholder="Marion, IL" required/>
+        <button type="submit" class="btn btn-primary" id="chk-go" style="width:100%;">Check my wash</button>
+        <div class="try-err" id="chk-err" role="status"></div>
+        <p class="try-note">Uses public Google data. Nothing to sign up for.</p>
+      </form>
+      <div class="chk-out" id="chk-out" aria-live="polite">
+        <p class="chk-empty">Your report shows up here: a Google score out of 100, how you compare to nearby washes, and what to fix first.</p>
       </div>
     </div>
   </div>
@@ -1438,6 +1475,41 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
       })
       .catch(function(err){ q('try-err').textContent = err.message || 'The demo is unavailable right now'; })
       .then(function(){ q('try-go').disabled = false; q('try-go').textContent = 'Write my posts'; outs.forEach(function(id){ q(id).parentNode.classList.remove('busy'); }); });
+  });
+})();
+
+/* Free car wash check */
+(function(){
+  var f = document.getElementById('chk-form'); if (!f) return;
+  var q = function(id){ return document.getElementById(id); };
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function stars(p){ return p.reviews ? p.rating.toFixed(1) : 'None'; }
+  function render(d){
+    var out = q('chk-out'); out.innerHTML = '';
+    var top = el('div', 'chk-top'), sc = el('div', 'chk-score'); sc.style.setProperty('--p', d.score); sc.appendChild(el('span', '', d.score));
+    var t = el('div'); t.appendChild(el('h3', '', d.you.name));
+    t.appendChild(el('p', '', d.rank ? 'You show up #' + d.rank + ' in a Google search for car washes near you.' : 'You did not show up in the first 20 results for car washes near you.'));
+    top.appendChild(sc); top.appendChild(t); out.appendChild(top);
+    var tb = el('table', 'chk-table'), h = el('tr');
+    ['Wash', 'Stars', 'Reviews', 'Miles'].forEach(function(x){ h.appendChild(el('th', '', x)); }); tb.appendChild(h);
+    var rows = [{ p: d.you, me: true }].concat(d.nearby.map(function(p){ return { p: p }; }));
+    rows.forEach(function(r){ var tr = el('tr', r.me ? 'me' : ''); tr.appendChild(el('td', '', r.me ? 'You' : r.p.name)); tr.appendChild(el('td', '', stars(r.p))); tr.appendChild(el('td', '', r.p.reviews.toLocaleString())); tr.appendChild(el('td', '', r.me ? '' : r.p.miles)); tb.appendChild(tr); });
+    out.appendChild(tb);
+    out.appendChild(el('h4', '', 'Fix these first')).style.cssText = 'margin:0 0 10px;font-size:14px;color:var(--cyan2);';
+    var ul = el('ul', 'chk-fixes'); d.fixes.forEach(function(x){ var li = el('li'); li.appendChild(el('b', '', x.title)); li.appendChild(el('span', '', x.why)); ul.appendChild(li); }); out.appendChild(ul);
+    var cta = el('a', 'btn btn-primary', 'Get help with these'); cta.href = '#contact'; out.appendChild(cta);
+    var n = el('p', 'try-note', 'Checked: ' + d.you.address + '. Not your wash? Add the street or ZIP and try again.'); out.appendChild(n);
+  }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = q('chk-name').value.trim(), where = q('chk-where').value.trim();
+    if (name.length < 2 || where.length < 2) { q('chk-err').textContent = 'Add your wash name and city or ZIP.'; return; }
+    q('chk-err').textContent = ''; q('chk-go').disabled = true; q('chk-go').textContent = 'Checking...';
+    fetch('https://app.clearloopai.com/api/public/wash-check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, where: where }) })
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(x){ if (!x.ok) throw new Error(x.d && x.d.error || 'The check is unavailable right now.'); render(x.d); })
+      .catch(function(err){ q('chk-err').textContent = err.message || 'The check is unavailable right now.'; })
+      .then(function(){ q('chk-go').disabled = false; q('chk-go').textContent = 'Check my wash'; });
   });
 })();
 
