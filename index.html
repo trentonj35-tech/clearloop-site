@@ -326,7 +326,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-ra
 
 /* Pricing */
 .pr-ctl{max-width:640px;margin:0 auto 34px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:18px;padding:22px 26px;}
-.pr-ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:6px;}
+.pr-ticks{position:relative;height:18px;font-size:11px;color:var(--dim);margin-top:6px;}
+.pr-ticks button{position:absolute;top:0;left:calc(10px + (100% - 20px) * var(--f));transform:translateX(-50%);background:none;border:0;padding:0 2px;color:inherit;font:inherit;cursor:pointer;}
+.pr-ticks button:hover,.pr-ticks button:focus-visible{color:#fff;}
 .pr-disc{margin-top:12px;font-size:13px;font-weight:700;color:var(--cyan2);text-align:center;}
 .price-amount small{font-size:16px;font-weight:700;color:var(--dim);letter-spacing:0;margin-left:2px;}
 .price-period b{color:var(--text);font-variant-numeric:tabular-nums;}
@@ -892,7 +894,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   <div class="pr-ctl reveal">
     <div class="rng-top"><label for="p-loc">How many locations?</label><output id="po-loc">3</output></div>
     <input type="range" id="p-loc" min="1" max="50" value="3"/>
-    <div class="pr-ticks"><span>1</span><span>10</span><span>25</span><span>50+</span></div>
+    <div class="pr-ticks"><button type="button" data-v="1" style="--f:0">1</button><button type="button" data-v="5" style="--f:calc(4/49)">5</button><button type="button" data-v="10" style="--f:calc(9/49)">10</button><button type="button" data-v="25" style="--f:calc(24/49)">25</button><button type="button" data-v="50" style="--f:1">50+</button></div>
     <div class="pr-disc" id="p-disc">Volume pricing starts at 5 locations</div>
   </div>
   <div class="pricing-grid">
@@ -1287,7 +1289,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   function money(v){ return '$' + Math.round(v).toLocaleString(); }
   function price(){
     var n = +pl.value, d = disc(n), word = n === 1 ? 'site' : 'sites';
-    pl.style.setProperty('--p', ((n - 1) / 49 * 100) + '%');
+    pl.style.setProperty('--p', 'calc(10px + (100% - 20px) * ' + ((n - 1) / 49) + ')');
     $('#po-loc').textContent = n + (n === 50 ? '+' : '');
     $$('.n-loc').forEach(function(e){ e.textContent = n + (n === 50 ? '+' : ''); });
     $$('.n-word').forEach(function(e){ e.textContent = word; });
@@ -1300,6 +1302,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     $('#cb-us').style.width = (us / max * 100) + '%'; $('#cb-rev').style.width = (rev / max * 100) + '%'; $('#cb-crm').style.width = '100%';
   }
   pl.addEventListener('input', price); price();
+  $$('.pr-ticks button').forEach(function(b){ b.addEventListener('click', function(){ pl.value = b.dataset.v; price(); }); });
 })();
 
 /* Form, plan picker and modal */
