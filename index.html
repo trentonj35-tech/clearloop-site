@@ -566,6 +566,46 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 .mk-parts i{display:block;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--c) var(--w),rgba(255,255,255,.07) var(--w))}
 .mk-moves{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}.mk-moves small{font-size:10px;color:var(--dim);font-weight:700}
 .mk-moves p{display:flex;gap:9px;align-items:center;font-size:12px;margin:7px 0}.mk-moves b{width:19px;height:19px;border-radius:50%;background:rgba(56,189,248,.15);color:var(--cyan2);font-size:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* Try it */
+.try-wrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start;}
+.try-form{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:18px;padding:22px;}
+.try-form label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px;}
+.try-form input[type=text],.try-form textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;color:var(--text);font:inherit;font-size:14px;padding:10px 12px;margin-bottom:14px;resize:none;}
+.try-form input:focus,.try-form textarea:focus{outline:2px solid rgba(56,189,248,.5);border-color:transparent;}
+.try-chips{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 14px;}
+.try-chips button,.try-tone button{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);border-radius:999px;font:inherit;font-size:12px;font-weight:600;padding:5px 11px;cursor:pointer;}
+.try-chips button:hover,.try-tone button:hover{color:#fff;border-color:rgba(255,255,255,.3);}
+.try-tone{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.try-tone button[aria-pressed=true]{background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.6);color:#fff;}
+.try-note{font-size:12px;color:var(--dim);margin-top:10px;}
+.try-out{display:grid;gap:12px;}
+.try-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:16px 18px;min-height:96px;}
+.try-card h4{display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 8px;color:var(--cyan2);}
+.try-card h4 i{width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;color:#fff;}
+.try-card p{margin:0;font-size:14px;line-height:1.6;color:var(--text);white-space:pre-line;}
+.try-card p.ph{color:var(--dim);}
+.try-card.busy p{opacity:.45;}
+.try-err{color:#fca5a5;font-size:13px;margin-top:8px;min-height:1em;}
+@media (max-width:820px){.try-wrap{grid-template-columns:1fr;}}
+/* Savings calculator */
+.sav-wrap{max-width:820px;margin:22px auto 0;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:18px;padding:24px 26px;}
+.sav-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:14px 0 18px;}
+.sav-grid label{font-size:13px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.sav-grid .money{display:flex;align-items:center;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:9px;padding:0 10px;width:120px;flex-shrink:0;}
+.sav-grid .money span{color:var(--dim);font-size:13px;}
+.sav-grid input{width:100%;background:none;border:0;color:var(--text);font:inherit;font-size:14px;padding:8px 4px;text-align:right;font-variant-numeric:tabular-nums;}
+.sav-grid input:focus{outline:none;}
+.sav-grid .money:focus-within{outline:2px solid rgba(56,189,248,.5);}
+.sav-plan{display:flex;gap:6px;}
+.sav-plan button{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);border-radius:9px;font:inherit;font-size:13px;font-weight:700;padding:7px;cursor:pointer;}
+.sav-plan button[aria-pressed=true]{background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.6);color:#fff;}
+.sav-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--border);padding-top:18px;}
+.sav-res div{text-align:center;}
+.sav-res small{display:block;font-size:12px;color:var(--dim);font-weight:600;margin-bottom:4px;}
+.sav-res b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;}
+.sav-res .win b{color:#4ade80;}
+@media (max-width:640px){.sav-grid,.sav-res{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -774,6 +814,42 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 </div>
 
 <!-- Feature tour -->
+<!-- Try it -->
+<section id="try" class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Try it on your wash.</h2><p>Type a promo and watch Clearloop write it for Facebook, Instagram and Google.</p></div>
+    <div class="try-wrap reveal">
+      <form class="try-form" id="try-form" autocomplete="off">
+        <label for="try-biz">Your wash name</label>
+        <input type="text" id="try-biz" maxlength="60" placeholder="Sparkle Express Wash"/>
+        <label for="try-idea">What's the post about?</label>
+        <textarea id="try-idea" rows="3" maxlength="160" placeholder="$5 off the top wash this weekend" required></textarea>
+        <div class="try-chips" aria-label="Ideas">
+          <button type="button">Unlimited membership, first month $9.99</button>
+          <button type="button">Rain's done, time for a wash</button>
+          <button type="button">Salt season undercarriage flush</button>
+          <button type="button">Holiday hours</button>
+        </div>
+        <label>Tone</label>
+        <div class="try-tone" role="group" aria-label="Tone">
+          <button type="button" data-t="friendly" aria-pressed="true">Friendly</button>
+          <button type="button" data-t="hype" aria-pressed="false">Hype</button>
+          <button type="button" data-t="professional" aria-pressed="false">Professional</button>
+          <button type="button" data-t="funny" aria-pressed="false">Funny</button>
+        </div>
+        <button type="submit" class="btn btn-primary" id="try-go" style="width:100%;">Write my posts</button>
+        <div class="try-err" id="try-err" role="status"></div>
+        <p class="try-note">A few free tries per visitor. Inside Clearloop it also learns your brand voice and schedules the posts.</p>
+      </form>
+      <div class="try-out" aria-live="polite">
+        <div class="try-card"><h4><i style="background:#1877f2">f</i>Facebook</h4><p class="ph" id="try-fb">Your Facebook post shows up here.</p></div>
+        <div class="try-card"><h4><i style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)">IG</i>Instagram</h4><p class="ph" id="try-ig">Your Instagram caption shows up here.</p></div>
+        <div class="try-card"><h4><i style="background:#34a853">G</i>Google Business Profile</h4><p class="ph" id="try-gg">Your Google post shows up here.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="features" class="tour-sec">
   <div class="wrap">
     <div class="sec-head">
@@ -952,6 +1028,22 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     <div class="cmp-line"><span>Review and messaging platforms</span><div class="cmp-bar"><i id="cb-rev" style="background:#475569"></i></div><b id="cv-rev">$897+</b></div>
     <div class="cmp-line"><span>Car wash CRM platforms</span><div class="cmp-bar"><i id="cb-crm" style="background:#334155"></i></div><b id="cv-crm">$2,295+</b></div>
     <p class="fine">Review and messaging platforms commonly list $299 to $599 per location per month, often on annual contracts. Car wash CRMs commonly list $765 to $849 per location per month plus setup. These tools do different jobs, so many operators run more than one.</p>
+  </div>
+  <div class="sav-wrap reveal" id="savings">
+    <div class="cmp-head"><b>Run your own numbers</b><span>Your estimates, for <span class="n-loc">3</span> <span class="n-word">sites</span></span></div>
+    <div class="sav-grid">
+      <label for="s-agency">Agency or freelancer, per month<span class="money"><span>$</span><input id="s-agency" type="number" min="0" step="50" value="750" inputmode="numeric"/></span></label>
+      <label for="s-review">Review or messaging tool, per site<span class="money"><span>$</span><input id="s-review" type="number" min="0" step="10" value="99" inputmode="numeric"/></span></label>
+      <label for="s-social">Social scheduler, per month<span class="money"><span>$</span><input id="s-social" type="number" min="0" step="5" value="49" inputmode="numeric"/></span></label>
+      <label for="s-other">Other marketing tools, per month<span class="money"><span>$</span><input id="s-other" type="number" min="0" step="10" value="0" inputmode="numeric"/></span></label>
+      <label>Clearloop plan<span class="sav-plan" role="group" aria-label="Plan"><button type="button" data-p="99" aria-pressed="false">Core</button><button type="button" data-p="149" aria-pressed="true">Growth</button><button type="button" data-p="199" aria-pressed="false">Pro</button></span></label>
+    </div>
+    <div class="sav-res">
+      <div><small>You pay today</small><b id="s-today">$0</b></div>
+      <div><small>With Clearloop</small><b id="s-us">$0</b></div>
+      <div id="s-diffbox"><small id="s-diffl">You save a year</small><b id="s-diff">$0</b></div>
+    </div>
+    <p class="fine" id="s-note">Plus a one-time $499 setup fee. Change any number to match what you pay.</p>
   </div>
   <p class="centered" style="color:var(--dim);font-size:14px;margin-top:26px;">One-time setup fee of $499 covers onboarding, brand setup and connecting every location. No long-term contract. Over 25 sites? <a href="#contact" style="color:var(--cyan)">Contact us for enterprise pricing</a>.</p>
 </section>
@@ -1302,7 +1394,48 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     $('#cb-us').style.width = (us / max * 100) + '%'; $('#cb-rev').style.width = (rev / max * 100) + '%'; $('#cb-crm').style.width = '100%';
   }
   pl.addEventListener('input', price); price();
-  $$('.pr-ticks button').forEach(function(b){ b.addEventListener('click', function(){ pl.value = b.dataset.v; price(); }); });
+  /* Savings calculator */
+  var plan = 149;
+  function savings(){
+    var n = +pl.value, d = disc(n), v = function(id){ return Math.max(0, +($(id).value) || 0); };
+    var today = v('#s-agency') + v('#s-review') * n + v('#s-social') + v('#s-other');
+    var us = Math.round(plan * (1 - d)) * n, diff = (today - us) * 12;
+    $('#s-today').textContent = money(today); $('#s-us').textContent = money(us);
+    $('#s-diffl').textContent = diff >= 0 ? 'You save a year' : 'Extra a year';
+    $('#s-diff').textContent = money(Math.abs(diff));
+    $('#s-diffbox').className = diff > 0 ? 'win' : '';
+    var months = diff > 0 ? Math.ceil(499 / ((today - us))) : 0;
+    $('#s-note').textContent = diff > 0 ? 'The one-time $499 setup fee pays for itself in ' + months + (months === 1 ? ' month' : ' months') + '. Change any number to match what you pay.' : 'Plus a one-time $499 setup fee. Change any number to match what you pay.';
+  }
+  ['#s-agency','#s-review','#s-social','#s-other'].forEach(function(id){ $(id).addEventListener('input', savings); });
+  $$('.sav-plan button').forEach(function(b){ b.addEventListener('click', function(){ plan = +b.dataset.p; $$('.sav-plan button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); savings(); }); });
+  pl.addEventListener('input', savings); savings();
+  $$('.pr-ticks button').forEach(function(b){ b.addEventListener('click', function(){ pl.value = b.dataset.v; price(); savings(); }); });
+})();
+
+
+/* Try it: write a post */
+(function(){
+  var f = document.getElementById('try-form'); if (!f) return;
+  var tone = 'friendly', q = function(id){ return document.getElementById(id); };
+  f.querySelectorAll('.try-chips button').forEach(function(b){ b.addEventListener('click', function(){ q('try-idea').value = b.textContent; q('try-idea').focus(); }); });
+  f.querySelectorAll('.try-tone button').forEach(function(b){ b.addEventListener('click', function(){ tone = b.dataset.t; f.querySelectorAll('.try-tone button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); });
+  var outs = ['try-fb','try-ig','try-gg'];
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var idea = q('try-idea').value.trim();
+    if (idea.length < 3) { q('try-err').textContent = 'Tell us what the post is about.'; return; }
+    q('try-err').textContent = ''; q('try-go').disabled = true; q('try-go').textContent = 'Writing...';
+    outs.forEach(function(id){ q(id).parentNode.classList.add('busy'); });
+    fetch('https://app.clearloopai.com/api/try-post', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ business: q('try-biz').value, idea: idea, tone: tone }) })
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(x){
+        if (!x.ok) throw new Error(x.d && x.d.error || 'The demo is unavailable right now');
+        [['try-fb', x.d.facebook], ['try-ig', x.d.instagram], ['try-gg', x.d.google]].forEach(function(p){ var el = q(p[0]); el.textContent = p[1] || ''; el.classList.remove('ph'); });
+      })
+      .catch(function(err){ q('try-err').textContent = err.message || 'The demo is unavailable right now'; })
+      .then(function(){ q('try-go').disabled = false; q('try-go').textContent = 'Write my posts'; outs.forEach(function(id){ q(id).parentNode.classList.remove('busy'); }); });
+  });
 })();
 
 /* Form, plan picker and modal */
