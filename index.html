@@ -1425,12 +1425,15 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     e.preventDefault();
     var idea = q('try-idea').value.trim();
     if (idea.length < 3) { q('try-err').textContent = 'Tell us what the post is about.'; return; }
+    var used = 0; try { used = +localStorage.getItem('cl_try') || 0; } catch (x) {}
+    if (used >= 4) { q('try-err').innerHTML = 'Like what you see? <a href="#contact" style="color:var(--cyan)">Book a walkthrough</a> and we\'ll set it up on your own wash.'; return; }
     q('try-err').textContent = ''; q('try-go').disabled = true; q('try-go').textContent = 'Writing...';
     outs.forEach(function(id){ q(id).parentNode.classList.add('busy'); });
     fetch('https://app.clearloopai.com/api/try-post', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ business: q('try-biz').value, idea: idea, tone: tone }) })
       .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
       .then(function(x){
         if (!x.ok) throw new Error(x.d && x.d.error || 'The demo is unavailable right now');
+        try { localStorage.setItem('cl_try', String((+localStorage.getItem('cl_try') || 0) + 1)); } catch (y) {}
         [['try-fb', x.d.facebook], ['try-ig', x.d.instagram], ['try-gg', x.d.google]].forEach(function(p){ var el = q(p[0]); el.textContent = p[1] || ''; el.classList.remove('ph'); });
       })
       .catch(function(err){ q('try-err').textContent = err.message || 'The demo is unavailable right now'; })
