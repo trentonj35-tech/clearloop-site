@@ -341,7 +341,11 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-ra
 .cmp-bar{height:12px;border-radius:12px;background:rgba(255,255,255,0.05);overflow:hidden;}
 .cmp-bar i{display:block;height:100%;border-radius:12px;width:0;transition:width .6s cubic-bezier(.2,.8,.2,1);}
 @media(max-width:640px){.cmp-line{grid-template-columns:1fr 70px;}.cmp-line .cmp-bar{grid-column:1/-1;grid-row:2;}}
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1040px;margin:0 auto;}
+.one-plan{display:grid;grid-template-columns:minmax(260px,1fr) 1.5fr;gap:36px;max-width:1040px;margin:0 auto;background:rgba(26,111,196,0.1);border:1.5px solid rgba(56,189,248,0.4);box-shadow:0 0 60px rgba(14,165,233,0.1);border-radius:22px;padding:34px;}
+.op-price{display:flex;flex-direction:column;}
+.op-price .price-tagline{flex:1;}
+.op-list{columns:2;column-gap:28px;margin:0;}
+.op-list li{break-inside:avoid;}
 .price-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:22px;padding:32px;position:relative;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column;}
 
 .price-card.featured{background:rgba(26,111,196,0.1);border:1.5px solid rgba(56,189,248,0.4);box-shadow:0 0 60px rgba(14,165,233,0.1);}
@@ -583,7 +587,8 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   .fx-grid{grid-template-columns:1fr;}
   .steps-grid{grid-template-columns:1fr 1fr;row-gap:32px;}
   .steps-line{display:none;}
-  .pricing-grid{grid-template-columns:1fr;}
+  .one-plan{grid-template-columns:1fr;padding:24px;}
+  .op-list{columns:1;}
   .form-grid{grid-template-columns:1fr;}
   footer{flex-direction:column;text-align:center;}
   .footer-links{justify-content:center;}
@@ -685,7 +690,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     <a href="#" class="btn btn-outline btn-lg" onclick="openDemo();return false;">Book a walkthrough</a>
   </div>
   <ul class="hero-trust">
-    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>From $99 per site per month</li>
+    <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Everything included, $179 per site</li>
     <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Month to month, no long-term contract</li>
   </ul>
 </section>
@@ -1073,58 +1078,32 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     <div class="pr-ticks"><button type="button" data-v="1" style="--f:0">1</button><button type="button" data-v="5" style="--f:calc(4/49)">5</button><button type="button" data-v="10" style="--f:calc(9/49)">10</button><button type="button" data-v="25" style="--f:calc(24/49)">25</button><button type="button" data-v="50" style="--f:1">50+</button></div>
     <div class="pr-disc" id="p-disc">Volume pricing starts at 5 locations</div>
   </div>
-  <div class="pricing-grid">
-    <div class="price-card" data-plan="core">
-      <div class="price-tier">Core</div>
-      <div class="price-amount"><span data-per="99">$99</span><small>/site</small></div>
-      <div class="price-period"><b data-total="99">$297</b> a month for <span class="n-loc">3</span> <span class="n-word">sites</span></div>
-      <div class="price-tagline">Stay on top of reviews and posts at every location.</div>
-      <ul class="price-features">
-        <li>AI post writer, calendar and approvals</li>
-        <li>Review replies with AI and templates</li>
-        <li>Review request kit and QR cards</li>
-        <li>Inbox and contacts</li>
-        <li>Website chat</li>
-        <li>Project board</li>
-      </ul>
-      <a href="#contact" class="btn btn-outline" style="width:100%;" onclick="pickPlan('Core')">Request access</a>
+  <div class="one-plan reveal">
+    <div class="op-price">
+      <div class="price-tier">Everything included</div>
+      <div class="price-amount"><span data-per="179">$179</span><small>/site</small></div>
+      <div class="price-period"><b data-total="179">$537</b> a month for <span class="n-loc">3</span> <span class="n-word">sites</span></div>
+      <div class="price-tagline">One plan with every feature. Your price only changes with how many locations you run.</div>
+      <a href="#contact" class="btn btn-primary" style="width:100%;">Request access</a>
     </div>
-    <div class="price-card" data-plan="growth">
-      <div class="price-tier">Growth</div>
-      <div class="price-amount"><span data-per="149">$149</span><small>/site</small></div>
-      <div class="price-period"><b data-total="149">$447</b> a month for <span class="n-loc">3</span> <span class="n-word">sites</span></div>
-      <div class="price-tagline">Everything needed to grow memberships and win local search.</div>
-      <ul class="price-features">
-        <li>Everything in Core</li>
-        <li>Ads, boosted and organic post reports</li>
-        <li>Group reports with AI summaries</li>
-        <li>Local SEO: score, Google profile checklist, listings, rankings</li>
-        <li>Competitor tracker</li>
-        <li>Campaigns and referrals</li>
-        <li>AI assistant on every page</li>
-      </ul>
-      <a href="#contact" class="btn btn-outline" style="width:100%;" onclick="pickPlan('Growth')">Request access</a>
-    </div>
-    <div class="price-card featured" data-plan="pro">
-      <div class="popular-tag">Most popular</div>
-      <div class="price-tier">Pro</div>
-      <div class="price-amount"><span data-per="199">$199</span><small>/site</small></div>
-      <div class="price-period"><b data-total="199">$597</b> a month for <span class="n-loc">3</span> <span class="n-word">sites</span></div>
-      <div class="price-tagline">For groups running several brands, or agencies managing washes for clients.</div>
-      <ul class="price-features">
-        <li>Everything in Growth</li>
-        <li>White-label the whole app</li>
-        <li>Branded monthly client reports</li>
-        <li>Logins for every team, each sees only their data</li>
-        <li>Hands-on onboarding</li>
-        <li>Priority support</li>
-      </ul>
-      <a href="#contact" class="btn btn-primary" style="width:100%;" onclick="pickPlan('Pro')">Request access</a>
-    </div>
+    <ul class="price-features op-list">
+      <li>AI post writer, calendar and approvals</li>
+      <li>Auto-pilot: a week of posts drafted for you</li>
+      <li>Weather Lab: posts timed to your forecast</li>
+      <li>Review replies with AI, plus review request kit and QR cards</li>
+      <li>Local SEO: score, Google profile checklist, listings, rankings</li>
+      <li>Competitor tracker</li>
+      <li>Ads, boosted and organic post reports</li>
+      <li>Presentations and branded monthly reports</li>
+      <li>Campaigns and referrals</li>
+      <li>Inbox, contacts and website chat</li>
+      <li>AI assistant on every page</li>
+      <li>White-label and a login for every team</li>
+    </ul>
   </div>
   <div class="cmp-wrap reveal">
     <div class="cmp-head"><b>What <span class="n-loc">3</span> <span class="n-word">sites</span> typically costs per month</b><span>Published list prices, rounded</span></div>
-    <div class="cmp-line"><span>Clearloop Pro</span><div class="cmp-bar"><i id="cb-us" style="background:linear-gradient(90deg,#1a6fc4,#38bdf8)"></i></div><b id="cv-us">$597</b></div>
+    <div class="cmp-line"><span>Clearloop</span><div class="cmp-bar"><i id="cb-us" style="background:linear-gradient(90deg,#1a6fc4,#38bdf8)"></i></div><b id="cv-us">$537</b></div>
     <div class="cmp-line"><span>Review management platforms</span><div class="cmp-bar"><i id="cb-rev" style="background:#475569"></i></div><b id="cv-rev">$897+</b></div>
     <div class="cmp-line"><span>Car wash CRM platforms</span><div class="cmp-bar"><i id="cb-crm" style="background:#334155"></i></div><b id="cv-crm">$2,295+</b></div>
     <p class="fine">Review management platforms commonly list $299 to $599 per location per month, often on annual contracts. Car wash CRMs commonly list $765 to $849 per location per month plus setup. These tools do different jobs, so many operators run more than one.</p>
@@ -1138,10 +1117,10 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   <div class="faq">
     <details><summary>Who builds Clearloop?</summary><p>Car wash operators who have run sites and led marketing at the highest level in the industry, for groups with more than 150 locations. We built the platform we wished we had, and every feature started as a real problem on a real lot.</p></details>
     <details><summary>Which platforms does it work with?</summary><p>Facebook, Instagram, Google Business Profile, Google Ads and LinkedIn. Direct connections are rolling out now. Until yours is connected, you can still write, schedule, plan and track everything inside Clearloop.</p></details>
-    <details><summary>How does pricing work?</summary><p>You pay per site, per month. Core is $99, Growth is $149 and Pro is $199 per site. Volume pricing lowers the per-site price for your whole account: 10% off at 5 to 9 sites, 15% at 10 to 24 and 18% at 25 or more. Discounts don't stack. There's a one-time $499 setup fee, and no long-term contract.</p></details>
+    <details><summary>How does pricing work?</summary><p>One plan with every feature, at $179 per site, per month. Volume pricing lowers the per-site price for your whole account: 10% off at 5 to 9 sites, 15% at 10 to 24 and 18% at 25 or more. Discounts don't stack. There's a one-time $499 setup fee, and no long-term contract.</p></details>
     
     <details><summary>Do you see my Facebook or Google passwords?</summary><p>Never. You sign in on Facebook and Google directly and grant access there. You can remove that access at any time. See our <a href="/privacy" style="color:var(--cyan)">Privacy Policy</a>.</p></details>
-    <details><summary>I run several brands or manage washes for clients. Does that work?</summary><p>Yes. Pro includes white-label branding, a multi-client admin view, and separate logins so each business only sees its own data.</p></details>
+    <details><summary>I run several brands or manage washes for clients. Does that work?</summary><p>Yes. Every account includes white-label branding, a multi-client admin view, and separate logins so each business only sees its own data.</p></details>
     <details><summary>What does the AI do?</summary><p>It drafts posts, review replies, message replies, location pages and report summaries, following the brand voice you set. It doesn't make up prices or hours, and every draft is editable. See our <a href="/ai-disclaimer" style="color:var(--cyan)">AI Disclaimer</a>.</p></details>
   </div>
   </div>
@@ -1172,8 +1151,8 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
           <div class="form-field"><label for="f-locs">Number of locations *</label>
             <select id="f-locs" name="locations" required><option value="" disabled selected>Select…</option><option>1</option><option>2-3</option><option>4-9</option><option>10-20</option><option>20+</option></select>
           </div>
-          <div class="form-field"><label for="f-plan">Plan interested in</label>
-            <select id="f-plan" name="plan"><option value="" disabled selected>Select…</option><option>Core</option><option>Growth</option><option>Pro</option><option>Not sure yet</option></select>
+          <div class="form-field"><label for="f-plan">Main goal</label>
+            <select id="f-plan" name="goal"><option value="" disabled selected>Select…</option><option>More reviews</option><option>More members</option><option>Win local search</option><option>Save time on posts</option><option>All of the above</option></select>
           </div>
         </div>
         <div class="form-field"><label for="f-msg">What are your biggest marketing challenges?</label><textarea id="f-msg" name="message" rows="3" placeholder="e.g. We struggle to respond to reviews quickly and post consistently…"></textarea></div>
@@ -1507,7 +1486,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     $$('[data-per]').forEach(function(e){ e.textContent = '$' + per(+e.dataset.per); });
     $$('[data-total]').forEach(function(e){ e.textContent = money(per(+e.dataset.total) * n); });
     $('#p-disc').textContent = d ? Math.round(d * 100) + '% off every site at ' + (n >= 25 ? '25+' : n >= 10 ? '10 to 24' : '5 to 9') + ' locations' : 'Volume pricing starts at 5 locations';
-    var us = per(199) * n, rev = 299 * n, crm = 765 * n, max = crm;
+    var us = per(179) * n, rev = 299 * n, crm = 765 * n, max = crm;
     $('#cv-us').textContent = money(us); $('#cv-rev').textContent = money(rev) + '+'; $('#cv-crm').textContent = money(crm) + '+';
     $('#cb-us').style.width = (us / max * 100) + '%'; $('#cb-rev').style.width = (rev / max * 100) + '%'; $('#cb-crm').style.width = '100%';
   }
@@ -1577,7 +1556,6 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 })();
 
 /* Form, plan picker and modal */
-function pickPlan(p){ var s = document.getElementById('f-plan'); if (s) s.value = p; }
 async function handleSubmit(e){
   e.preventDefault();
   var btn = document.getElementById('submit-btn'), form = document.getElementById('inquiry-form');
