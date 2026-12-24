@@ -4,9 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Clearloop AI | Car Wash Marketing Platform</title>
-<meta name="description" content="Clearloop is the marketing platform built for car washes. Posts, reviews, messages, local SEO and ad reporting in one dashboard, in one place."/>
+<meta name="description" content="Clearloop is the marketing platform built for car washes. Posts, reviews, local SEO and ad reporting in one dashboard."/>
 <meta property="og:title" content="Clearloop AI | Car Wash Marketing Platform"/>
-<meta property="og:description" content="Posts, reviews, messages, local SEO and ad reporting for car washes, in one dashboard."/>
+<meta property="og:description" content="Posts, reviews, local SEO and ad reporting for car washes, in one dashboard."/>
 <meta property="og:url" content="https://www.clearloopai.com"/>
 <meta name="theme-color" content="#030810"/>
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml"/>
@@ -453,6 +453,41 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:none;border-ra
 .flow-replay:hover{color:var(--text);}
 
 
+.ap-list{display:flex;flex-direction:column;gap:7px;}
+.ap-row{display:grid;grid-template-columns:58px 1fr 64px;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 10px;opacity:0;transform:translateY(8px);transition:all .45s cubic-bezier(.2,.8,.2,1);}
+.ap-row.on{opacity:1;transform:none;}
+.ap-tag{font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;text-align:center;background:rgba(56,189,248,.14);color:var(--cyan2);}
+.ap-tag.rp{background:rgba(245,158,11,.14);color:#fbbf24;}
+.ap-row p{font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ap-row p small{display:block;font-size:10px;color:var(--dim);}
+.ap-st{font-size:10px;font-weight:800;text-align:center;padding:3px 0;border-radius:20px;background:rgba(255,255,255,.07);color:var(--dim);transition:all .3s;}
+.ap-st.ok{background:rgba(34,197,94,.16);color:#86efac;}
+.wx-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.wx-days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px;}
+.wx-day{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 4px;text-align:center;font-size:10.5px;color:var(--dim);font-weight:700;transition:all .4s;}
+.wx-day span{display:block;font-size:18px;margin:4px 0 2px;}
+.wx-day b{color:var(--text);font-size:12px;}
+.wx-day.hot{border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.1);}
+.wx-call{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.3);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;opacity:0;transition:opacity .5s;}
+.wx-call.on{opacity:1;}
+.wx-call b{display:block;color:var(--cyan2);font-size:10.5px;margin-bottom:3px;}
+.seo-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;}
+.seo-list{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;position:relative;height:250px;}
+.seo-list small{display:block;font-size:10.5px;color:var(--dim);font-weight:600;margin-bottom:8px;}
+.seo-row{position:absolute;left:10px;right:10px;height:40px;display:grid;grid-template-columns:22px 1fr 42px 40px;align-items:center;gap:8px;font-size:12px;padding:0 8px;border-radius:9px;transition:top .9s cubic-bezier(.5,0,.2,1),background .4s;}
+.seo-row i{font-style:normal;font-weight:800;color:var(--dim);}
+.seo-row em{font-style:normal;color:#f59e0b;font-weight:700;}
+.seo-row span{color:var(--dim);font-size:11px;text-align:right;}
+.seo-row.me{background:rgba(56,189,248,.12);font-weight:800;}
+.seo-row.me i{color:var(--cyan2);}
+.recs{display:flex;flex-direction:column;gap:7px;}
+.recs small{font-size:10.5px;color:var(--dim);font-weight:600;}
+.rec{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.4;opacity:0;transform:translateX(10px);transition:all .45s;}
+.rec.on{opacity:1;transform:none;}
+.rec b{display:block;font-size:12px;}
+.rec span{color:var(--dim);font-size:10.5px;}
+.seo-kpi{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;}
+.seo-kpi em{font-style:normal;font-size:11px;color:var(--dim);font-weight:600;}
 .flow-sec{padding:10px 5% 70px;}
 .pscreen{position:absolute;inset:0;transition:opacity .5s,transform .5s;}
 .pscreen.off{opacity:0;transform:translateX(16px);pointer-events:none;}
@@ -655,7 +690,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 <section class="hero">
     <div class="orb orb1"></div>
   <h1>The marketing platform<br><span class="grad">built for car washes.</span></h1>
-  <p class="hero-sub">The one-stop shop for your daily marketing. Posts, reviews, messages, local SEO and ad reporting for every location, in one place.</p>
+  <p class="hero-sub">The one-stop shop for your daily marketing. Posts, reviews, local SEO and ad reporting for every location, in one place.</p>
   <div class="hero-ctas">
     <a href="#demo" class="btn btn-primary btn-lg">Try the live demo</a>
     <a href="#" class="btn btn-outline btn-lg" onclick="openDemo();return false;">Book a walkthrough</a>
@@ -669,12 +704,12 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 <!-- Post to results animation -->
 <section id="flow" class="flow-sec">
   <div class="wrap">
-    <div class="flow-wrap" id="flow-wrap" role="img" aria-label="Animation: a post is written in Clearloop on a laptop and published to Facebook on a phone. Its results flow back into Clearloop's reports. Then a new Google review arrives, Clearloop drafts a reply, and the reply appears on Google.">
+    <div class="flow-wrap" id="flow-wrap" role="img" aria-label="Animation: a post is written in Clearloop on a laptop and published to Facebook on a phone. Its results flow back into Clearloop's reports. Then a new Google review arrives, Clearloop drafts a reply, and the reply appears on Google. Auto-pilot drafts a week of posts and replies to approve in one click, a sunny forecast turns into a weather post, and local search shows the wash climbing to first place against nearby competitors.">
       <div class="flow-canvas" id="flow-canvas" aria-hidden="true">
         <div class="lap">
           <div class="lap-screen"><span class="lap-cam"></span>
             <div class="app">
-              <div class="app-rail"><i class="on" id="r-content"></i><i id="r-reviews"></i><i></i><i id="r-reports"></i><i></i></div>
+              <div class="app-rail"><i class="on" id="r-content"></i><i id="r-reviews"></i><i id="r-auto"></i><i id="r-reports"></i><i id="r-seo"></i></div>
               <div class="app-main">
                 <div class="view" id="v-compose">
                   <div class="v-title">Content <em>studio</em></div>
@@ -712,6 +747,45 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
                   </div>
                   <div class="pub-row"><div class="plats"><span class="plat on"><i style="background:#22c55e"></i>Friendly tone</span></div><span class="pub-btn" id="f-rbtn">Post reply</span></div>
                 </div>
+                <div class="view off" id="v-auto">
+                  <div class="v-title">Auto-<em>pilot</em><span class="sync"><i></i>Drafted Monday morning</span></div>
+                  <div class="ap-list">
+                    <div class="ap-row"><span class="ap-tag">Post</span><p>Wash the salt off before it sets. Members, come by anytime.<small>Tuesday · Facebook, Instagram, Google</small></p><span class="ap-st">Draft</span></div>
+                    <div class="ap-row"><span class="ap-tag">Post</span><p>Members skip the line all week. Ask about Unlimited.<small>Thursday · Facebook, Instagram</small></p><span class="ap-st">Draft</span></div>
+                    <div class="ap-row"><span class="ap-tag">Post</span><p>Weekend shine starts here. See you Saturday. 🚗<small>Saturday · Facebook, Google</small></p><span class="ap-st">Draft</span></div>
+                    <div class="ap-row"><span class="ap-tag rp">Reply</span><p>Thanks, Dana! Glad the new dryers did the trick.<small>Google review · 5 stars</small></p><span class="ap-st">Draft</span></div>
+                    <div class="ap-row"><span class="ap-tag rp">Reply</span><p>Sorry about the wait, Chris. We opened a second lane on weekends.<small>Facebook review · 3 stars</small></p><span class="ap-st">Draft</span></div>
+                  </div>
+                  <div class="pub-row"><div class="plats"><span class="plat on"><i style="background:#22c55e"></i>3 posts · 2 replies</span></div><span class="pub-btn" id="f-abtn">Approve all 5</span></div>
+                </div>
+                <div class="view off" id="v-weather">
+                  <div class="v-title">Weather <em>ideas</em><span class="sync"><i></i>Forecast for your site</span></div>
+                  <div class="wx-grid">
+                    <div>
+                      <div class="wx-days"><div class="wx-day">Wed<span>🌧️</span><b>41°</b></div><div class="wx-day">Thu<span>🌧️</span><b>44°</b></div><div class="wx-day" id="wx-fri">Fri<span>☀️</span><b>52°</b></div><div class="wx-day" id="wx-sat">Sat<span>☀️</span><b>58°</b></div><div class="wx-day" id="wx-sun">Sun<span>⛅</span><b>55°</b></div></div>
+                      <div class="wx-call" id="wx-call"><b>Trigger spotted</b>Rain ends Thursday. Dry, sunny weekend ahead. Perfect wash weather.</div>
+                    </div>
+                    <div class="editor" style="min-height:200px;"><small>✦ Weather post, drafted for you</small><p id="f-wx"></p></div>
+                  </div>
+                  <div class="pub-row"><div class="plats"><span class="plat on"><i style="background:#1877F2"></i>Friday morning</span></div><span class="pub-btn" id="f-wbtn">Add to approvals</span></div>
+                </div>
+                <div class="view off" id="v-seo">
+                  <div class="v-title">Local <em>search</em><span class="sync"><i></i>Car washes within 3 miles</span></div>
+                  <div class="seo-grid">
+                    <div class="seo-list"><small>Google ranking for "car wash near me"</small>
+                      <div class="seo-row" id="seo-a" style="top:32px"><i>1</i><b>Aqua Express</b><em>4.5★</em><span>290</span></div>
+                      <div class="seo-row me" id="seo-me" style="top:80px"><i id="seo-rank">2</i><b>Clearloop Car Wash</b><em>4.8★</em><span id="seo-rev">312</span></div>
+                      <div class="seo-row" style="top:128px"><i>3</i><b>Sparkle Wash</b><em>4.1★</em><span>198</span></div>
+                      <div class="seo-row" style="top:176px"><i>4</i><b>Quick Shine</b><em>3.9★</em><span>143</span></div>
+                    </div>
+                    <div class="recs"><small>Next moves</small>
+                      <div class="kpi2 seo-kpi"><small>Google score</small><b><span id="seo-score">78</span><em> / 100</em></b></div>
+                      <div class="rec"><b>Reply to 2 open reviews</b><span>Replies help your ranking</span></div>
+                      <div class="rec"><b>Post on Google this week</b><span>Active listings get more taps</span></div>
+                      <div class="rec"><b>Ask Saturday members for reviews</b><span>Steady reviews keep you on top</span></div>
+                    </div>
+                  </div>
+                </div>
                 <svg class="cursor" id="f-cursor" viewBox="0 0 24 24"><path d="M4 2l16 11-7 1.5L9.5 22z" fill="#fff" stroke="#030810" stroke-width="1.5" stroke-linejoin="round"/></svg>
               </div>
             </div>
@@ -734,7 +808,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
           </div>
           <div class="pscreen off" id="ps-g">
             <div class="g-bar"><span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span></div>
-            <div class="g-biz"><b>Clearloop Car Wash</b><small>4.8 <span style="color:#f59e0b">★★★★★</span> (312)</small><small>Car wash · Open until 8 PM</small></div>
+            <div class="g-biz"><b>Clearloop Car Wash</b><small>4.8 <span style="color:#f59e0b">★★★★★</span> (<span id="g-count">312</span>)</small><small>Car wash · Open until 8 PM</small></div>
             <div class="g-tabs"><span>Overview</span><span class="on">Reviews</span><span>Photos</span></div>
             <div class="g-rev">
               <div class="fhead"><span class="fav" style="background:#64748b">M</span><div><b>Marcus T.</b><small><span style="color:#f59e0b">★★★★★</span> · a minute ago</small></div></div>
@@ -751,7 +825,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
         </svg>
       </div>
     </div>
-    <div class="flow-steps" aria-hidden="true"><span class="fstep" data-s="1"><b>1</b>Write it</span><span class="fstep" data-s="2"><b>2</b>Publish it</span><span class="fstep" data-s="3"><b>3</b>See the results</span><span class="fstep" data-s="4"><b>4</b>Answer reviews</span></div>
+    <div class="flow-steps" aria-hidden="true"><span class="fstep" data-s="1"><b>1</b>Write it</span><span class="fstep" data-s="2"><b>2</b>Publish it</span><span class="fstep" data-s="3"><b>3</b>See the results</span><span class="fstep" data-s="4"><b>4</b>Answer reviews</span><span class="fstep" data-s="5"><b>5</b>Auto-pilot</span><span class="fstep" data-s="6"><b>6</b>Weather posts</span><span class="fstep" data-s="7"><b>7</b>Local search</span></div>
     <button class="flow-replay" id="f-replay" type="button">↻ Replay</button>
   </div>
 </section>
@@ -1015,7 +1089,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
       <div class="price-tier">Core</div>
       <div class="price-amount"><span data-per="99">$99</span><small>/site</small></div>
       <div class="price-period"><b data-total="99">$297</b> a month for <span class="n-loc">3</span> <span class="n-word">sites</span></div>
-      <div class="price-tagline">Stay on top of reviews, posts and messages at every location.</div>
+      <div class="price-tagline">Stay on top of reviews and posts at every location.</div>
       <ul class="price-features">
         <li>AI post writer, calendar and approvals</li>
         <li>Review replies with AI and templates</li>
@@ -1321,11 +1395,17 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     var el = { chip:$('#f-chip'), text:$('#f-text'), img:$('#f-img'), pub:$('#f-pub'), rbtn:$('#f-rbtn'), reply:$('#f-reply'), cur:$('#f-cursor'), post:$('#f-post'), likes:$('#f-likes'), coms:$('#f-coms'), com:$('#f-com'),
       vc:$('#v-compose'), vr:$('#v-results'), vv:$('#v-reviews'), rc:$('#r-content'), rr:$('#r-reports'), rv:$('#r-reviews'),
       fb:$('#ps-fb'), g:$('#ps-g'), notif:$('#f-notif'), owner:$('#f-owner'), ownerText:$('#f-owner-text'), replied:$('#f-replied'),
-      dot:$('#f-dot'), p1:$('#f-path1'), p2:$('#f-path2') };
+      dot:$('#f-dot'), p1:$('#f-path1'), p2:$('#f-path2'),
+      va:$('#v-auto'), vw:$('#v-weather'), vs:$('#v-seo'), ra:$('#r-auto'), rs:$('#r-seo'), abtn:$('#f-abtn'), wbtn:$('#f-wbtn'), wx:$('#f-wx'), wxCall:$('#wx-call'),
+      seoA:$('#seo-a'), seoMe:$('#seo-me'), seoRank:$('#seo-rank'), seoRev:$('#seo-rev'), seoScore:$('#seo-score'), gCount:$('#g-count') };
+    var WX = 'The rain is done and the weekend is dry. ☀️ Wash off the week and roll into Saturday clean.';
+    var NOTE = { ic:'G', t:'New 5-star review', s:'Marcus T. on Google' };
+    function notify(ic, t, sub){ el.notif.querySelector('.n-ic').textContent = ic; el.notif.querySelector('b').textContent = t; el.notif.querySelector('small').textContent = sub; }
     function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
     function step(n){ $$('.fstep').forEach(function(s){ s.classList.toggle('on', +s.dataset.s === n); }); }
-    function view(v){ [el.vc, el.vr, el.vv].forEach(function(x){ x.classList.toggle('off', x !== v); });
-      el.rc.classList.toggle('on', v === el.vc); el.rr.classList.toggle('on', v === el.vr); el.rv.classList.toggle('on', v === el.vv); }
+    function view(v){ [el.vc, el.vr, el.vv, el.va, el.vw, el.vs].forEach(function(x){ x.classList.toggle('off', x !== v); });
+      el.rc.classList.toggle('on', v === el.vc || v === el.vw); el.rr.classList.toggle('on', v === el.vr); el.rv.classList.toggle('on', v === el.vv);
+      el.ra.classList.toggle('on', v === el.va); el.rs.classList.toggle('on', v === el.vs); }
     function screen(sc){ el.fb.classList.toggle('off', sc !== el.fb); el.g.classList.toggle('off', sc !== el.g); }
     function count(node, to, dur){ var t0 = performance.now(); (function f(t){ var k = Math.min(1, (t - t0) / dur); node.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(f); })(t0); }
     function type(node, str, done){ var i = 0, chars = Array.from(str); node.classList.add('caret');
@@ -1352,6 +1432,13 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
       el.notif.classList.remove('on'); el.owner.classList.remove('on'); el.ownerText.textContent = ''; screen(el.fb); view(el.vc);
       $$('#v-results .kpi2 b').forEach(function(b){ b.textContent = '0'; }); $$('#f-bars span').forEach(function(b){ b.style.height = '4%'; });
       el.dot.style.opacity = 0; el.p1.classList.remove('on'); el.p2.classList.remove('on'); step(1);
+      notify(NOTE.ic, NOTE.t, NOTE.s);
+      $$('#v-auto .ap-row').forEach(function(r){ r.classList.remove('on'); }); $$('#v-auto .ap-st').forEach(function(x){ x.className = 'ap-st'; x.textContent = 'Draft'; });
+      el.abtn.className = 'pub-btn'; el.abtn.textContent = 'Approve all 5';
+      el.wbtn.className = 'pub-btn'; el.wbtn.textContent = 'Add to approvals'; el.wx.textContent = ''; el.wxCall.classList.remove('on');
+      ['#wx-fri','#wx-sat','#wx-sun'].forEach(function(id){ $(id).classList.remove('hot'); });
+      el.seoA.style.top = '32px'; el.seoA.querySelector('i').textContent = '1'; el.seoMe.style.top = '80px'; el.seoRank.textContent = '2'; el.seoRev.textContent = '312'; el.gCount.textContent = '312'; el.seoScore.textContent = '78';
+      $$('#v-seo .rec').forEach(function(r){ r.classList.remove('on'); });
     }
     function finalState(){
       reset(); el.chip.classList.add('on'); el.text.textContent = TEXT; el.img.classList.add('on');
@@ -1386,7 +1473,28 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
       at(20000, function(){ click(el.rbtn, 'Posting…', 'Replied ✓', function(){ el.replied.textContent = '12 of 12'; travel(el.p1, 1000); }); });
       at(22300, function(){ screen(el.g); });
       at(22900, function(){ el.ownerText.textContent = REPLY; el.owner.classList.add('on'); });
-      at(27500, play);
+      /* 5. Auto-pilot drafts the week */
+      at(25200, function(){ notify('✦', 'Auto-pilot drafted your week', '3 posts and 2 review replies'); el.notif.classList.add('on'); });
+      at(26000, function(){ step(5); travel(el.p2, 1000); });
+      at(26600, function(){ el.notif.classList.remove('on'); cursorHome(); view(el.va); });
+      $$('#v-auto .ap-row').forEach(function(r, i){ at(27000 + i * 220, function(){ r.classList.add('on'); }); });
+      at(28600, function(){ click(el.abtn, 'Approving…', 'Approved ✓', function(){
+        $$('#v-auto .ap-st').forEach(function(x, i){ setTimeout(function(){ x.classList.add('ok'); x.textContent = 'Approved'; }, i * 120); }); }); });
+      /* 6. A weather post */
+      at(31800, function(){ notify('☀️', 'Weather idea', 'Dry weekend ahead at your site'); el.notif.classList.add('on'); });
+      at(32600, function(){ step(6); travel(el.p2, 1000); });
+      at(33200, function(){ el.notif.classList.remove('on'); cursorHome(); view(el.vw); });
+      at(33800, function(){ ['#wx-fri','#wx-sat','#wx-sun'].forEach(function(id, i){ setTimeout(function(){ $(id).classList.add('hot'); }, i * 150); }); });
+      at(34400, function(){ el.wxCall.classList.add('on'); });
+      at(35000, function(){ type(el.wx, WX); });
+      at(37200, function(){ click(el.wbtn, 'Adding…', 'Added ✓', function(){}); });
+      /* 7. Local search */
+      at(39600, function(){ step(7); cursorHome(); view(el.vs); });
+      $$('#v-seo .rec').forEach(function(r, i){ at(40300 + i * 300, function(){ r.classList.add('on'); }); });
+      at(41800, function(){ count(el.seoRev, 318, 1200); count(el.gCount, 318, 1200); });
+      at(42600, function(){ el.seoA.style.top = '80px'; el.seoMe.style.top = '32px'; el.seoRank.textContent = '1'; el.seoA.querySelector('i').textContent = '2'; });
+      at(43200, function(){ count(el.seoScore, 91, 1200); });
+      at(47500, play);
     }
     function stop(){ running = false; timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); }
     $('#f-replay').addEventListener('click', function(){ if (RM) { finalState(); return; } play(); });
