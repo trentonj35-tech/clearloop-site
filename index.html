@@ -156,6 +156,9 @@ h2{font-size:clamp(30px,3.8vw,46px);font-weight:800;letter-spacing:-0.035em;line
 .section-sub{font-size:18px;color:var(--muted);max-width:560px;line-height:1.65;margin-bottom:44px;}
 .centered{text-align:center;}
 .centered .section-sub{margin:0 auto 44px;}
+.about-card{max-width:720px;margin:0 auto;text-align:center;}
+.about-card p{font-size:18px;color:var(--muted);line-height:1.7;margin:0 auto 16px;max-width:640px;}
+.about-card .btn{margin-top:12px;}
 .band{background:rgba(255,255,255,0.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
 .wrap{max-width:1120px;margin:0 auto;}
 
@@ -1111,6 +1114,16 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   <p class="centered" style="color:var(--dim);font-size:14px;margin-top:26px;">No setup fee: we set up your brand, logins and every location for you. No long-term contract. Over 25 sites? <a href="#contact" style="color:var(--cyan)">Contact us for enterprise pricing</a>.</p>
 </section>
 
+<section id="about">
+  <div class="about-card reveal">
+    <h2>Built by a car wash operator.</h2>
+    <p>I've worked my way up from general manager to director of marketing for some of the largest brands in our industry.</p>
+    <p>Every week I watched good teams lose hours to reviews, posts and ad reports spread across too many tools. Clearloop puts it all in one place, built the way a wash actually runs.</p>
+    <p>I set up every account myself, and you'll have my direct line.</p>
+    <a href="#" class="btn btn-primary" onclick="openDemo();return false;">Book a walkthrough</a>
+  </div>
+</section>
+
 <section id="faq" class="band">
   <div class="wrap faq-grid">
   <div class="faq-head"><h2>Questions, answered.</h2><p>Have another question? Email <a href="mailto:support@clearloopai.com">support@clearloopai.com</a>.</p></div>
@@ -1206,7 +1219,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
   $$('#mobile-menu a').forEach(function(a){ a.addEventListener('click', function(){ mm.classList.remove('open'); mb.setAttribute('aria-expanded', false); }); });
   var links = $$('.nav-links a');
   var spy = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id); }); }); }, {rootMargin:'-45% 0px -50% 0px'});
-  ['demo','features','how','pricing','faq','contact'].forEach(function(id){ var el = document.getElementById(id); if (el) spy.observe(el); });
+  ['demo','features','how','pricing','about','faq','contact'].forEach(function(id){ var el = document.getElementById(id); if (el) spy.observe(el); });
 
   /* Reveal on scroll */
   var rv = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); rv.unobserve(e.target); } }); }, {threshold:0.15});
