@@ -635,29 +635,18 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 .chk-table td{padding:8px;border-bottom:1px solid rgba(255,255,255,.05);}
 .chk-table td:not(:first-child),.chk-table th:not(:first-child){text-align:right;white-space:nowrap;}
 .chk-table tr.me td{color:#fff;font-weight:700;background:rgba(14,165,233,.1);}
+.chk-lock{position:relative;border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:16px;overflow:hidden;}
+.chk-lock-rows{filter:blur(5px);opacity:.55;user-select:none;pointer-events:none;}
+.chk-lock-rows div{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.chk-lock-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;background:rgba(7,20,34,.45);}
+.chk-lock-msg b{font-size:15px;margin-bottom:4px;}
+.chk-lock-msg span{font-size:13px;color:var(--muted);max-width:340px;}
 .chk-fixes{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px;}
 .chk-fixes li{border-left:3px solid var(--cyan);padding:2px 0 2px 12px;}
 .chk-fixes b{display:block;font-size:14px;margin-bottom:2px;}
 .chk-fixes span{font-size:13px;color:var(--muted);line-height:1.5;}
 @media (max-width:820px){.try-wrap{grid-template-columns:1fr;}}
 /* Savings calculator */
-.sav-wrap{max-width:820px;margin:22px auto 0;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:18px;padding:24px 26px;}
-.sav-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:14px 0 18px;}
-.sav-grid label{font-size:13px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px;}
-.sav-grid .money{display:flex;align-items:center;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:9px;padding:0 10px;width:120px;flex-shrink:0;}
-.sav-grid .money span{color:var(--dim);font-size:13px;}
-.sav-grid input{width:100%;background:none;border:0;color:var(--text);font:inherit;font-size:14px;padding:8px 4px;text-align:right;font-variant-numeric:tabular-nums;}
-.sav-grid input:focus{outline:none;}
-.sav-grid .money:focus-within{outline:2px solid rgba(56,189,248,.5);}
-.sav-plan{display:flex;gap:6px;}
-.sav-plan button{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);border-radius:9px;font:inherit;font-size:13px;font-weight:700;padding:7px;cursor:pointer;}
-.sav-plan button[aria-pressed=true]{background:rgba(14,165,233,.18);border-color:rgba(56,189,248,.6);color:#fff;}
-.sav-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--border);padding-top:18px;}
-.sav-res div{text-align:center;}
-.sav-res small{display:block;font-size:12px;color:var(--dim);font-weight:600;margin-bottom:4px;}
-.sav-res b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;}
-.sav-res .win b{color:#4ade80;}
-@media (max-width:640px){.sav-grid,.sav-res{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -943,7 +932,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
 
 <section id="check" class="band">
   <div class="wrap">
-    <div class="sec-head"><h2>How does your wash stack up on Google?</h2><p>Free check. See your rating against the 3 nearest washes, where you show up in a car wash search, and 3 fixes to make first.</p></div>
+    <div class="sec-head"><h2>How does your wash stack up on Google?</h2><p>Free check. Get your Google score and see where you rank when drivers search for a car wash near them.</p></div>
     <div class="try-wrap reveal">
       <form class="try-form" id="chk-form" autocomplete="off">
         <label for="chk-name">Your wash name</label>
@@ -955,7 +944,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
         <p class="try-note">Uses public Google data. Nothing to sign up for.</p>
       </form>
       <div class="chk-out" id="chk-out" aria-live="polite">
-        <p class="chk-empty">Your report shows up here: a Google score out of 100, how you compare to nearby washes, and what to fix first.</p>
+        <p class="chk-empty">Your Google score out of 100 and your spot in local search show up here.</p>
       </div>
     </div>
   </div>
@@ -1139,22 +1128,6 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     <div class="cmp-line"><span>Review management platforms</span><div class="cmp-bar"><i id="cb-rev" style="background:#475569"></i></div><b id="cv-rev">$897+</b></div>
     <div class="cmp-line"><span>Car wash CRM platforms</span><div class="cmp-bar"><i id="cb-crm" style="background:#334155"></i></div><b id="cv-crm">$2,295+</b></div>
     <p class="fine">Review management platforms commonly list $299 to $599 per location per month, often on annual contracts. Car wash CRMs commonly list $765 to $849 per location per month plus setup. These tools do different jobs, so many operators run more than one.</p>
-  </div>
-  <div class="sav-wrap reveal" id="savings">
-    <div class="cmp-head"><b>Run your own numbers</b><span>Your estimates, for <span class="n-loc">3</span> <span class="n-word">sites</span></span></div>
-    <div class="sav-grid">
-      <label for="s-agency">Agency or freelancer, per month<span class="money"><span>$</span><input id="s-agency" type="number" min="0" step="50" value="750" inputmode="numeric"/></span></label>
-      <label for="s-review">Review tool, per site<span class="money"><span>$</span><input id="s-review" type="number" min="0" step="10" value="99" inputmode="numeric"/></span></label>
-      <label for="s-social">Social scheduler, per month<span class="money"><span>$</span><input id="s-social" type="number" min="0" step="5" value="49" inputmode="numeric"/></span></label>
-      <label for="s-other">Other marketing tools, per month<span class="money"><span>$</span><input id="s-other" type="number" min="0" step="10" value="0" inputmode="numeric"/></span></label>
-      <label>Clearloop plan<span class="sav-plan" role="group" aria-label="Plan"><button type="button" data-p="99" aria-pressed="false">Core</button><button type="button" data-p="149" aria-pressed="true">Growth</button><button type="button" data-p="199" aria-pressed="false">Pro</button></span></label>
-    </div>
-    <div class="sav-res">
-      <div><small>You pay today</small><b id="s-today">$0</b></div>
-      <div><small>With Clearloop</small><b id="s-us">$0</b></div>
-      <div id="s-diffbox"><small id="s-diffl">You save a year</small><b id="s-diff">$0</b></div>
-    </div>
-    <p class="fine" id="s-note">Plus a one-time $499 setup fee. Change any number to match what you pay.</p>
   </div>
   <p class="centered" style="color:var(--dim);font-size:14px;margin-top:26px;">One-time setup fee of $499 covers onboarding, brand setup and connecting every location. No long-term contract. Over 25 sites? <a href="#contact" style="color:var(--cyan)">Contact us for enterprise pricing</a>.</p>
 </section>
@@ -1539,23 +1512,7 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     $('#cb-us').style.width = (us / max * 100) + '%'; $('#cb-rev').style.width = (rev / max * 100) + '%'; $('#cb-crm').style.width = '100%';
   }
   pl.addEventListener('input', price); price();
-  /* Savings calculator */
-  var plan = 149;
-  function savings(){
-    var n = +pl.value, d = disc(n), v = function(id){ return Math.max(0, +($(id).value) || 0); };
-    var today = v('#s-agency') + v('#s-review') * n + v('#s-social') + v('#s-other');
-    var us = Math.round(plan * (1 - d)) * n, diff = (today - us) * 12;
-    $('#s-today').textContent = money(today); $('#s-us').textContent = money(us);
-    $('#s-diffl').textContent = diff >= 0 ? 'You save a year' : 'Extra a year';
-    $('#s-diff').textContent = money(Math.abs(diff));
-    $('#s-diffbox').className = diff > 0 ? 'win' : '';
-    var months = diff > 0 ? Math.ceil(499 / ((today - us))) : 0;
-    $('#s-note').textContent = diff > 0 ? 'The one-time $499 setup fee pays for itself in ' + months + (months === 1 ? ' month' : ' months') + '. Change any number to match what you pay.' : 'Plus a one-time $499 setup fee. Change any number to match what you pay.';
-  }
-  ['#s-agency','#s-review','#s-social','#s-other'].forEach(function(id){ $(id).addEventListener('input', savings); });
-  $$('.sav-plan button').forEach(function(b){ b.addEventListener('click', function(){ plan = +b.dataset.p; $$('.sav-plan button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); savings(); }); });
-  pl.addEventListener('input', savings); savings();
-  $$('.pr-ticks button').forEach(function(b){ b.addEventListener('click', function(){ pl.value = b.dataset.v; price(); savings(); }); });
+  $$('.pr-ticks button').forEach(function(b){ b.addEventListener('click', function(){ pl.value = b.dataset.v; price(); }); });
 })();
 
 
@@ -1598,14 +1555,12 @@ footer{border-top:1px solid var(--border);padding:44px 5%;display:flex;justify-c
     var t = el('div'); t.appendChild(el('h3', '', d.you.name));
     t.appendChild(el('p', '', d.rank ? 'You show up #' + d.rank + ' in a Google search for car washes near you.' : 'You did not show up in the first 20 results for car washes near you.'));
     top.appendChild(sc); top.appendChild(t); out.appendChild(top);
-    var tb = el('table', 'chk-table'), h = el('tr');
-    ['Wash', 'Stars', 'Reviews', 'Miles'].forEach(function(x){ h.appendChild(el('th', '', x)); }); tb.appendChild(h);
-    var rows = [{ p: d.you, me: true }].concat(d.nearby.map(function(p){ return { p: p }; }));
-    rows.forEach(function(r){ var tr = el('tr', r.me ? 'me' : ''); tr.appendChild(el('td', '', r.me ? 'You' : r.p.name)); tr.appendChild(el('td', '', stars(r.p))); tr.appendChild(el('td', '', r.p.reviews.toLocaleString())); tr.appendChild(el('td', '', r.me ? '' : r.p.miles)); tb.appendChild(tr); });
-    out.appendChild(tb);
-    out.appendChild(el('h4', '', 'Fix these first')).style.cssText = 'margin:0 0 10px;font-size:14px;color:var(--cyan2);';
-    var ul = el('ul', 'chk-fixes'); d.fixes.forEach(function(x){ var li = el('li'); li.appendChild(el('b', '', x.title)); li.appendChild(el('span', '', x.why)); ul.appendChild(li); }); out.appendChild(ul);
-    var cta = el('a', 'btn btn-primary', 'Get help with these'); cta.href = '#contact'; out.appendChild(cta);
+    var lock = el('div', 'chk-lock'), rows = el('div', 'chk-lock-rows');
+    ['Nearby wash 1', 'Nearby wash 2', 'Nearby wash 3', 'Fix to make first', 'Second fix', 'Third fix'].forEach(function(x){ var r = el('div'); r.appendChild(el('span', '', x)); r.appendChild(el('span', '', '••••')); rows.appendChild(r); });
+    var msg = el('div', 'chk-lock-msg'); msg.appendChild(el('b', '', 'Your full report is ready'));
+    msg.appendChild(el('span', '', 'How you stack up against the ' + (d.nearbyCount || 3) + ' closest washes, plus the ' + (d.fixCount || 3) + ' fixes that will move your score most. We walk you through it on a quick call.'));
+    lock.appendChild(rows); lock.appendChild(msg); out.appendChild(lock);
+    var cta = el('a', 'btn btn-primary', 'Book a walkthrough to see it'); cta.href = '#'; cta.addEventListener('click', function(e){ e.preventDefault(); if (typeof openDemo === 'function') openDemo(); else location.hash = 'contact'; }); out.appendChild(cta);
     var n = el('p', 'try-note', 'Checked: ' + d.you.address + '. Not your wash? Add the street or ZIP and try again.'); out.appendChild(n);
   }
   f.addEventListener('submit', function(e){
